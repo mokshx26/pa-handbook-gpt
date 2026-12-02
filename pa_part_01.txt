@@ -1,0 +1,1620 @@
+  - "audio_output_device_opts"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 10
+
+# 10. DSD Playback and Remastering
+
+DSD (Direct Stream Digital) is the 1-bit, very-high-rate format of SACD. It is distributed in `.dsf` and `.dff` files. Poweramp build 1031 can send DSD tracks to compatible DACs as DSD, and can also convert ordinary PCM tracks *to* DSD (“DSD Remastering”). This chapter separates the two, and covers the transport options (DoP and native) and the USB warm-up settings that help DACs switch between PCM and DSD.
+
+## Playing DSD files as DSD
+
+The only APK text that promises DSD output for DSD tracks belongs to Perfect Bit Perfect: a direct decoder-to-output route can send DSD tracks without EQ, other DSP, or software volume A Follow Track hint adds: “Perfect Bit Perfect mode enables the selection of allowed DSD rates as well”.
+
+Two per-output switches control how the DSD stream travels:
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Allow DSD DOP <sup>non-persistent</sup> | `allow_dsd_dop` | Switch | Not declared | — | — |
+| Prefer DSD Raw <sup>non-persistent</sup> | `prefer_dsd_raw` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+**GENERAL PRINCIPLE:**
+
+- **DoP (DSD over PCM)** packs 16 DSD bits, plus a marker byte, into each 24-bit PCM frame at a rate such as 176.4 kHz for DSD64. The DAC recognises the marker and plays DSD. It works through paths that only carry PCM, but the DAC must support DoP. Any change to the samples on the way (volume, resampling, effects) destroys the marker and produces loud noise.
+- **Native (raw) DSD** sends the bitstream in a dedicated USB format. It needs DAC support and a driver path that exposes it. It is generally preferred where available.
+
+**RUNTIME VERIFICATION REQUIRED:** how DSD files are played when Perfect Bit Perfect is off. The extracted evidence does not say. **GENERAL PRINCIPLE:** players normally convert DSD to PCM in that case.
+
+> [!CAUTION]
+> **DoP and volume**
+> Never route DoP through anything that changes level. Use Perfect Bit Perfect, keep system effects off, and lower the DAC's volume before the first test.
+
+## DSD Remastering: PCM to DSD
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| DSD Remastering | `global_dsd_remaster` | Switch | Not declared | — | — |
+| DSD Remastering <sup>non-persistent</sup> | `dsd_remaster` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+| Target DSD Sample Rate <sup>non-persistent</sup> | `dsd_remaster_sample_rate` | List | Not declared | Options populated at runtime | — |
+| Allow 48 kHz-based DSD <sup>non-persistent</sup> | `dsd_remaster_allow_48k` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- The global switch and the per-output list are both described as “Remasters PCM to DSD”. The per-output list offers Auto, Enable and Disable (0, 1, −1). The global switch declares no default.
+- **Target DSD Sample Rate** is populated at runtime. The APK text: “Used in the DSD Remastering mode for the output” “48 kHz-based DSD sample rate variant is used (if supported) for 48 kHz-based tracks”.
+- **Allow 48 kHz-based DSD:** “Use 48 kHz-based DSD sample rates for 48 kHz-based PCM tracks”.
+- The hint row states two rules: “This option overrides Sample Rate and Allowed Sample Rates selection” with Perfect Bit Perfect enabled, DSD Remaster affects PCM material while native DSD tracks are unchanged.
+
+So with remastering active, the output rate is the DSD target and the PCM rate settings no longer apply. Combined with Perfect Bit Perfect, PCM tracks are remastered and DSD tracks pass through unchanged.
+
+**GENERAL PRINCIPLE: what remastering is and isn't.** PCM-to-DSD conversion is a high-rate sigma-delta modulation of the PCM signal. It cannot add information that the PCM source lacks. Its use is to drive a DAC in its DSD mode, which some listeners prefer and some DACs implement better than their PCM path. The modulator's design (order, noise shaping) is not declared, so its quality cannot be judged from this evidence.
+
+**GENERAL PRINCIPLE: 48 kHz-based DSD.** DSD rates are normally multiples of 44.1 kHz (DSD64 = 2.8224 MHz). Variants based on 48 kHz (3.072 MHz) exist, and some DACs accept them. With the 48 kHz-based option, 48 kHz-family PCM can be modulated without a rate-family conversion.
+
+## USB DAC switching aids
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| USB DAC PCM/DSD Warmups <sup>non-persistent</sup> | `pcm_dsd_extra_warmup` | Switch | Not declared | — | — |
+| USB DAC Warmup on Startup <sup>non-persistent</sup> | `warmup` | Switch | Not declared | — | — |
+| Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+DACs that click, mute or distort when they switch between PCM and DSD, or when they first lock, are the target of these options ([Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)). Each warm-up or delay lengthens track changes.
+
+## A safe test sequence
+
+1. Lower the DAC volume. Enable **Perfect Bit Perfect** for the USB output ([Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)).
+2. Play a DSD64 `.dsf`. Check Audio Info and the DAC's display for DSD (or DoP).
+3. If you hear noise, check that **Allow DSD DOP** matches what the DAC supports. Try **Prefer DSD Raw** if the DAC supports native DSD.
+4. To try remastering, enable **DSD Remastering** for that output. Play a 44.1 kHz and then a 48 kHz PCM track, and check the reported DSD rate. Toggle **Allow 48 kHz-based DSD** if the DAC supports it.
+5. If format switches glitch, enable **USB DAC PCM/DSD Warmups**. Raise **Reconfiguration Delay** only if needed.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** all keys, labels and quoted rules, including the override and the PCM-only rule.
+- **GENERAL PRINCIPLE:** DoP framing, native DSD, sigma-delta conversion, DSD rate families.
+- **RUNTIME VERIFICATION REQUIRED:** DSD handling outside Perfect Bit Perfect, the available target rates, modulator design, the default states, and DAC-specific behaviour.
+
+## Related
+
+- [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md) · [Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+
+---
+
+← [Chapter 09 — 64-bit Floating-Point Processing](09%2064-bit%20Floating-Point%20Processing.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md) →
+
+
+=== Part 2 - Sound and Audio Processing/11 Bit-Perfect Output.md ===
+
+---
+title: "Bit-Perfect Output"
+chapter: 11
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_bit_perfect"
+  - "audio_output_device_opts"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 11
+
+# 11. Bit-Perfect Output
+
+“Bit-perfect” means the samples that reach the DAC are identical to the samples decoded from the file: no gain change, no equalization, no resampling, no dither, no mixing. Poweramp build 1031 offers this as **Perfect Bit Perfect**, both as a global switch and per output. This chapter explains what it disables, what you still have to set up correctly around it, and how to check that it works.
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Perfect Bit Perfect | `global_perfect_bit_perfect` | Switch | Not declared | — | — |
+| Perfect Bit Perfect <sup>non-persistent</sup> | `perfect_bit_perfect` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+
+*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+APK description, paraphrased: a direct decoder-to-output route can send DSD tracks without EQ, other DSP, or software volume.
+
+The per-output list (Auto/Enable/Disable = 0/1/−1) lets you, for example, run bit-perfect on a USB DAC and keep the equalizer on Bluetooth. No default is declared for either control. Runtime information rows (`perfect_bit_perfect_opts`, `perfect_bit_perfect_static`) report the state.
+
+## What Perfect Bit Perfect switches off
+
+| Stage | Status in PBP | Evidence |
+|---|---|---|
+| Equalizer and tone | off | **APK VERIFIED** (“No Equalizer”) |
+| Other DSP | off | **APK VERIFIED** (“no DSP”) |
+| Software volume and DVC | off | **APK VERIFIED** (“no software volume control”; “Software volume is not applied in Perfect Bit Perfect mode”) |
+| ReplayGain | presumably off (it is a digital gain) | **RUNTIME VERIFICATION REQUIRED** |
+| Crossfade and fades | presumably off (they modify samples) | **RUNTIME VERIFICATION REQUIRED** |
+| Resampling | avoided only if the output can run at the track's rate | see below |
+| DSD tracks | sent as DSD | **APK VERIFIED** |
+
+## What you must still get right
+
+1. **Volume.** With no software volume, level comes from the DAC's own control or from hardware volume. Review **Volume Type** and **Synchronize Hardware Volume** for the output ([Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md)). Start with the DAC turned down.
+2. **Sample rate.** Bit-perfect requires the output to run at each track's native rate. Enable **Follow Track Sample Rate** and include every source rate in **Allowed Sample Rates** ([Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md)). In this mode, allowed DSD rates can be selected as well. Any track rate that is not allowed or not supported will “still be resampled”.
+3. **DVC on that output.** The APK notes that disabling DVC “may be required for Hi-Res and other advanced output options to work”, and that on some devices DVC forces 48 kHz/16-bit. If Audio Info shows a capped format, set **No DVC** for the output.
+4. **System effects.** Global effects such as Dolby “may force standard definition audio”. Turn off system-wide effects and MusicFX.
+5. **Driver.** **GENERAL PRINCIPLE:** bit-perfect output requires a path on which nothing mixes, resamples or applies effects to the stream. Traditionally on Android that means a driver path that bypasses the system mixer; newer Android versions (Android 14 and later) also define a framework-level bit-perfect mixer behaviour for some USB devices. Which path Poweramp uses on a given device is **RUNTIME VERIFICATION REQUIRED**. The driver list is populated at runtime ([Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)). On USB, a direct driver path is the usual route ([Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)).
+6. **DSD Remastering.** If this is enabled too, PCM tracks are *converted* to DSD (not bit-perfect) and DSD tracks pass unchanged ([Chapter 10 — DSD Playback and Remastering](10%20DSD%20Playback%20and%20Remastering.md)).
+
+## Verifying
+
+**GENERAL PRINCIPLE.** The setting expresses intent. Proof comes from the chain:
+
+- **Audio Info** should show the track's own rate and format and no active processing ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)).
+- The **DAC's display** (or its companion app) should show the same rate as the file.
+- **Transparency tests.** If the DAC or a downstream receiver can detect HDCD flags or a DTS-encoded CD-audio stream, those signals only survive a bit-exact path. A DTS-CD track played into an S/PDIF receiver that decodes DTS will show “DTS” only if no sample was altered. Some measurement setups compare a digital capture with the file directly.
+
+## When not to use it
+
+Bit-perfect output is a reference mode, not a quality upgrade in itself. It gives up equalization (including headphone correction), ReplayGain and crossfade. On a fixed-rate phone output the platform resamples, and on Bluetooth the stream is normally re-encoded by a lossy codec, so bit-perfect output to the listener is generally not achievable there. Lossless Bluetooth codecs exist on some devices, but Poweramp does not control the encoding.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** description, per-output values, the rules about software volume, DVC, allowed DSD rates, the DSD Remaster combination, and the effects warnings.
+- **GENERAL PRINCIPLE:** the definition of bit-perfect and verification methods.
+- **RUNTIME VERIFICATION REQUIRED:** ReplayGain and fade behaviour in PBP, which drivers support it on a given device, and the default states.
+
+## Related
+
+- [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md) · [Chapter 10 — DSD Playback and Remastering](10%20DSD%20Playback%20and%20Remastering.md) · [Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+
+---
+
+← [Chapter 10 — DSD Playback and Remastering](10%20DSD%20Playback%20and%20Remastering.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) →
+
+
+=== Part 3 - Outputs and Devices/12 Choosing an Audio Output.md ===
+
+---
+title: "Choosing an Audio Output"
+chapter: 12
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_output_device_opts"
+  - "audio_outputs2"
+  - "audio_outputs_tweaks"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 12
+
+# 12. Choosing an Audio Output
+
+Poweramp keeps separate audio settings for each kind of output: built-in speaker, wired headphones, Bluetooth, USB DAC, Chromecast and others. Choosing the output well, and knowing what its options screen controls, is the foundation of every later chapter in this part.
+
+## Output categories
+
+**Settings › Audio › Audio Outputs** (screen `audio_outputs2`) lists six categories. Each opens the per-output options screen for that category.
+
+| Category | Key | Covers | Detailed in |
+|---|---|---|---|
+| **Wired Headset/AUX** | `output_headset` | the analogue headphone jack, and adapters the system reports as wired | this chapter |
+| **Speaker** | `output_speaker` | the device's loudspeaker | this chapter |
+| **Bluetooth** | `output_bt` | Bluetooth audio devices | [Chapter 14](14%20Bluetooth%20Audio.md) |
+| **USB DAC** | `output_usb` | USB audio devices (DACs, many USB-C headphone adapters) | [Chapter 13](13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| **Chromecast** | `output_chromecast` | Cast receivers | [Chapter 15](15%20Chromecast%20Output.md) |
+| **Other Output Devices** | `output_other` | any route not covered above | runtime |
+
+**APK VERIFIED:** the six categories. **RUNTIME VERIFICATION REQUIRED:** which physical devices fall into each category. **GENERAL PRINCIPLE:** many USB-C-to-3.5 mm adapters contain their own DAC and are USB audio devices, so Android may report them as USB, not wired. Check which category becomes active when you plug one in.
+
+## The per-output options screen
+
+The same 57-entry definition (`audio_output_device_opts`) serves every category. Rows appear or disappear depending on the output, the driver and the connected device. That visibility logic is decided at runtime and is not in the XML. Only one entry declares a default (**Visualization/Lyrics Delay**, 0 ms). Everything else comes from the app or the device.
+
+| Group | Entries | Chapter |
+|---|---|---|
+| Driver and status | Output Driver; status and warning rows; per-output EQ preset button | here, [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| Rate | Sample Rate, Allowed Sample Rates, Base-Rate Synchronous Scaling, rate hints | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| Format | Sample Format, Float32 Sample Format | [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| Precision and modes | 64-bit Audio Pipeline, DSD Remastering (+ target rate, 48 kHz-based), Perfect Bit Perfect | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)–[Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| Volume | Volume Type, Synchronize Hardware Volume, No DVC, No Headroom Gain Reduction | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| Bluetooth | Set BT Codec Parameters, codec hints | [Chapter 14](14%20Bluetooth%20Audio.md) |
+| USB | Release USB DAC while paused, DSD DOP/Raw, warm-ups, Sample Rate Quirk, Force USB 1.1 | [Chapter 13](13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Chromecast | Force Send Album Art, Show Meta Information | [Chapter 15](15%20Chromecast%20Output.md) |
+| Behaviour overrides | No Equ/Tone, No Duck, Ignore Audio Focus | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 16](16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Timing and stability | Buffer Size, Reconfiguration Delay, Visualization/Lyrics Delay, Play silence in background | here, [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Output driver
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Output Driver <sup>non-persistent</sup> | `output_api` | List | Not declared | Options populated at runtime | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+The driver list is filled in at runtime. **GENERAL PRINCIPLE:** Android offers several output paths: the classic mixer-based path, a low-latency path, high-resolution direct outputs on some devices, and direct USB access where an app implements its own USB audio driver. The driver determines which rates, formats and volume modes are possible, and whether Android's mixer and effects touch the signal at all. Driver names, and the drivers available on a given device, are runtime data and are not listed here.
+
+The status rows on this screen (`top_output_info`, `top_output_info2`, `output_info`, `output_hint`, `bg_warn`, `sr_and_format_warnings`) display information generated at runtime. Read them before you change anything. They are where Poweramp explains, for that device, why an option is unavailable or forced.
+
+## Buffering and timing
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Buffer Size <sup>non-persistent</sup> | `buffer_size` | Action | — | — | — |
+| Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
+| Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Buffer Size:** “Tweak if audio skips”. **GENERAL PRINCIPLE:** larger buffers tolerate CPU and scheduling hiccups better, at the cost of more latency (controls respond later, visualization lags). Enlarge it in steps only if you have dropouts.
+- **Reconfiguration Delay:** a selectable pause allows slow devices to reconfigure but makes track transitions longer “%d ms”.
+- **Visualization/Lyrics Delay:** “Extra delay to apply to visualization/lyrics for a better sync: %d ms”. It is set per output because each path has its own latency. Bluetooth typically needs the most ([Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md)).
+
+## Output Advanced Tweaks
+
+Reached from Audio Outputs › Advanced Tweaks (screen `audio_outputs_tweaks`).
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Show Poweramp for USB DACs <sup>non-persistent</sup> | `usb_activity` | Switch | Not declared | — | — |
+| Force Speaker Off (for Hi-Res Output) | `force_no_speaker` | Switch | Not declared | — | — |
+| Emulate Media Stream (for Hi-Res output) | `use_stream3_player` | Switch | Off | — | — |
+| Audio Outputs Detection Log | `audio_platform_log` | Link | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
+
+
+- **Show Poweramp for USB DACs:** the app can open on USB DAC connection and remember the device to reduce later connection prompts.
+- **Force Speaker Off (for Hi-Res Output):** “Enable this if speaker doesn't switch off after calls, some notifications, etc”.
+- **Emulate Media Stream (for Hi-Res output):** “Enable this if volume or other media actions don't work for the lock screen or when screen is off”. Off by default.
+- **Audio Outputs Detection Log** opens a screen that is not among the inventoried resources. It is the place to look when a device is not recognised or lands in the wrong category, and it is worth attaching to a support request ([Chapter 37 — About, Updates and Support](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)).
+
+The “for Hi-Res output” tag on two tweaks suggests that high-resolution driver paths bypass some of the system behaviour that normally handles speaker switching and media-volume keys. These options restore that behaviour. **RESEARCH SUPPORTED** interpretation.
+
+## Speaker and wired headphones
+
+- **Speaker.** **GENERAL PRINCIPLE:** phone loudspeakers usually pass through manufacturer processing (protection limiting, equalization) that sits outside Poweramp. Keep speaker settings separate from headphone settings. Per-output **No Equ/Tone** stops a headphone EQ curve from being applied to the speaker.
+- **Wired headphones.** The built-in jack, where one exists, generally runs through Android's audio HAL. Output formats above 48 kHz/16-bit depend on the device ([Chapter 07 — Sample Rates and Resampling](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08 — Bit Depth, Sample Format and Dither](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)).
+
+## Per-output Restore Defaults
+
+The per-output screen has its own **Restore Defaults**. **RUNTIME VERIFICATION REQUIRED:** that it resets only the current output's options. Before using it, write down any working driver, rate and quirk settings, or export your settings ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+
+## Evidence and limitations
+
+- **APK VERIFIED:** categories, entry keys and texts, the single declared default, the out-of-inventory log target.
+- **RESEARCH SUPPORTED:** the interpretation of the Hi-Res tweak tags.
+- **GENERAL PRINCIPLE:** Android output paths, buffering trade-offs, speaker processing, USB-C adapters.
+- **RUNTIME VERIFICATION REQUIRED:** driver names and capabilities, which rows are visible per category, the scope of the per-output Restore Defaults, and log contents.
+
+## Related
+
+- [Audio Output Selection](../Appendices/Settings%20Reference/Audio%20Output%20Selection.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) · [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md)
+- [Chapter 13 — USB DAC Setup and Compatibility](13%20USB%20DAC%20Setup%20and%20Compatibility.md) · [Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md) · [Chapter 15 — Chromecast Output](15%20Chromecast%20Output.md)
+
+---
+
+← [Chapter 11 — Bit-Perfect Output](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 13 — USB DAC Setup and Compatibility](13%20USB%20DAC%20Setup%20and%20Compatibility.md) →
+
+
+=== Part 3 - Outputs and Devices/13 USB DAC Setup and Compatibility.md ===
+
+---
+title: "USB DAC Setup and Compatibility"
+chapter: 13
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_output_device_opts"
+  - "audio_outputs_tweaks"
+  - "headset"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 13
+
+# 13. USB DAC Setup and Compatibility
+
+An external USB DAC is usually the most capable output Poweramp supports. Depending on the phone, the Android version, the output driver and the DAC itself, it may allow native sample rates, DSD and bit-perfect output. None of these is guaranteed for a given combination (**RUNTIME VERIFICATION REQUIRED**). It is also the output with the most compatibility settings, because USB audio devices vary widely in how they start up, switch formats and handle volume. This chapter collects every USB-related setting in build 1031 and gives an order in which to apply them.
+
+## Before you start
+
+> [!CAUTION]
+> **Hearing and equipment safety.**
+> Lower the DAC or amplifier volume, and take headphones off, before you connect, before you change a volume, synchronization or bit-perfect setting, and before you test DSD. Some DACs start at full level. With **Synchronize Hardware Volume** off, the phone-side hardware volume “typically defaults to MAXIMUM”. Perfect Bit Perfect applies no software volume. A DoP or format mismatch can produce loud noise.
+
+- Play a known track and keep **Audio Info** open ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)) so you can see what changes.
+- Change one setting at a time.
+
+## Connection behaviour
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Show Poweramp for USB DACs <sup>non-persistent</sup> | `usb_activity` | Switch | Not declared | — | — |
+| Pause On USB DAC connection | `pause_on_usb_connection` | Switch | Not declared | — | — |
+| Pause On Headset Disconnect | `pause_on_headset` | Switch | Not declared | — | — |
+| Release USB DAC while paused <sup>non-persistent</sup> | `pause_usb_release` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md), [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Show Poweramp for USB DACs** (Audio Outputs › Advanced Tweaks): the app can open on USB DAC connection and remember the device to reduce later connection prompts.
+- **Pause On USB DAC connection** (Headset/Bluetooth): pausing as a USB DAC connects can prevent loud initialization noise.
+- **Pause On Headset Disconnect** also covers USB DACs: “Pause when wired/Bluetooth headset/USB DAC disconnected”.
+- **Release USB DAC while paused** (per output): “Return the USB DAC to Android while Poweramp is paused or stopped so other apps can use it” “This option stresses USB DAC a bit more, and may cause glitches for some DACs”.
+
+## Volume on a USB DAC
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Volume Type <sup>non-persistent</sup> | `volume_type` | List | Not declared | Auto/Hardware = `0`; Software = `1` | — |
+| Synchronize Hardware Volume <sup>non-persistent</sup> | `sync_hw_volume` | Switch | Not declared | — | — |
+| No DVC <sup>non-persistent</sup> | `no_dvc` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+The APK's hint is the key fact: many USB DACs have independent level controls that the phone's hardware-volume control may not affect “Software volume is not applied in Perfect Bit Perfect mode”. Many DACs therefore have **two** volume stages: Poweramp's (software or DVC) and the DAC's own (knob or firmware).
+
+- **DAC with its own volume control that keeps its level.** Set the level on the DAC. Leave **Synchronize Hardware Volume** off, as the hint advises for devices that “preserve their volume level between connections”. Because the phone-side hardware volume may then start at maximum, turn the DAC down before each first connection until you know how your DAC behaves.
+- **DAC without its own control, or one that forgets its level.** Turn **Synchronize Hardware Volume** on, which “restores the previously saved volume”. With it off, the device's current hardware volume “typically defaults to MAXIMUM”.
+- **Hi-Res or bit-perfect.** Set **No DVC** for the USB output if Audio Info shows a capped format ([Chapter 03 — Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 11 — Bit-Perfect Output](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)).
+
+## Rates and formats
+
+USB DACs are the output the Follow Track feature was designed for. The APK says it is “intended for devices with broad sample rate support, including USB DACs and Digital Audio Players”. Configure **Follow Track Sample Rate**, **Allowed Sample Rates** and **Base-Rate Synchronous Scaling** as in [Chapter 07 — Sample Rates and Resampling](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), and the output format as in [Chapter 08 — Bit Depth, Sample Format and Dither](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md). For DSD, see [Chapter 10 — DSD Playback and Remastering](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md).
+
+## Compatibility quirks
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| USB DAC Warmup on Startup <sup>non-persistent</sup> | `warmup` | Switch | Not declared | — | — |
+| USB DAC PCM/DSD Warmups <sup>non-persistent</sup> | `pcm_dsd_extra_warmup` | Switch | Not declared | — | — |
+| USB DAC Sample Rate Quirk <sup>non-persistent</sup> | `target_alt_sr_quirk` | Switch | Not declared | — | — |
+| Force USB 1.1 <sup>non-persistent</sup> | `force_usb_full_speed` | Switch | Not declared | — | — |
+| Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
+| Buffer Size <sup>non-persistent</sup> | `buffer_size` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+**GENERAL PRINCIPLE** background: a USB Audio Class device exposes “alternate settings” (interface configurations for given formats) and accepts a sampling-frequency request. Devices differ in how long they need to lock after a change, and in which order they expect the two requests. The quirk options address these differences:
+
+- **USB DAC Warmup on Startup:** extra warm-up at first playback may help DACs that initially output silence or distortion.
+- **USB DAC PCM/DSD Warmups:** additional warm-ups can address PCM/DSD distortion after format or sample-rate changes.
+- **USB DAC Sample Rate Quirk:** this workaround sets the USB rate after selecting the alternative interface setting, potentially fixing silence or distortion.
+- **Force USB 1.1:** “Force slow full speed usb connection for the old USB 1.1 devices”. USB 1.1 full speed limits bandwidth. Use it only for genuinely old devices.
+- **Reconfiguration Delay** adds time between reconfigurations and lengthens track changes.
+- **Buffer Size**: “Tweak if audio skips”.
+
+## Troubleshooting order
+
+| Symptom | Try, in this order |
+|---|---|
+| Loud pop or noise when connecting | Pause On USB DAC connection → USB DAC Warmup on Startup |
+| Silence or distortion right after connecting | USB DAC Warmup on Startup → USB DAC Sample Rate Quirk |
+| Distortion after a rate or PCM/DSD change | USB DAC PCM/DSD Warmups → Reconfiguration Delay (small steps) |
+| Dropouts during playback | Buffer Size (larger) → cable/hub/power → 64-bit pipeline to Auto/Disable to cut CPU load |
+| Old DAC not recognised or unstable | Force USB 1.1 → check the Audio Outputs Detection Log |
+| Other apps can't use the DAC | Release USB DAC while paused (may stress some DACs) |
+| Level jumps to maximum | DAC volume down → Synchronize Hardware Volume on → check Volume Type |
+
+**GENERAL PRINCIPLE:** check the physical layer before blaming software. Bus-powered DACs on phones can brown out under load, and OTG adapters and hubs are frequent causes of failure.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** every listed key and text, the USB DAC/DAP intent of Follow Track, and the maximum-volume warning.
+- **GENERAL PRINCIPLE:** USB Audio Class behaviour and power considerations.
+- **RUNTIME VERIFICATION REQUIRED:** the default state of every USB option (none is declared), which driver Poweramp uses for a given DAC, and warm-up durations.
+
+## Related
+
+- [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) · [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) · [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md)
+- [Chapter 10 — DSD Playback and Remastering](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) · [Chapter 11 — Bit-Perfect Output](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) · [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 12 — Choosing an Audio Output](12%20Choosing%20an%20Audio%20Output.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md) →
+
+
+=== Part 3 - Outputs and Devices/14 Bluetooth Audio.md ===
+
+---
+title: "Bluetooth Audio"
+chapter: 14
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_dvc"
+  - "audio_equ"
+  - "audio_focus"
+  - "audio_output_device_opts"
+  - "headset"
+  - "ui_notify"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 14
+
+# 14. Bluetooth Audio
+
+Bluetooth adds a wireless link, and usually a lossy codec, between Poweramp and your ears. Much of the chain is controlled by Android and by the headset, not by Poweramp. This chapter separates what Poweramp can influence (volume handling, codec-parameter requests, rate choice, connection and remote-control behaviour, synchronization) from what it cannot. It brings together Bluetooth-related settings from six screens.
+
+## The Bluetooth chain
+
+```text
+Poweramp output (PCM) → Android Bluetooth stack → codec encoder (SBC, AAC, aptX, LDAC, LC3 …)
+     → radio link → headset decoder → headset DAC and amplifier
+```
+
+**GENERAL PRINCIPLE.** The A2DP codec configuration (codec, sample rate, bit depth, and for LDAC the quality mode) is negotiated between Android's Bluetooth stack and the receiver, from the capabilities both support. Supported rates differ by codec and by device: SBC, AAC and aptX are normally used at 44.1 or 48 kHz, LDAC can also run at 88.2 or 96 kHz, and LE Audio's LC3 uses its own set of rates. Which rate is actually negotiated, and whether it follows the source, depends on the phone's Bluetooth and audio implementation, the receiver and the codec. Android's developer options show the active codec and rate, and let you request others; some devices revert those choices on reconnection. **APK VERIFIED:** Poweramp's own hint states that on most Android phones the system enforces 48 kHz-based rates even when the codec supports 44.1 kHz-based ones (summarized below). Because the signal is normally re-encoded by a lossy codec, a bit-perfect path over Bluetooth is generally not possible.
+
+## What Poweramp controls
+
+### Volume and DVC
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| No DVC for Bluetooth Absolute Volume | `no_dvc_bt_absvol` | Switch | On | — | Enable Direct Volume Control (`dvc_enabled`) |
+| Enable Direct Volume Control | `dvc_enabled` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
+
+
+With the defaults, DVC is switched off for Bluetooth outputs that have Absolute Volume (or where Poweramp cannot tell). The headset's own volume then sets the level. **RESEARCH SUPPORTED:** the −6 dB preamp reduction presumably applies as well, because it is “applied only when DVC is disabled for any reason” ([Chapter 03 — Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)). Expect a few seconds of probing volume changes on connection; the APK says so.
+
+### Codec sample rate and parameters
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Set BT Codec Parameters <sup>non-persistent</sup> | `set_codec_sr` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Set BT Codec Parameters:** “When enabled, Poweramp will attempt to set Bluetooth codec sample rate and other parameters”.
+- Its hint warns: “Introduces a short gap between tracks during codec parameters change” certain device, firmware and codec combinations reject requested parameters and may produce errors or silence the Bluetooth target must be connected and the required permission granted.
+- The codec-rate hint on the same screen: many Android phones use 48-kHz-family Bluetooth rates, so requesting another codec rate can add resampling; this option chiefly targets dedicated audio players codec parameters can arrive too late, cause mid-track reconfiguration, or fail to arrive.
+
+Practical reading: on a **phone** where Android enforces 48 kHz-based rates (check the negotiated rate in developer options), leave codec parameters alone and let the output run at the negotiated rate. Requesting 44.1 kHz from the codec may just add a second resampling stage. On a **digital audio player** whose Bluetooth stack honours 44.1 kHz, enabling the option can avoid resampling for CD-rate material. Expect a short gap whenever parameters change between tracks ([Chapter 06 — Track Transitions and Gapless Playback](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)).
+
+### Resampling
+
+The rate Bluetooth actually runs at is negotiated and device-dependent (see “The Bluetooth chain” above). Where it differs from the track rate, some stage must resample. **GENERAL PRINCIPLE:** resampling inside Poweramp (for example with the SoX resampler, [Chapter 07 — Sample Rates and Resampling](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)) only replaces the system's conversion if Poweramp's output rate matches the rate the Bluetooth path really uses; otherwise Android resamples again afterwards. Compare the rate in Audio Info with the codec rate in Android's developer options. **RUNTIME VERIFICATION REQUIRED:** which rates the Bluetooth output offers on your device.
+
+### Synchronization of lyrics and visualization
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+Bluetooth adds latency, often a few hundred milliseconds depending on codec and device. Set **Visualization/Lyrics Delay** on the Bluetooth output until lyrics and visualization line up with the sound. The setting is kept per output, so wired playback is unaffected ([Chapter 28 — Lyrics](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 29 — Visualization](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)).
+
+### Equalization per device
+
+**Suggest AutoEq Presets** works for Bluetooth devices: “Show suggestion to assign AutoEq preset for the connected Bluetooth/USB device”. **No Equ/Tone** can disable the equalizer for a Bluetooth output, such as a car head unit with its own EQ ([Chapter 04 — Equalizer and Tone Controls](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)).
+
+## Connection and remote-control behaviour
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Resume On Bluetooth | `resume_on_bt` | Switch | Not declared | — | — |
+| Pause On Headset Disconnect | `pause_on_headset` | Switch | Not declared | — | — |
+| Ignore Bluetooth Commands | `ignore_bt_sec` | Slider | Not declared | 0 sec to 20 sec, step not declared (labels “0” … “20”) | — |
+| Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
+| Bluetooth | `avrcp_controls` | List | Not declared | Single press; Double/triple press for next/prev. track; Long press for next track (when playing) (positional†) | — |
+| Strict Resume/Pause/Stop | `follow_pl_exact` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| Remove Notification on Disconnection | `no_keep_notif_on_dscn` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md), [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Resume On Bluetooth:** “Resume playing when Bluetooth device is connected”.
+- **Ignore Bluetooth Commands:** “Ignore all Bluetooth commands for a period of time after a connection” “%d sec” (0 sec to 20 sec, step not declared). Useful when a headset or car sends a stray *play* during connection.
+- **Ignore Repeat/Shuffle:** “Ignore Bluetooth Repeat and Shuffle commands completely”. Useful with head units that force their own shuffle state.
+- **Bluetooth** button handling (`avrcp_controls`) offers single press, double/triple press for next/previous track, and long press for next track (when playing). **GENERAL PRINCIPLE:** AVRCP is the Bluetooth remote-control profile.
+- **Strict Resume/Pause/Stop:** the control accommodates head units sending stray transport commands interpreted as toggles or double presses.
+- **Remove Notification on Disconnection:** “Notification is removed on Headset/BT disconnection if player is paused” “This option may temporarily keep Poweramp idle service if required”.
+
+Full button behaviour, feedback and diagnostics are in [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md). Car integration is in [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md).
+
+## Calls and notifications over Bluetooth
+
+**Pause In Call** states: “Pause when phone call happens. Poweramp always pauses for call via Bluetooth” “Some firmwares may not support this option”. Per that text, Bluetooth calls pause playback whatever the setting, although some firmwares may behave differently (**RUNTIME VERIFICATION REQUIRED**). If notification sounds over Bluetooth cause glitches, the per-output **No Duck** option pauses briefly instead of ducking ([Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md)).
+
+## What Poweramp cannot control
+
+| Aspect | Controlled by |
+|---|---|
+| Codec selection (LDAC, aptX, AAC, SBC …) and LDAC quality mode | Android (developer options) and the headset |
+| Radio link quality, dropouts from distance or interference | environment and devices |
+| Headset DSP, ANC, built-in EQ | headset firmware or companion app |
+| Absolute Volume on or off | Android (developer options) |
+
+## Troubleshooting
+
+| Symptom | Check |
+|---|---|
+| Volume too low, or adjusts in large jumps | Absolute Volume vs DVC: keep the default; if Absolute Volume is disabled system-wide, clear **No DVC for Bluetooth Absolute Volume** |
+| Playback starts by itself when the headset connects | **Resume On Bluetooth**; open **Last Processed Commands**; set **Ignore Bluetooth Commands** to a few seconds |
+| Car keeps toggling shuffle or repeat | **Ignore Repeat/Shuffle** |
+| Stray pause/play from a head unit | **Strict Resume/Pause/Stop** |
+| Gaps between tracks | **Set BT Codec Parameters** off; avoid Follow Track rate switching on Bluetooth |
+| Silence or errors after enabling codec parameters | turn **Set BT Codec Parameters** off; the hint warns some rates “won't be accepted” |
+| Lyrics or visualization out of sync | **Visualization/Lyrics Delay** on the Bluetooth output |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** all keys and texts, the Bluetooth call rule, the permission and connection prerequisites for codec parameters.
+- **GENERAL PRINCIPLE:** codec negotiation, 48 kHz-family stacks, AVRCP, latency.
+- **RUNTIME VERIFICATION REQUIRED:** which codec parameters Poweramp can set on a given phone, which per-output rows appear for Bluetooth, the default states of the connection options (none is declared), and actual latency values.
+
+## Related
+
+- [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) · [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md)
+- [Chapter 03 — Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) · [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md) · [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+---
+
+← [Chapter 13 — USB DAC Setup and Compatibility](13%20USB%20DAC%20Setup%20and%20Compatibility.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 15 — Chromecast Output](15%20Chromecast%20Output.md) →
+
+
+=== Part 3 - Outputs and Devices/15 Chromecast Output.md ===
+
+---
+title: "Chromecast Output"
+chapter: 15
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_focus"
+  - "audio_output_device_opts"
+  - "ui_player"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 15
+
+# 15. Chromecast Output
+
+Poweramp can send playback to Google Cast (Chromecast) receivers: Chromecast devices, Cast-enabled speakers and TVs. Build 1031 declares a small set of Chromecast settings: where the Cast button appears, what metadata and artwork are sent, and how audio focus is handled. Much of Cast behaviour is decided by the receiver and the network, and the extracted evidence is correspondingly limited. This chapter documents what is declared and states plainly what is not.
+
+## Getting the Cast button
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+
+
+- **Disabled** — stored value `0`
+- **Player Screen** — stored value `1`
+- **Player Screen Button** — stored value `4`
+- **Main Menu** — stored value `2`
+- **Player Screen and Main Menu** — stored value `3`
+
+The default (`1`) puts the Cast button on the **Player Screen**. Moving it to the main menu frees space on the player. **Disabled** hides it.
+
+## Chromecast output options
+
+The Chromecast category on **Settings › Audio › Audio Outputs** opens the per-output options screen. Two entries there are Chromecast-specific:
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Force Send Album Art <sup>non-persistent</sup> | `cc_force_aa` | Switch | Not declared | — | — |
+| Show Meta Information <sup>non-persistent</sup> | `cc_show_meta` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Force Send Album Art:** “Send album art to Chromecast device even if it reports it has no display”. Audio-only Cast devices often report no display. Enable it when the receiver is in fact a screen (or forwards artwork to one) but shows no cover.
+- **Show Meta Information:** Chromecast screens can display track format, category and upcoming-track information.
+
+## Audio focus and interruptions
+
+The Audio Focus screen carries an explicit warning: “Chromecast output may ignore calls and short Audio Focus completely. Press here to configure”. The link opens the Chromecast output options at **Ignore Audio Focus**:
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Ignore Audio Focus <sup>non-persistent</sup> | `no_af` | Switch | Not declared | — | — |
+| No Duck <sup>non-persistent</sup> | `no_duck` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+**GENERAL PRINCIPLE:** while casting, sound comes from the receiver, not the phone. Pausing or ducking the cast stream for a phone notification is often undesirable, and some receivers handle focus changes poorly. **Ignore Audio Focus** keeps the cast stream playing through calls and notification sounds. **No Duck** pauses briefly instead of lowering the volume ([Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md)).
+
+## Keeping a cast session alive
+
+**GENERAL PRINCIPLE:** with local files, the phone acts as the media source for the receiver throughout playback. If Android suspends Poweramp in the background, the cast stops. If casting stops when the screen turns off, apply the background-operation measures in [Chapter 34 — Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md): allow background activity in Android's battery settings first, then consider the keep-alive options.
+
+## What the evidence does not establish
+
+| Question | Status |
+|---|---|
+| Whether Poweramp sends the original file, a transcoded stream, or processed PCM to the receiver | not declared |
+| Whether the equalizer, ReplayGain, crossfade or gapless playback apply while casting | not declared; the per-output overrides exist, but their effect on Cast is not established |
+| How receiver volume relates to the phone's volume keys and to DVC | not declared |
+| Supported formats and maximum rates per receiver | receiver-dependent; not declared |
+| Multi-room or group casting | not declared |
+
+All of these are **RUNTIME VERIFICATION REQUIRED**. This chapter documents every Chromecast declaration in build 1031 and lists the gaps explicitly rather than filling them.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** button placement options and default, the two Chromecast output options, the audio-focus warning, and the deep link target (`audio_output_device_opts?uniqName=com.maxmpz.audioplayer/output.cc&device=chromecast#no_af`).
+- **GENERAL PRINCIPLE:** Cast session architecture and background requirements.
+- **RUNTIME VERIFICATION REQUIRED:** everything in the table above, and the default states of the two Chromecast options.
+
+## Related
+
+- [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) · [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md)
+- [Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md) · [Chapter 26 — The Player Screen](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) · [Chapter 34 — Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+---
+
+← [Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md) →
+
+
+=== Part 3 - Outputs and Devices/16 Calls, Notifications and Interruptions.md ===
+
+---
+title: "Calls, Notifications and Interruptions"
+chapter: 16
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_focus"
+  - "audio_output_device_opts"
+  - "audio_outputs_tweaks"
+  - "audio_tweaks"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 16
+
+# 16. Calls, Notifications and Interruptions
+
+Android shares the audio output among apps through **audio focus**. A phone call, a navigation prompt, a notification sound or another music app asks for focus, and the current player is expected to pause, lower its volume (“duck”), or stop. Poweramp lets you decide how it responds to each kind of request, whether it resumes afterwards, and whether it should resume when it starts. Most settings are on **Settings › Audio › Audio Focus**; output-specific overrides are on each output's options screen.
+
+## How Android audio focus works
+
+**GENERAL PRINCIPLE.** Focus requests come in three main forms:
+
+| Request | Typical source | Usual player response |
+|---|---|---|
+| Permanent | another music or video app, a game | stop or pause, without resuming on its own |
+| Transient (short) | phone call, voice assistant, navigation prompt | pause, then resume when focus returns |
+| Transient, may duck | notification sound, navigation prompt | lower the volume briefly |
+
+Poweramp's settings map onto these forms.
+
+## Short interruptions
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Short Audio Focus Change / Calls | `af_short` | Switch | On | — | — |
+| Resume On Focus Gain | `resume_on_focus` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
+| Duck Volume | `af_short_duck` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
+
+*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+
+
+- **Short Audio Focus Change / Calls:** “Temporarily pause on short audio focus change (calls/notifications/navigation/etc.)”.
+- **Resume On Focus Gain** (depends on the above): “Resume after getting back the focus. If disabled, player stays paused”.
+- **Duck Volume** (depends on the above): during brief audio-focus interruptions, playback may be lowered unless an output setting overrides ducking.
+
+## Permanent focus loss
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Permanent Audio Focus Change | `af_permanent` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+
+
+“Pause on permanent audio focus change (other player/game/etc.)”. If you turn this off, Poweramp does not pause itself when another player starts, so both may be heard. **GENERAL PRINCIPLE:** newer Android versions (Android 12 and later) can themselves fade out a media app that loses audio focus, so the actual result depends on the Android version and the other app (**RUNTIME VERIFICATION REQUIRED**). Turn it off only deliberately.
+
+## Phone calls
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Pause In Call | `pause_in_call` | Switch | On | — | — |
+| Resume After Call | `resume_after_call` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+
+
+- **Pause In Call:** “Pause when phone call happens. Poweramp always pauses for call via Bluetooth” “Some firmwares may not support this option”.
+- **Resume After Call:** “Resume playing on hang up (if paused by call)”.
+
+## Output-specific overrides
+
+These are set on the options screen of an individual output ([Chapter 12 — Choosing an Audio Output](12%20Choosing%20an%20Audio%20Output.md)). The APK states for **Duck Volume** that it “can be overridden by Audio output settings”. **RESEARCH SUPPORTED:** the other output options presumably take precedence over the global settings in the same way.
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| No Duck <sup>non-persistent</sup> | `no_duck` | Switch | Not declared | — | — |
+| Ignore Audio Focus <sup>non-persistent</sup> | `no_af` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **No Duck:** this output-specific option pauses briefly rather than ducking when notification volume changes cause trouble.
+- **Ignore Audio Focus:** “Ignore calls/short Audio Focus requests, including notification sounds and ringtones”.
+
+The Audio Focus screen also warns about Chromecast: “Chromecast output may ignore calls and short Audio Focus completely. Press here to configure” ([Chapter 15 — Chromecast Output](15%20Chromecast%20Output.md)).
+
+## Workarounds for broken focus handling
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Force Audio On Audio Focus Change | `force_audio_on_focus` | Switch | Not declared | — | — |
+| Force Speaker Off (for Hi-Res Output) | `force_no_speaker` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md).*
+
+
+- **Force Audio On Audio Focus Change** (Audio › Advanced Tweaks): “Enable this if audio stops after notifications”.
+- **Force Speaker Off (for Hi-Res Output)** (Audio Outputs › Advanced Tweaks): “Enable this if speaker doesn't switch off after calls, some notifications, etc”.
+
+Both are compatibility workarounds for specific firmware problems. Enable them only when the described symptom occurs.
+
+## Resuming when Poweramp starts
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Resume On Start | `resume_on_start` | Switch | Off | — | — |
+| Resume On Reopen | `resume_on_resume` | Switch | On | — | Resume On Start (`resume_on_start`) |
+| Wait For Storage | `resume_on_mount` | Switch | Off | — | Resume On Start (`resume_on_start`) |
+
+*Source: APK build 1031 settings XML — reference: [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md).*
+
+
+- **Resume On Start:** “Resume playing when Poweramp is started”.
+- **Resume On Reopen:** “Also resume when Poweramp is already running and reopened from the launcher”.
+- **Wait For Storage:** “Wait for a storage (up to 30s.) to mount before resuming on start”. Useful when music lives on an SD card or USB storage that mounts late after boot.
+
+Connection-triggered resume (headset, Bluetooth) is in [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md).
+
+## Recipes
+
+| Preference | Settings |
+|---|---|
+| Music lowers for navigation prompts and notifications | Short Audio Focus Change on, Duck Volume on, Resume On Focus Gain on |
+| Spoken word: nothing talks over the content | Duck Volume off (Poweramp pauses instead of ducking) |
+| Notification sounds cause glitches on one output | **No Duck** on that output |
+| Casting: phone sounds should not affect the receiver | **Ignore Audio Focus** on the Chromecast output |
+| Playback should stay paused after an interruption | Resume On Focus Gain off |
+| Start playing as soon as Poweramp opens | Resume On Start on; add Wait For Storage for removable storage |
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, defaults, dependencies and quoted texts, including the Bluetooth call rule and the override note.
+- **GENERAL PRINCIPLE:** Android focus request types.
+- **RUNTIME VERIFICATION REQUIRED:** how individual apps request focus (a navigation app may ask for a pause instead of a duck), firmware support for Pause In Call (the APK itself warns that some firmwares may not support it), and the precedence between global and output settings beyond the stated override.
+
+## Related
+
+- [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md) · [Chapter 34 — Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) · [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 15 — Chromecast Output](15%20Chromecast%20Output.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 17 — Headphones and Hardware Buttons](17%20Headphones%20and%20Hardware%20Buttons.md) →
+
+
+=== Part 3 - Outputs and Devices/17 Headphones and Hardware Buttons.md ===
+
+---
+title: "Headphones and Hardware Buttons"
+chapter: 17
+part: "3 — Outputs and Devices"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "headset"
+  - "misc"
+  - "ui_player"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 3 — Outputs and Devices › Chapter 17
+
+# 17. Headphones and Hardware Buttons
+
+Headphones and other external controls reach Poweramp in two ways: as **connection events** (a headset plugged in or a Bluetooth device connected) and as **media-button commands** (play/pause, next, previous, from a wired remote, a Bluetooth headset, a car or a watch). This chapter covers both, plus the phone's volume keys and the diagnostics for unexpected commands. Settings are on **Settings › Headset/Bluetooth** unless noted. None of them declares a default, so check their current state on your device.
+
+## Connection events
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Resume On Wired Headset | `resume_on_headset` | Switch | Not declared | — | — |
+| Resume On Bluetooth | `resume_on_bt` | Switch | Not declared | — | — |
+| Pause On Headset Disconnect | `pause_on_headset` | Switch | Not declared | — | — |
+| Pause On USB DAC connection | `pause_on_usb_connection` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+
+
+| Event | Setting | APK text |
+|---|---|---|
+| Wired headset connected | Resume On Wired Headset | “Resume playing when wired headset is connected” |
+| Bluetooth device connected | Resume On Bluetooth | “Resume playing when Bluetooth device is connected” |
+| Wired, Bluetooth or USB DAC disconnected | Pause On Headset Disconnect | “Pause when wired/Bluetooth headset/USB DAC disconnected” |
+| USB DAC connected | Pause On USB DAC connection | pausing as a USB DAC connects can prevent loud initialization noise |
+
+**Pause On Headset Disconnect** is your protection against music suddenly playing from the loudspeaker. Keep it on. **RUNTIME VERIFICATION REQUIRED:** whether resume-on-connect fires only after a disconnect-pause or on any connection.
+
+## Media buttons
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Respond To Buttons | `enable_headset_controls` | Switch | Not declared | — | — |
+| Wired Headset | `headset_controls` | List | Not declared | Single press; Double/triple press for next/prev. track; Long press for next track (when playing) (positional†) | — |
+| Bluetooth | `avrcp_controls` | List | Not declared | Single press; Double/triple press for next/prev. track; Long press for next track (when playing) (positional†) | — |
+| Strict Resume/Pause/Stop | `follow_pl_exact` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| Ignore Bluetooth Commands | `ignore_bt_sec` | Slider | Not declared | 0 sec to 20 sec, step not declared (labels “0” … “20”) | — |
+| Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
+| Disable Default Long Press | `no_android_long_press` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Respond To Buttons:** “Enable Headset/Bluetooth controls”. It is the master switch. **Strict Resume/Pause/Stop**, **Beep** and **Vibrate** depend on it.
+- **Wired Headset** and **Bluetooth** each list three behaviours: “Single press”, “Double/triple press for next/prev. track”, and “Long press for next track (when playing)”. **RUNTIME VERIFICATION REQUIRED:** the XML declares no stored values or selection mode, so it is not established whether these are alternatives or independent toggles.
+- **Strict Resume/Pause/Stop:** the control accommodates head units sending stray transport commands interpreted as toggles or double presses.
+- **Ignore Bluetooth Commands:** “Ignore all Bluetooth commands for a period of time after a connection” “%d sec”, adjustable 0 sec to 20 sec, step not declared.
+- **Ignore Repeat/Shuffle:** “Ignore Bluetooth Repeat and Shuffle commands completely”.
+- **Disable Default Long Press:** “Disable long press activated voice search while Poweramp is playing”.
+
+**<< Button Resets Current Track** (Player Screen settings) also applies to hardware buttons: a first press can restart the current track and a second press can skip back; this also applies to headset and notification controls.
+
+## Feedback
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Beep | `headset_beep` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| Beep More | `beep_more` | Switch | Not declared | — | Beep (`headset_beep`) |
+| Vibrate | `headset_vibrate` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+
+*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+
+
+**Beep More:** “Beep on all commands, such as from notifications or other controls”. Feedback is a simple way to confirm that a button press reached Poweramp at all.
+
+## Volume keys: long press to change tracks
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Change Tracks By Long Volume Keys Press | `long_volume_controls` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+This lives on **Settings › Misc › Volume Keys Long Press**. The Headset screen links to it (“Press here for Volume keys long press option”). A hint row (`volume_keys_long_press_hint`) on that screen has runtime text. **RUNTIME VERIFICATION REQUIRED:** whether it works with the screen off and which key maps to next or previous. **GENERAL PRINCIPLE:** on many Android versions, long-press volume-key handling with the screen off needs special system support.
+
+## Diagnosing unexpected commands
+
+**Last Processed Commands** (`commands_history`) opens a log of the media commands Poweramp received. The screen is outside the inventoried resources, so its exact fields are not documented here.
+
+1. Reproduce the problem (for example, playback starting when the car connects).
+2. Open **Last Processed Commands** right away and note which command arrived and when.
+3. Apply the narrowest fix:
+   - a stray *play* on connect → **Ignore Bluetooth Commands** for a few seconds;
+   - a head unit sending pause/play pairs → **Strict Resume/Pause/Stop**;
+   - shuffle or repeat being changed → **Ignore Repeat/Shuffle**;
+   - voice search on long press → **Disable Default Long Press**.
+4. Turn on **Beep More** temporarily to hear every command as it arrives.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** all keys, texts, dependencies and the ignore window range; the cross-screen link to volume-key long press.
+- **GENERAL PRINCIPLE:** media-button sources and screen-off volume-key limits.
+- **RUNTIME VERIFICATION REQUIRED:** defaults (none declared), the selection semantics of the button lists, Last Processed Commands content, and screen-off volume-key behaviour.
+
+## Related
+
+- [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) · [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) · [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md)
+- [Chapter 14 — Bluetooth Audio](14%20Bluetooth%20Audio.md) · [Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md) · [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+---
+
+← [Chapter 16 — Calls, Notifications and Interruptions](16%20Calls,%20Notifications%20and%20Interruptions.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 18 — Music Folders, Scanning and Tags](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) →
+
+
+=== Part 4 - Library and Playback/18 Music Folders, Scanning and Tags.md ===
+
+---
+title: "Music Folders, Scanning and Tags"
+chapter: 18
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "library"
+  - "library_lists"
+  - "library_scanner"
+  - "ui_lyrics"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 18
+
+# 18. Music Folders, Scanning and Tags
+
+Poweramp builds its library by scanning the folders you choose and reading each file's tags into a database. This chapter covers granting folder access, when and how scans run, which files are skipped, how multi-artist and multi-genre tags are split, how non-Unicode text is decoded, and how CUE sheets are handled. It also covers per-track progress and play counting. **RUNTIME VERIFICATION REQUIRED:** where Poweramp stores ratings, play counts and per-track progress, and whether **Full Rescan** preserves them, is not established by the evidence.
+
+## Music folders and storage access
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Music Folders | `music_folders_button` | Information | — | — | — |
+| Auto-Find Music Folders | `auto_find_button` | Action | — | — | — |
+| File Access Legacy Mode | `file_access_legacy` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+
+
+- **Music Folders** opens the folder selection dialog. The dialog itself is not part of the settings XML.
+- The screen states an Android restriction: Android may prohibit selecting Downloads or a storage root as a music folder; select a subfolder instead.
+- **Auto-Find Music Folders:** “Use this option to find music folders automatically”.
+- **File Access Legacy Mode:** “Direct file access mode. Requires extra permission” legacy direct storage access requires extra permission and is unavailable to the Play edition on Android 13 or newer.
+
+**GENERAL PRINCIPLE.** Modern Android grants apps access to folders through the Storage Access Framework (SAF) folder picker. Google blocks some locations, such as the storage root and Download, which is why Poweramp asks you to add their sub-folders instead. Legacy mode uses broad file permissions where the edition and Android version still allow it. Per the APK text, it is not available on Android 13+ for the Play edition.
+
+## Scanning
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Rescan <sup>non-persistent</sup> | `rescan_folders` | Action | — | — | — |
+| Full Rescan <sup>non-persistent</sup> | `erase_and_rescan` | Action | — | — | — |
+| Auto-scan | `auto_scan` | Switch | On | — | — |
+| Rescan Immediately | `scan_no_wait` | Switch | Off | — | Auto-scan (`auto_scan`) |
+| Initial Scan | `initial_scan` | Switch | On | — | Auto-scan (`auto_scan`) |
+| Scan Providers | `scan_providers` | Switch | Off | — | Auto-scan (`auto_scan`) |
+| USB Disconnection/SD Card Mount | `scan_post_usb_mount` | Switch | On | — | Auto-scan (`auto_scan`) |
+| System Media Scanner/MTP | `scan_post_system` | Switch | On | — | Auto-scan (`auto_scan`) |
+
+*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md).*
+
+
+- **Rescan** scans the library folders again. **RUNTIME VERIFICATION REQUIRED:** whether it re-reads unchanged files (for example after you change split symbols or Tag Encoding) or only new and modified ones.
+- **Full Rescan:** the action clears the tag-information database and rebuilds library and folder records after storage or system changes. The same action appears on the storage maintenance screen ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+
+> [!CAUTION]
+> **Full Rescan: treat as high risk until verified.**
+> The APK text says Full Rescan clears the tag info database. Whether ratings, play counts, “last played” data, per-track progress and playlist links survive it has **not been verified**. Before you run it: (1) use **Export Settings/Data** and copy the file off the device, (2) export your playlists with **Export Poweramp Playlists**, and (3) try a normal **Rescan** first. Use Full Rescan only for the situations the APK names, or when a normal Rescan has not helped ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+- **Auto-scan** (on by default): “Enable automatic SD card/storages scan. If disabled, only manual Rescan is available”. Its triggers depend on it:
+  - **Rescan Immediately:** immediate scanning finds tracks sooner but may trigger repeated rescans during large file transfers.
+  - **Initial Scan:** “Quick scan when Poweramp is started for first time”.
+  - **Scan Providers:** “Automatically scan 3rd party track provider plugins on startup” ([Chapter 33 — Scrobbling and App Integration](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)).
+  - **USB Disconnection/SD Card Mount:** “Scan on USB disconnection and/or SD card mount”.
+  - **System Media Scanner/MTP:** “Scan once Android System/MTP Media Scanner finishes”. Files copied over USB from a computer appear after Android's own scanner has finished.
+
+## What gets skipped
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Ignore Short Tracks (Notifications, etc.) | `scan_min_track_duration` | List | 6 (`6`) | Don't ignore - include all = `0`; 2 = `2`; 6 = `6`; 10 = `10`; 15 = `15`; 30 = `30`; 45 = `45`; 60 = `60` | — |
+| Ignore Video Tracks | `skip_video` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+
+
+The six-second default keeps most short notification sounds out of the library. Many ringtones last 20–30 seconds and pass a six-second filter; a higher threshold catches them but may also hide short interludes. Set it to “Don't ignore” if you keep very short tracks, such as sound effects or interludes.
+
+## Multi-value tags: artists, composers, genres
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Symbols to Split Multiple Artists | `artists_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| Unsplit Artists | `artists_split_ignore` | Tag list | `AC/DC`, `+/-` | Up to 25 entries | — |
+| Symbols to Split Multiple Composers | `composers_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| Symbols to Split Multiple Genres | `genres_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| Show Unsplit Combined Categories | `show_unsplit_cats` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+When a tag holds several names (“Artist A; Artist B”), Poweramp can split it so each name gets its own entry in Artists, Composers or Genres. You supply the separator symbols: “One or multiple symbols like ; // $”. No separators are declared by default. **Unsplit Artists** protects names that contain a separator character. The declared defaults are `AC/DC` and `+/-`. Add names such as `Simon & Garfunkel` if you split on `&`. **Show Unsplit Combined Categories:** “Unsplit combined Artists, Album Artists, Composers are visible in the appropriate categories”.
+
+After changing separators, run a **Rescan**. If entries still look stale, a **Full Rescan** may help; read the Full Rescan caution above first.
+
+## Text encoding
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Tag Encoding | `tag_encoding` | List | Default (`_default_`) | 18 options (see appendix) | — |
+| Always Use UTF-8 for .m3u | `m3u_utf8` | Switch | On | — | — |
+| Always Use UTF-8 | `lrc_utf8` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
+
+
+**Tag Encoding:** “Encoding for non-Unicode tags and playlists”. The list offers the system default plus 17 legacy code pages: Big5, GB2312, GBK, ISO-8859-2, Windows-1250, ISO-8859-7, Windows-1253, ISO-8859-8, Windows-1255, Shift_JIS, ISO-2022-JP, EUC-JP, EUC-KR, Windows-1251, Windows-874 (TIS-620), Windows-1252 and ISO-8859-1. The list labels and their stored values are in the [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md) reference. **GENERAL PRINCIPLE:** this matters for text stored in a legacy, non-Unicode code page, typically ID3v1 tags, ID3v2 frames written in ISO-8859-1 by older taggers, and `.m3u` playlists. Some of these code pages are single-byte (ISO-8859-x, Windows-125x), others are multibyte (Big5, GBK, GB2312, Shift_JIS, EUC-JP, EUC-KR) or stateful (ISO-2022-JP). Text stored as Unicode (UTF-8 or UTF-16) is unaffected. Only one code page can be selected at a time. If titles show as garbled characters, choose the encoding the files were tagged in, then run a **Rescan**; use a **Full Rescan** only if that does not help, after reading the caution above.
+
+- **Always Use UTF-8 for .m3u:** when disabled, M3U decoding uses Tag Encoding, whereas M3U8 always uses UTF-8.
+- **Always Use UTF-8** for LRC lyrics files: “If disabled, Tag Encoding setting is used for non-Unicode files” ([Chapter 28 — Lyrics](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)).
+
+## CUE sheets
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Parse CUE Files | `process_cues` | Switch | On | — | — |
+| Show CUE Disc Image Files | `show_cue_source` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md), [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+**Parse CUE Files** (on by default): “Virtual folders are created for CUE files with multiple tracks”. **RUNTIME VERIFICATION REQUIRED:** exactly how the virtual tracks are presented. **Show CUE Disc Image Files** additionally lists the undivided image. **Silence Between Tracks** is not applied to CUE tracks ([Chapter 06 — Track Transitions and Gapless Playback](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)).
+
+## Per-track progress and play statistics
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Store/Restore Per Track Progress | `restore_pos` | Switch | On | — | — |
+| Track Duration For Per Track Progress and -10/+10s Buttons | `restore_pos_min_dur` | Slider | 45 min (`45`) | 0 min to 60 min, step not declared | — |
+| -10/+10s Rewind Pro Buttons | `long_skip_rewind` | Switch | On | — | — |
+| Count As Played | `played_dur` | Slider | 50% (`50`) | 0% to 100%, step not declared | — |
+| Reset stats | `reset_stats` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md).*
+
+
+- **Store/Restore Per Track Progress** is on by default and “useful for podcasts, long sets”. It applies to tracks at least as long as the duration setting (default 45 minutes, range 0–60).
+- **-10/+10s Rewind Pro Buttons** turns the category-change pro buttons into 10-second skip buttons for long tracks. It requires the skin's Pro Buttons option ([Chapter 26 — The Player Screen](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)).
+- **Count As Played:** a track counts as played after 50% of it. This feeds play counts and “last played” data.
+- **Reset stats:** “Reset tracks played times, last played, and related stats”. Treat it as irreversible unless you have a backup that you have confirmed contains statistics ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+
+## Common problems
+
+| Symptom | Check |
+|---|---|
+| A folder can't be added | Add its sub-folders (Android restriction); try Auto-Find; legacy mode where allowed |
+| New files don't appear | Auto-scan and its triggers; Rescan; System Media Scanner/MTP for files copied from a PC |
+| Ringtones appear as music | Ignore Short Tracks |
+| “Artist A; Artist B” appears as one artist | Add `;` to Symbols to Split Multiple Artists, then rescan |
+| A band name is split wrongly | Add it to Unsplit Artists |
+| Garbled titles | Tag Encoding, then Rescan; Full Rescan only after a backup (see the caution above) |
+| Library wrong after moving the SD card or a ROM update | Export settings and playlists first, then Full Rescan (as the APK recommends) |
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, defaults, ranges, encoding list and quoted texts, including the Android 13+ Play-edition note.
+- **GENERAL PRINCIPLE:** SAF behaviour and legacy encodings.
+- **RUNTIME VERIFICATION REQUIRED:** what Full Rescan and Rescan preserve (ratings, play counts, progress, playlist links), the Music Folders dialog, the provider-plugin mechanism, and the default state of Ignore Video Tracks and the split lists.
+
+## Related
+
+- [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md) · [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md)
+- [Chapter 19 — Browsing the Library](19%20Browsing%20the%20Library.md) · [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) · [Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+---
+
+← [Chapter 17 — Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 19 — Browsing the Library](19%20Browsing%20the%20Library.md) →
+
+
+=== Part 4 - Library and Playback/19 Browsing the Library.md ===
+
+---
+title: "Browsing the Library"
+chapter: 19
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "library_lists"
+  - "ui_player"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 19
+
+# 19. Browsing the Library
+
+The library is browsed through categories: Folders, Folders Hierarchy, Albums, Artists, Album Artists, Composers, Genres, Years, Playlists and others. **Settings › Library › Lists** (screen `library_lists`) controls how these lists look, how albums and artists are grouped, what a tap does, and how folders and sorting behave.
+
+## Look and feel of lists
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Library List Options | `library_list_opts` | Action | — | — | — |
+| Static Navbar | `static_navbar` | Switch | Off | — | — |
+| Seekbar in Navbar | `navbar_seekbar` | Switch | Off | — | — |
+| Headers With Meta | `headers_meta` | Switch | On | — | — |
+| A-Z Scroll | `az_scroll` | Switch | On | — | — |
+| Localized A-Z Scroll | `localized_az` | Switch | Off | — | A-Z Scroll (`az_scroll`) |
+| Header Buttons | `list_header_buttons` | List | Not declared | Disabled; Enabled (positional†) | — |
+| Bottom Buttons | `list_bottom_toolbar` | List | Not declared | Disabled; Semi-transparent; Enabled (positional†) | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Library List Options:** “Select top visible Library categories. Also available from Library header menu”.
+- **A-Z Scroll** and **Localized A-Z Scroll** control the alphabetical scroller. The localized version adds the alphabet of the selected UI language.
+- **Header Buttons** and **Bottom Buttons** choose where list actions (play, shuffle and so on) appear. The bottom buttons are shown “when header is scrolled away or header buttons are disabled”. The raw XML title attribute of both entries holds an option array, so the titles and option labels shown here are a research interpretation. The exact in-app labels are **RUNTIME VERIFICATION REQUIRED**.
+
+## Track labels
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Show Track Number | `track_num_type` | List | `0` → Disabled† | Disabled; Separate number - relevant categories; In the meta - relevant categories; In the title - everywhere (positional†) | — |
+| Show Disc | `track_disc_meta` | Switch | Off | — | Show Track Number (`track_num_type`) |
+| Filename As Title | `title_filename` | Switch | Off | — | — |
+| Hide Unknown Album | `hide_unknown_album` | Switch | On | — | — |
+| Hide Unknown Artist <sup>Feature Pack</sup> | `hide_unknown_artist` | Switch | Off | — | Hide Unknown Album (`hide_unknown_album`) |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**Show Track Number** options:
+
+- **Disabled**
+- **Separate number - relevant categories**
+- **In the meta - relevant categories**
+- **In the title - everywhere**
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+**Filename As Title** uses the file name instead of the title tag: “Always use track filename instead of tag. Applies to all categories as well”. Whether other tags (artist, album) are still read is not stated. **Hide Unknown Artist** depends on **Hide Unknown Album** and is marked as a Feature Pack option ([Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)).
+
+## What a tap does
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| List Item Action | `list_item_action` | List | Play and go to Main UI (`1`) | Play and go to Main UI = `1`; Play and stay in the list = `2`; Enqueue and stay in the list = `3` | — |
+| Click Restarts Track | `list_action_resets` | Switch | Off | — | — |
+| Delete Action | `enable_deletion` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+- **Play and go to Main UI** — stored value `1`
+- **Play and stay in the list** — stored value `2`
+- **Enqueue and stay in the list** — stored value `3`
+
+- **Click Restarts Track:** “If disabled, continue playing the same track, but still change category and re-shuffle if needed”.
+- **Delete Action:** “Enable the Delete menu action that deletes song files (after confirmation)”. Turn it off if you never want file deletion available from menus.
+
+## Albums and artists
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Join Albums | `join_albums` | Switch | On | — | — |
+| Album Artist Label for Tracks | `use_albumartist` | Switch | Off | — | — |
+| Album Artist Label for Albums | `use_albumartist_albums` | Switch | Off | — | — |
+| Album Artist Label for Album Artist Tracks | `use_albumartist_albumartists` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+- **Join Albums** (on by default): “If disabled, separate albums are shown for tracks without album artist tag”. **GENERAL PRINCIPLE:** compilations and soundtracks tagged without a consistent Album Artist split into one “album” per track artist unless joined. Tagging Album Artist properly (for example “Various Artists”) is the robust fix.
+- The three **Album Artist Label** switches choose, per context, whether the Album Artist tag is shown instead of the track Artist. The two for albums and album-artist tracks also change sorting by artist.
+
+## Folders and hierarchy
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| No "Play All Categories" For Hier Folders | `hier_no_advance` | Switch | Off | — | — |
+| Folders Hierarchy Immediate Root | `root_hier_immediate` | Switch | Off | — | — |
+| Hierarchy Files Zoom Level | `hier_files_zoom` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+- **No “Play All Categories” For Hier Folders:** this prevents Play All Categories when folder-hierarchy playback begins from a list-header button.
+- **Folders Hierarchy Immediate Root:** with one root folder, Folder Hierarchy can open its contents and descend until tracks or multiple subfolders appear.
+- **Hierarchy Files Zoom Level:** “Apply Folder Files zoom level for Folders Hierarchy category when a folder contains files only”.
+
+**Navigate to the Folders** (Player Screen settings) decides whether the track menu's Folders button opens Folders or Folders Hierarchy ([Chapter 26 — The Player Screen](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)).
+
+## Sorting and special files
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Don't Ignore Articles For Sort | `no_sort_field` | Switch | Off | — | — |
+| Show CUE Disc Image Files | `show_cue_source` | Switch | Off | — | — |
+| Stream Name In Title | `stream_name_in_title` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md).*
+
+
+- **Don't Ignore Articles For Sort:** “Don't ignore articles ("the", "a", "an") in the beginning of albums, artists, and composers”. By default “The Beatles” sorts under B.
+- **Show CUE Disc Image Files:** see [Chapter 18 — Music Folders, Scanning and Tags](18%20Music%20Folders,%20Scanning%20and%20Tags.md).
+- **Stream Name In Title:** see [Chapter 23 — Network Streams](23%20Network%20Streams.md).
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, defaults, options and quoted texts.
+- **RESEARCH SUPPORTED:** the two resolved list titles (Header Buttons, Bottom Buttons).
+- **RUNTIME VERIFICATION REQUIRED:** defaults of Header and Bottom Buttons and Stream Name In Title (none declared), the categories available in Library List Options, and Feature Pack gating of Hide Unknown Artist.
+
+## Related
+
+- [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md)
+- [Chapter 18 — Music Folders, Scanning and Tags](18%20Music%20Folders,%20Scanning%20and%20Tags.md) · [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) · [Chapter 21 — Shuffle](21%20Shuffle.md)
+
+---
+
+← [Chapter 18 — Music Folders, Scanning and Tags](18%20Music%20Folders,%20Scanning%20and%20Tags.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) →
+
+
+=== Part 4 - Library and Playback/20 Playlists and the Queue.md ===
+
+---
+title: "Playlists and the Queue"
+chapter: 20
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "library_playlists"
+  - "library_queue"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 20
+
+# 20. Playlists and the Queue
+
+Poweramp distinguishes **playlists**, which are saved lists you build and keep, from the **Queue**, a temporary play-next list that interrupts the current category and then hands back. This chapter covers both: playlist import/export and entry handling, and the Queue's start, end, insertion and clearing rules.
+
+## Playlists
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Import System Library Playlists <sup>non-persistent</sup> | `playlists_import` | Action | — | — | — |
+| Export Poweramp Playlists <sup>non-persistent</sup> | `playlists_export` | Action | — | — | — |
+| Import Ratings | `pl_import_ratings` | Switch | On | — | — |
+| Playlist Insert Position | `playlist_insert_pos` | List | Not declared | Insert at start = `1`; Add to end = `0`; Shuffled = `2` | — |
+| Don't Add Duplicates | `pl_no_dups` | Switch | Off | — | — |
+| Remove Playlist Entries On Track Deletion | `pl_del_entry_w_track` | Switch | On | — | — |
+| Resolve Playlist Entries | `pl_auto_resolve` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Playlist Settings](../Appendices/Settings%20Reference/Playlist%20Settings.md).*
+
+
+- **Import System Library Playlists** and **Export Poweramp Playlists** move playlists between Poweramp and the Android media library or files. The file formats and locations used are not declared. **RUNTIME VERIFICATION REQUIRED.**
+- **Import Ratings:** ratings may be imported from newly imported playlists or from playlists opened in a file manager.
+
+> [!CAUTION]
+> **Import Ratings can overwrite current ratings.**
+> Per its APK text, ratings can be updated from an imported playlist, or simply from a playlist file opened in a file manager. An old playlist can therefore replace newer ratings. If your current ratings matter, turn **Import Ratings** off before importing or opening old playlists, and keep a backup ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)). **RUNTIME VERIFICATION REQUIRED:** which playlist formats carry ratings.
+- **Playlist Insert Position:** where tracks added to a playlist go: Insert at start (`1`), Add to end (`0`) or Shuffled (`2`). No default is declared.
+- **Don't Add Duplicates:** “Duplicates won't be added to playlist”.
+- **Remove Playlist Entries On Track Deletion:** the player can remove deleted tracks from playlists; when disabled, unresolved entries remain for later relinking.
+- **Resolve Playlist Entries:** the player attempts to relink unresolved playlist tracks during scans, while users can request a playlist rescan after moves or renames.
+
+**Playlist encodings.** `.m3u8` playlists are always read as UTF-8. Plain `.m3u` uses UTF-8 too while **Always Use UTF-8 for .m3u** is on (the default), and otherwise uses Tag Encoding ([Chapter 18 — Music Folders, Scanning and Tags](18%20Music%20Folders,%20Scanning%20and%20Tags.md)).
+
+**Keeping playlists intact after storage changes.** Leave **Resolve Playlist Entries** on so entries are re-matched after a scan. If entries still show as unplayable after you move folders or change SD cards, use the **Rescan** action on the Playlists category, as the APK text suggests.
+
+## The Queue
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Start Playing Queue | `queue_start` | List | After the current song (`2`) | Immediately = `1`; After the current song = `2`; After the current category/folder/album/... = `3` | — |
+| On Queue End | `queue_end` | List | `1` → Return to previous category† | Stay in Queue / repeat Queue; Return to previous category (positional†) | — |
+| Queue Insert Position | `queue_insert_pos` | List | Not declared | Normal = `0`; Shuffled = `2` | — |
+| Play Next Insert Position | `play_next_insert_pos` | List | Not declared | Normal = `0`; Shuffled = `2` | — |
+| Play Next: Start Queue | `q_next_forces_after_song` | Switch | On | — | — |
+| Always Clear On Add | `queue_clear_on_add` | Switch | Off | — | — |
+| Never Clear On Add | `queue_never_clear_on_add` | Switch | Off | — | — |
+| Ignore Shuffle | `queue_no_shuffle` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Playback Queue](../Appendices/Settings%20Reference/Playback%20Queue.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**Start Playing Queue** decides when queued tracks take over:
+
+- **Immediately** — stored value `1`
+- **After the current song** — stored value `2`
+- **After the current category/folder/album/...** — stored value `3`
+
+The default is **After the current song**. **On Queue End:**
+
+- **Stay in Queue / repeat Queue**
+- **Return to previous category**
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+The declared default is `1`. If the values follow option position (first = `0`), `1` is **Return to previous category**: when the Queue is exhausted, playback goes back to where you were. That mapping is an unverified inference: **Start Playing Queue** on the same screen numbers its options from `1`, and under that scheme `1` would be **Stay in Queue / repeat Queue**. Check **On Queue End** on your device.
+
+- **Queue Insert Position** and **Play Next Insert Position** each offer Normal or Shuffled. Neither declares a default.
+- **Play Next: Start Queue** (on by default): “Play Next forces option: After the current Song”. In other words, *Play Next* always starts the Queue after the current song, whatever **Start Playing Queue** is set to.
+- **Clearing:** by default the Queue is cleared only once all its songs have been played. **Always Clear On Add** clears it on every addition. **Never Clear On Add** never clears it on addition, although “Search results playback still clears Queue” ([Chapter 22 — Search](22%20Search.md)). Enable at most one of the two.
+- **Ignore Shuffle:** “Queue is always played in-order. Also affects Search results Shuffle”.
+
+## Typical setups
+
+| Habit | Settings |
+|---|---|
+| “Play these next, then carry on with my album” | Start: After the current song · End: Return to previous category (check the actual default on your device; see above) |
+| DJ-style rolling queue | Never Clear On Add · End: Stay in Queue / repeat Queue |
+| Queue is always played in order, even while the library shuffles | Ignore Shuffle |
+| Each new selection replaces the old Queue | Always Clear On Add |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, defaults, options and quoted texts.
+- **RUNTIME VERIFICATION REQUIRED:** import/export formats and paths, the defaults of the insert positions, and what happens if both clear options are enabled.
+
+## Related
+
+- [Playlist Settings](../Appendices/Settings%20Reference/Playlist%20Settings.md) · [Playback Queue](../Appendices/Settings%20Reference/Playback%20Queue.md)
+- [Chapter 21 — Shuffle](21%20Shuffle.md) · [Chapter 22 — Search](22%20Search.md)
+
+---
+
+← [Chapter 19 — Browsing the Library](19%20Browsing%20the%20Library.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 21 — Shuffle](21%20Shuffle.md) →
+
+
+=== Part 4 - Library and Playback/21 Shuffle.md ===
+
+---
+title: "Shuffle"
+chapter: 21
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "fade"
+  - "headset"
+  - "library_lists"
+  - "library_queue"
+  - "library_shuffle"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 21
+
+# 21. Shuffle
+
+Shuffle in Poweramp is more than a random order. You can tune how random it is, whether a manual pick reshuffles the list, how categories (albums, artists) are shuffled as units, and whether a folder hierarchy is flattened first. The settings are on **Settings › Library › Shuffle** (screen `library_shuffle`). Related options elsewhere control the Queue, crossfades and Bluetooth commands.
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Shuffle Randomization | `shuffle_random_factor` | Slider | Not declared | 0 to 12, step 2 (labels “Less Random” … “Full Random”) | — |
+| No Reshuffle | `no_reshuffle` | Switch | Not declared | — | — |
+| No Reshuffle For Large Lists | `no_reshuffle_for_large_lists` | Switch | Not declared | — | — |
+| Category Items Shuffle | `category_shuffle` | List | Not declared | Shuffle Songs/Categories = `4`; Shuffle Categories = `3`; Shuffle Songs = `2` | — |
+| Shuffle All Songs In Folder Hierarchy | `hier_flat_shf` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Shuffle Settings](../Appendices/Settings%20Reference/Shuffle%20Settings.md).*
+
+
+### Shuffle Randomization
+
+A slider from “Less Random” to “Full Random”, stored as 0–12 in steps of 2 (seven positions), with no declared default. **RUNTIME VERIFICATION REQUIRED:** what “less random” does. **GENERAL PRINCIPLE:** players commonly reduce randomness by spreading out tracks from the same artist or album, so that true randomness doesn't produce clusters that feel non-random.
+
+### Reshuffling
+
+- **No Reshuffle:** “Don't apply a new shuffle when any track is selected from the current playing list”.
+- **No Reshuffle For Large Lists:** “Don't reset shuffle order when a new track is manually selected from a very large list”.
+
+### Category shuffle
+
+**Category Items Shuffle** sets what the list-header Shuffle button does in categories such as Artists or Genres:
+
+- **Shuffle Songs/Categories** — stored value `4`: List header Shuffle button shuffles sub-categories and songs within those categories
+- **Shuffle Categories** — stored value `3`: List header Shuffle button shuffles sub-categories only, songs are in order
+- **Shuffle Songs** — stored value `2`: List header Shuffle button shuffles All (category) Songs instead of sub-Albums. Applied to Artists, Album Artists, Genres, Years, Composers
+
+Its note: “Not applied in Folders Hierarchy”.
+
+### Folder hierarchy
+
+**Shuffle All Songs In Folder Hierarchy** (on by default): the mode shuffles throughout a folder hierarchy and can be activated by its header Shuffle button.
+
+## Related behaviour elsewhere
+
+| Setting | Screen | Effect on shuffle |
+|---|---|---|
+| **Ignore Shuffle** | Queue | the Queue always plays in order; also affects shuffle of search results ([Chapter 20](20%20Playlists%20and%20the%20Queue.md), [Chapter 22](22%20Search.md)) |
+| **Auto-advance Fading** = Shuffled songs | Fade | crossfade only while shuffling ([Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)) |
+| **Ignore Repeat/Shuffle** | Headset/Bluetooth | ignores shuffle and repeat commands from Bluetooth devices ([Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)) |
+| Notification and Android Auto buttons | Buttons | a Shuffle action can be assigned to a media button ([Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)) |
+| **Click Restarts Track** | Lists | when this option is disabled, a list tap continues the same track “but still change[s] category and re-shuffle[s] if needed” ([Chapter 19](19%20Browsing%20the%20Library.md)) |
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, options, stored values, summaries and the hierarchy default.
+- **RUNTIME VERIFICATION REQUIRED:** the randomization algorithm and its default, and the defaults of the reshuffle options and category mode.
+
+## Related
+
+- [Shuffle Settings](../Appendices/Settings%20Reference/Shuffle%20Settings.md)
+- [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) · [Chapter 22 — Search](22%20Search.md)
+
+---
+
+← [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 22 — Search](22%20Search.md) →
+
+
+=== Part 4 - Library and Playback/22 Search.md ===
+
+---
+title: "Search"
+chapter: 22
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "library_queue"
+  - "library_search"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 22
+
+# 22. Search
+
+Library search finds tracks, albums, artists and other categories. The search settings (screen `library_search`, reached from **Settings › Library › Search**) decide which categories are searched, which fields are matched, and what is played when you start playback from the results.
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Search Categories | `list_opts` | Action | — | — | — |
+| Search Track Titles Only | `search_track_titles_only` | Switch | Not declared | — | — |
+| Play Tracks Only | `search_play_tracks` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Search Settings](../Appendices/Settings%20Reference/Search%20Settings.md).*
+
+
+- **Search Categories** opens a selector for the categories included in search. Its options are not declared in the XML.
+- **Search Track Titles Only:** “If disabled, track album and artist are also used for the search”.
+- **Play Tracks Only:** when track results exist, Play Tracks Only ignores category results; otherwise matching categories are played.
+
+An information row (`msg`) at the top of the screen has runtime text.
+
+## How search results interact with the Queue
+
+Starting playback from search results involves the Queue:
+
+- **Never Clear On Add** keeps the Queue on additions, but the APK adds “Search results playback still clears Queue” ([Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md)).
+- **Ignore Shuffle** also “affects Search results Shuffle”.
+
+## What plays when you start from the results
+
+The two playback options and the Queue rules combine as follows (APK texts; exact result ordering is **RUNTIME VERIFICATION REQUIRED**):
+
+| Search result contains | Play Tracks Only | What plays |
+|---|---|---|
+| Tracks and categories (albums, artists …) | on | only the found tracks; other found categories are ignored |
+| Tracks and categories | off | the found tracks and the found categories (inferred; **RUNTIME VERIFICATION REQUIRED**) |
+| Categories only (no tracks) | on or off | the found categories (“If there are no tracks, found categories will be played”) |
+
+In every case, starting playback from search results clears the Queue, even with **Never Clear On Add** enabled. If **Ignore Shuffle** (Queue) is on, shuffle of search results is also affected ([Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md), [Chapter 21 — Shuffle](21%20Shuffle.md)).
+
+## Tips
+
+- If searches return too much, turn on **Search Track Titles Only**. Tracks then match by title only, instead of also by their album and artist. Album and artist *categories* may still match (see **Search Categories**).
+- To find a specific song by title among many similarly named albums, combine **Search Track Titles Only** with **Play Tracks Only**.
+- If you rely on the Queue, remember that playing from search results clears it. Prefer an enqueue action, such as the List Item Action “Enqueue and stay in the list” ([Chapter 19 — Browsing the Library](19%20Browsing%20the%20Library.md)). **RUNTIME VERIFICATION REQUIRED:** whether that option applies to search result lists.
+
+## Settings search is a different feature
+
+The Settings screens appear to have their own search (**RESEARCH SUPPORTED**, inferred from search-related attributes; see [Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)). The options in this chapter apply only to library search.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys and quoted texts.
+- **RUNTIME VERIFICATION REQUIRED:** the available search categories, the default states (none declared), and matching rules (prefix, substring, diacritics).
+
+## Related
+
+- [Search Settings](../Appendices/Settings%20Reference/Search%20Settings.md)
+- [Chapter 20 — Playlists and the Queue](20%20Playlists%20and%20the%20Queue.md) · [Chapter 21 — Shuffle](21%20Shuffle.md)
+
+---
+
+← [Chapter 21 — Shuffle](21%20Shuffle.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 23 — Network Streams](23%20Network%20Streams.md) →
+
+
+=== Part 4 - Library and Playback/23 Network Streams.md ===
+
+---
+title: "Network Streams"
+chapter: 23
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa"
+  - "library_lists"
+  - "misc"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 23
+
+# 23. Network Streams
+
+Besides local files, Poweramp can play network streams such as internet radio and other HTTP audio streams. Build 1031 declares a small group of stream settings: connection timeout, buffer size, the HTTP User-Agent, how stream titles are formed, and how artwork is chosen. Stream handling beyond these settings (how streams are added, which protocols and playlist formats are supported, metadata parsing) is not part of the extracted settings XML, so this chapter documents the declared controls and marks the rest as outside the evidence.
+
+## Connection and buffering
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Network Stream Timeout | `stream_timeout_ms` | Slider | 30 s (`30000`) | Positions: 1 s, 5 s, 10 s, 15 s, 30 s, 60 s, 120 s, 300 s, Never | — |
+| Network Stream Buffer | `stream_buffer_bytes` | Slider | 1.00 MB (`1048576`) | 0.50 MB to 4.00 MB, step 10 KiB (`10240` bytes) (labels “Small” … “More”) | — |
+| User Agent | `user_agent` | Text field | Not declared | Free text | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Network Stream Timeout** is a slider with fixed positions: 1, 5, 10, 15, 30, 60, 120 and 300 seconds, or **Never**. The default is 30 s. **GENERAL PRINCIPLE:** this is how long Poweramp waits on a stalled connection before giving up. A longer timeout rides out brief network drops (for example on a train) at the cost of slower failure. “Never” effectively disables the timeout.

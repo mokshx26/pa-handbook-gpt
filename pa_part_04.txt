@@ -1,0 +1,1828 @@
+| `_presets_to_peq` | Export Presets to the Poweramp Equalizer app | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `previous_resets` | << Button Resets Current Track | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `privacy` | Privacy Policy | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `process_cues` | Parse CUE Files | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `purchase_faq` | Purchase FAQ | `support` | [Support](Settings%20Reference/Support.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+
+## Q
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `q_next_forces_after_song` | Play Next: Start Queue | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `queue_clear_on_add` | Always Clear On Add | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `queue_end` | On Queue End | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `queue_insert_pos` | Queue Insert Position | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `queue_never_clear_on_add` | Never Clear On Add | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `queue_no_shuffle` | Ignore Shuffle | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `queue_start` | Start Playing Queue | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+
+## R
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `rating_type` | Rating Type | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `reconfig_delay_ms` | Reconfiguration Delay | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `resampler_cutoff` | Resampler Cutoff Frequency Ratio | `audio_resampler` | [Resampler Settings](Settings%20Reference/Resampler%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `resampler_type` | Resampler Type | `audio_resampler` | [Resampler Settings](Settings%20Reference/Resampler%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `rescan_folders` | Rescan | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `rescan_lyrics_tags` | Rescan Lyrics Tags | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `reset_eq_presets` | Restore Equalizer Presets | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `reset_eq_presets` | Restore Equalizer Presets | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `reset_negative_aa_status` | Reset Negative Status | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `reset_reverb_presets` | Restore Reverb Presets | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `reset_stats` | Reset stats | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `restore_defaults` | Restore Defaults | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_resampler` | [Resampler Settings](Settings%20Reference/Resampler%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | — |
+| `restore_defaults` | Restore Defaults | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | — |
+| `restore_defaults` | Restore Defaults | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | — |
+| `restore_defaults` | Restore Defaults | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | — |
+| `restore_defaults` | Restore Defaults | `library_search` | [Search Settings](Settings%20Reference/Search%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `peq_equ_tone` | [Bass and Treble Tone Settings](Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `rg` | [ReplayGain Settings](Settings%20Reference/ReplayGain%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | — |
+| `restore_defaults` | Restore Defaults | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | — |
+| `restore_defaults` | Restore Defaults | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | — |
+| `restore_defaults` | Restore Defaults | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | — |
+| `restore_defaults` | Restore Defaults | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | — |
+| `restore_pos` | Store/Restore Per Track Progress | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `restore_pos_min_dur` | Track Duration For Per Track Progress and -10/+10s Buttons | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `restore_purchase` | In-App Purchases on Google Play | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `restore_purchase` | Restore Purchases | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `restore_unlocker` | Unlocker Purchase on Google Play | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `resume_after_call` | Resume After Call | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `resume_on_bt` | Resume On Bluetooth | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `resume_on_focus` | Resume On Focus Gain | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `resume_on_headset` | Resume On Wired Headset | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `resume_on_mount` | Wait For Storage | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `resume_on_resume` | Resume On Reopen | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `resume_on_start` | Resume On Start | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `rg` | Replay Gain (RG) | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `rg_default_mb` | Preamp for songs without RG info | `rg` | [ReplayGain Settings](Settings%20Reference/ReplayGain%20Settings.md) | [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| `rg_preamp_mb` | RG preamp | `rg` | [ReplayGain Settings](Settings%20Reference/ReplayGain%20Settings.md) | [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| `rg_source` | Source | `rg` | [ReplayGain Settings](Settings%20Reference/ReplayGain%20Settings.md) | [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| `rg_type` | Replay Gain | `rg` | [ReplayGain Settings](Settings%20Reference/ReplayGain%20Settings.md) | [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| `root_hier_immediate` | Folders Hierarchy Immediate Root | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `rustore` | RuStore | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## S
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `sample_bits_static` | (untitled `sample_bits_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| `sample_fmt` | Sample Format | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| `sample_rate` | Sample Rate | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `sample_rate_static` | (untitled `sample_rate_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+| `scan_min_track_duration` | Ignore Short Tracks (Notifications, etc.) | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `scan_no_wait` | Rescan Immediately | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `scan_post_system` | System Media Scanner/MTP | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `scan_post_usb_mount` | USB Disconnection/SD Card Mount | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `scan_providers` | Scan Providers | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `scrobble_to_last_fm` | Scrobble via Official Last.fm app | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `scrobble_to_simple_last_fm` | Scrobble via Simple Scrobbler | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `search_play_tracks` | Play Tracks Only | `library_search` | [Search Settings](Settings%20Reference/Search%20Settings.md) | [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `search_track_titles_only` | Search Track Titles Only | `library_search` | [Search Settings](Settings%20Reference/Search%20Settings.md) | [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `send_errors` | Send Errors To Developer | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `send_log` | Send Log | `support` | [Support](Settings%20Reference/Support.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `send_mediasession_q` | Now Playing List For Connected Devices/Apps | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `send_metachanged` | Metachanged Intent | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `send_old_api_aa` | Send Album Art for old API | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `set_codec_sr` | Set BT Codec Parameters | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| `set_codec_sr_hint` | (untitled `set_codec_sr_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| `settings_export` | Export Settings/Data | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `settings_font` | Settings Font | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `settings_import` | Import Settings/Data | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `settings_theme` | Settings Theme | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `show_counter` | Track Counter | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `show_cue_source` | Show CUE Disc Image Files | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `show_unsplit_cats` | Show Unsplit Combined Categories | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `shuffle_random_factor` | Shuffle Randomization | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `shutdown_intent` | Shutdown Intent | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `skip_video` | Ignore Video Tracks | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `some_saf_folders_unavailable` | (untitled `some_saf_folders_unavailable`) | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `sr_and_format_warnings` | (untitled `sr_and_format_warnings`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `start_at_lib` | Start at Library | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `static_navbar` | Static Navbar | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `status_lib` | Navigate to the List | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `stream_buffer_bytes` | Network Stream Buffer | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md) |
+| `stream_name_in_title` | Stream Name In Title | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md) |
+| `stream_timeout_ms` | Network Stream Timeout | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md) |
+| `sub_aa_buttons_no_gap` | Prefer No Gap | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `sub_aa_buttons_no_lp_edit` | Do Not Edit On Long Press | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `suggest_autoeq` | Suggest AutoEq Presets | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| `sync_hw_volume` | Synchronize Hardware Volume | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `sync_hw_volume_hint` | (untitled `sync_hw_volume_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+
+## T
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `tag_encoding` | Tag Encoding | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `target_alt_sr_quirk` | USB DAC Sample Rate Quirk | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `theme_list` | Built-in Skins | `ui_theme` | [Theme Settings](Settings%20Reference/Theme%20Settings.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `theme_list_3rdparty` | 3rd Party Skins | `ui_theme` | [Theme Settings](Settings%20Reference/Theme%20Settings.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `title_filename` | Filename As Title | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `tone_labels` | Tone Values | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `top_output_info` | (untitled `top_output_info`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `top_output_info2` | (untitled `top_output_info2`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `track_disc_meta` | Show Disc | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `track_end_silence_ms` | Silence Between Tracks | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `track_num_type` | Show Track Number | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `translations` | Translations | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `_trebleFreq` | (untitled `_trebleFreq`) | `peq_equ_tone` | [Bass and Treble Tone Settings](Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `_trebleQ` | (untitled `_trebleQ`) | `peq_equ_tone` | [Bass and Treble Tone Settings](Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `tweaks` | Tweaks | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | — |
+
+## U
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `uber_level` | (untitled `uber_level`) | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `uber_level` | (untitled `uber_level`) | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `ui` | Look and Feel | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `ui_icon` | Icon | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `ui_lyrics` | Lyrics | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | — |
+| `ui_notify` | Notifications | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | — |
+| `ui_player` | Player Screen | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | — |
+| `ui_theme` | Skin | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `updates` | Update | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | — |
+| `usb_activity` | Show Poweramp for USB DACs | `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `use_albumartist` | Album Artist Label for Tracks | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `use_albumartist_albumartists` | Album Artist Label for Album Artist Tracks | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `use_albumartist_albums` | Album Artist Label for Albums | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `use_stream3_player` | Emulate Media Stream (for Hi-Res output) | `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `use_wakelock` | Use Wakelock | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `user_agent` | User Agent | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md) |
+
+## V
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `vis` | Visualization | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `vis_aa_visible` | Visible Album Art | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_controls_faded_alpha` | Faded Controls Opacity | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_extra_delay_info` | Visualization Delay | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_frs_type` | Equalizer Screen Spectrum | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_fs_hide_bars` | Hide System Bars For Full Screen | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `vis_full_rescan` | Full Presets Rescan | `space` | [Storage and Maintenance](Settings%20Reference/Storage%20and%20Maintenance.md) | [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `vis_full_rescan` | Full Presets Rescan | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `vis_ignore_touch_faded` | Ignore Touch | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_in_lib` | Visualization in Library | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_latency_ms` | Visualization/Lyrics Delay | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `vis_list_faded_alpha` | Track Opacity | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_panel_faded_alpha` | Top Visualization Panel Opacity | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_preset_change_sec` | Preset Duration | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_rescan` | Rescan Presets | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_rescan_hint` | (untitled `vis_rescan_hint`) | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | — |
+| `vis_temp_ui_ms` | UI Timeout | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `vis_use_compact_bars` | Scaled Bars For Faded Controls | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `visit_crowdin` | Poweramp Crowdin Project | `translations` | [Translations](Settings%20Reference/Translations.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `visit_site_about` | Visit Website | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `volume_keys_long_press_cat` | Volume Keys Long Press | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | — |
+| `volume_keys_long_press_hint` | (untitled `volume_keys_long_press_hint`) | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `volume_levels` | Volume Levels | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `volume_popup` | Volume Panel | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `volume_type` | Volume Type | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `volume_type_hints` | (untitled `volume_type_hints`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `volume_type_static` | (untitled `volume_type_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+
+## W
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `warmup` | USB DAC Warmup on Startup | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `website` | Website | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+---
+
+← [Glossary](Glossary.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md)
+
+
+=== Appendices/Settings Reference/About Poweramp.md ===
+
+---
+title: "About Poweramp"
+screen_id: "general"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 13
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# About Poweramp
+
+About: version and changelog, update checks (including beta), website, translations, open-source licences, privacy policy, and the Addons category.
+
+| Property | Value |
+|---|---|
+| Screen ID | `general` |
+| In-app location | Settings › About |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “About” (`general`) |
+| Links to | [Feature Packages](Feature%20Packages.md) (`feature_packages`); [Translations](Translations.md) (`translations`) |
+| Declared entries | 13 — action or navigation 2, category 3, other 6, toggle 2 |
+| Resource files | `xml/general.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 37 — About, Updates and Support](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Feature Packages | `feature_packages` | Link | — | — | — |
+| 2 | Version/Changelog | `about_version` | Action | — | — | — |
+| 3 | (untitled `uber_level`) | `uber_level` | Status | — | — | — |
+| 4 | Update | `updates` | Category | — | — | — |
+| 8 | Other | `other` | Category | — | — | — |
+| 13 | Addons | `addons` | Category | — | — | — |
+
+**Category: Update**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 5 | Check For Updates | `check_updates` | Switch | Not declared | — | — |
+| 6 | Check For Beta Versions | `check_beta_updates` | Switch | Not declared | — | Check For Updates (`check_updates`) |
+| 7 | Check Now <sup>non-persistent</sup> | `check_update` | Action | — | — | — |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 9 | Visit Website | `visit_site_about` | Link | — | — | — |
+| 10 | Translations | `translations` | Link | — | — | — |
+| 11 | Open Source Licenses | `oss` | Action | — | — | — |
+| 12 | Privacy Policy | `privacy` | Link | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Feature Packages
+
+- **Key:** `feature_packages`
+- **Control:** Link (`FeaturePackRedirectPref`)
+- **Opens:** [Feature Packages](Feature%20Packages.md) (`feature_packages`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 2. Version/Changelog
+
+- **Key:** `about_version`
+- **Control:** Action (`Preference`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 3. (untitled uber_level)
+
+- **Key:** `uber_level`
+- **Control:** Status (`UberLevelPref`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 4. Update
+
+- **Key:** `updates`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml/general.xml`
+- **Evidence note:** Groups: Check For Updates, Check For Beta Versions, Check Now.
+
+### 5. Check For Updates
+
+- **Key:** `check_updates`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Update
+- **Declared default:** Not declared
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Check For Beta Versions
+
+- **Key:** `check_beta_updates`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Update
+- **Declared default:** Not declared
+- **Depends on:** Check For Updates (`check_updates`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Check Now
+
+- **Key:** `check_update`
+- **Control:** Action (`ProgressPreference`)
+- **Category:** Update
+- **Markers:** non-persistent
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 8. Other
+
+- **Key:** `other`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml/general.xml`
+- **Evidence note:** Groups: Visit Website, Translations, Open Source Licenses, Privacy Policy.
+
+### 9. Visit Website
+
+- **Key:** `visit_site_about`
+- **Control:** Link (`PreferenceScreen`)
+- **Category:** Other
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** `app:skipSearch="play,huawei"` names specific app editions; interpretation (hidden from settings search in those editions) is inferred.
+
+### 10. Translations
+
+- **Key:** `translations`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Other
+- **Opens:** [Translations](Translations.md) (`translations`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 11. Open Source Licenses
+
+- **Key:** `oss`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 12. Privacy Policy
+
+- **Key:** `privacy`
+- **Control:** Link (`PreferenceScreen`)
+- **Category:** Other
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+### 13. Addons
+
+- **Key:** `addons`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml/general.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+## Screen-level evidence notes
+
+- `visit_site_about` carries `app:skipSearch="play,huawei"`, which suggests edition-specific handling in the Play and Huawei editions. This is an inference.
+- The `addons` category is declared empty; its runtime contents are not established.
+- Update-check behaviour per storefront edition is not established by the XML.
+
+---
+
+← [Feature Packages](Feature%20Packages.md) · [Settings Reference Index](Index.md) · [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Album Art Settings.md ===
+
+---
+title: "Album Art Settings"
+screen_id: "aa"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 18
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Album Art Settings
+
+Album art downloading, image cache maintenance, and advanced image handling for the player, lists, streams, and external media consumers (lock screen, widgets, Android Auto, smartwatches).
+
+| Property | Value |
+|---|---|
+| Screen ID | `aa` |
+| In-app location | Settings › Album Art |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Album Art” (`aa`) |
+| Declared entries | 18 — action or navigation 3, adjustable 1, category 1, toggle 13 |
+| Resource files | `xml-v22/aa.xml`, `xml/aa.xml` |
+| Explained in | [Chapter 23 — Network Streams](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27 — Album Art and Backgrounds](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 31 — Lock Screen](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32 — Android Auto and Connected Apps](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Download | `pref_aa_downloading` | Category | — | — | — |
+| 18 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Download**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 2 | Download Album Art | `download_album_art` | Switch | Off | — | — |
+| 3 | Download Artist Images | `download_artist_art` | Switch | Off | — | — |
+| 4 | High Resolution | `aa_download_hd` | Switch | Off | — | — |
+| 5 | Download Only On Wi-Fi | `download_aa_wifi_only` | Switch | On | — | — |
+| 6 | Reset Negative Status <sup>non-persistent</sup> | `reset_negative_aa_status` | Action | — | — | — |
+| 7 | Delete Cache <sup>non-persistent</sup> | `clear_aa_cache` | Action | — | — | — |
+
+**Category: Advanced Tweaks**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 8 | Force Default Image | `aa_force_default` | Switch | Off | — | — |
+| 9 | Use 24-bit RGB | `aa_8888` | Switch | Off | — | — |
+| 10 | Send High Resolution Album Art | `aa_hi_res_for_apis` | Switch | Off | — | — |
+| 11 | Always Send Album Art | `aa_always` | Switch | Off | — | — |
+| 12 | API Compatibility <sup>Experiment</sup> | `aa_no_ashmem` | Switch | Off | — | — |
+| 13 | Also Search By Title/Filename | `download_if_no_tags` | Switch | On | — | — |
+| 14 | Prefer Downloaded Album Art | `prefer_downloaded_aa` | Switch | Off | — | — |
+| 15 | Aspect Ratio | `aa_aspect` | List | `0` → Default† | Default; Keep Aspect Ratio; Square (positional†) | — |
+| 16 | Increase Resolution <sup>Experiment</sup> | `aa_higher_res` | Switch | Off | — | — |
+| 17 | Prefer Track Cover for Streams | `aa_per_stream_track` | Switch | Off | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Download
+
+- **Key:** `pref_aa_downloading`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Evidence note:** Groups: Download Album Art, Download Artist Images, High Resolution, Download Only On Wi-Fi, Reset Negative Status, Delete Cache.
+
+### 2. Download Album Art
+
+- **Key:** `download_album_art`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Download
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 3. Download Artist Images
+
+- **Key:** `download_artist_art`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Download
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 4. High Resolution
+
+- **Key:** `aa_download_hd`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Download
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 5. Download Only On Wi-Fi
+
+- **Key:** `download_aa_wifi_only`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Download
+- **Declared default:** On
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 6. Reset Negative Status
+
+- **Key:** `reset_negative_aa_status`
+- **Control:** Action (`Preference`)
+- **Category:** Download
+- **Markers:** non-persistent
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 7. Delete Cache
+
+- **Key:** `clear_aa_cache`
+- **Control:** Action (`Preference`)
+- **Category:** Download
+- **Markers:** non-persistent
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 8. Force Default Image
+
+- **Key:** `aa_force_default`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 9. Use 24-bit RGB
+
+- **Key:** `aa_8888`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 10. Send High Resolution Album Art
+
+- **Key:** `aa_hi_res_for_apis`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 11. Always Send Album Art
+
+- **Key:** `aa_always`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 12. API Compatibility
+
+- **Key:** `aa_no_ashmem`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Markers:** Experiment
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 13. Also Search By Title/Filename
+
+- **Key:** `download_if_no_tags`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** On
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 14. Prefer Downloaded Album Art
+
+- **Key:** `prefer_downloaded_aa`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 15. Aspect Ratio
+
+- **Key:** `aa_aspect`
+- **Control:** List (`TagListPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** `0` → Default†
+- **Options:**
+  - Default — Keep landscape and square album art / images ratio
+  - Keep Aspect Ratio — Keep album art / images aspect ratio as is. Tall images won't fit fully some UI elements
+  - Square — Album art / images are always square
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 16. Increase Resolution
+
+- **Key:** `aa_higher_res`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Markers:** Experiment
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 17. Prefer Track Cover for Streams
+
+- **Key:** `aa_per_stream_track`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+- **Discussed in:** [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 18. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/aa.xml`, `xml/aa.xml`
+
+## Screen-level evidence notes
+
+- Three entries are actions (Reset Negative Status, Delete Cache, Restore Defaults); two are marked Experiment (`aa_no_ashmem`, `aa_higher_res`).
+- `aa_hi_res_for_apis` states that Lock Screen ➔ Blur takes priority over it; see the `lockscreen` reference.
+
+---
+
+← [Index](Index.md) · [Settings Reference Index](Index.md) · [Background Appearance Settings](Background%20Appearance%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Application Icon.md ===
+
+---
+title: "Application Icon"
+screen_id: "ui_icon"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 1
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Application Icon
+
+Launcher icon selection.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_icon` |
+| In-app location | Settings › Look and Feel › Icon |
+| Reached from | [Look and Feel](Look%20and%20Feel.md) → “Icon” (`ui_icon`) |
+| Declared entries | 1 — category 1 |
+| Resource files | `xml/ui_icon.xml` |
+| Explained in | — |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Icons | `icon_list` | Category | — | — | — |
+
+## Entry details
+
+### 1. Icons
+
+- **Key:** `icon_list`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml/ui_icon.xml`
+
+## Screen-level evidence notes
+
+- Only the `icon_list` category is declared; the icons are populated at runtime.
+
+---
+
+← [Look and Feel](Look%20and%20Feel.md) · [Settings Reference Index](Index.md) · [Lyrics Settings](Lyrics%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Audio Advanced Tweaks.md ===
+
+---
+title: "Audio Advanced Tweaks"
+screen_id: "audio_tweaks"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 10
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Audio Advanced Tweaks
+
+Volume step count, the custom volume panel, pause/resume on zero volume, the MusicFX system-effects button, an audio-focus workaround, tracker-module decoder controls, and EQ/reverb preset restoration.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_tweaks` |
+| In-app location | Settings › Audio › Advanced Tweaks |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Advanced Tweaks” (`audio_tweaks`) |
+| Declared entries | 10 — action or navigation 3, adjustable 3, toggle 4 |
+| Resource files | `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml` |
+| Explained in | [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03 — Volume Control and DVC](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 16 — Calls, Notifications and Interruptions](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 24 — Tracker Module Playback](../../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+**Category: Volume**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Volume Levels | `volume_levels` | List | System Default (`0`) | System Default = `0`; 30 = `30`; 50 = `51`; 75 = `76`; 100 = `101` | — |
+| 2 | Volume Panel | `volume_popup` | Switch | Not declared | — | — |
+| 3 | Pause/Resume on Volume <sup>Experiment</sup> | `pause_on_volume` | Switch | Not declared | — | — |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 4 | MusicFX | `allow_platform_fx` | Switch | Off | — | — |
+| 5 | Force Audio On Audio Focus Change | `force_audio_on_focus` | Switch | Not declared | — | — |
+| 6 | Tracker Decoder Extra Gain | `mod_gain_mb` | Knob | Not declared | −10.0 dB to 10.0 dB, step 1.0 dB | — |
+| 7 | Tracker Decoder Stereo Separation | `mod_separation` | Knob | Not declared | 0% to 200%, step 10% | — |
+| 8 | Restore Equalizer Presets | `reset_eq_presets` | Action | — | — | — |
+| 9 | Restore Reverb Presets | `reset_reverb_presets` | Action | — | — | — |
+| 10 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Volume Levels
+
+- **Key:** `volume_levels`
+- **Control:** List (`NumberListPreference`)
+- **Category:** Volume
+- **Declared default:** System Default (`0`)
+- **Options:**
+  - System Default — `0`
+  - 30 — `30`
+  - 50 — `51`
+  - 75 — `76`
+  - 100 — `101`
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+
+### 2. Volume Panel
+
+- **Key:** `volume_popup`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Volume
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Pause/Resume on Volume
+
+- **Key:** `pause_on_volume`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Volume
+- **Declared default:** Not declared
+- **Markers:** Experiment
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 4. MusicFX
+
+- **Key:** `allow_platform_fx`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Other
+- **Declared default:** Off
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 5. Force Audio On Audio Focus Change
+
+- **Key:** `force_audio_on_focus`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Tracker Decoder Extra Gain
+
+- **Key:** `mod_gain_mb`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Range:** −10.0 dB to 10.0 dB, step 1.0 dB
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 24](../../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Tracker Decoder Stereo Separation
+
+- **Key:** `mod_separation`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Range:** 0% to 200%, step 10%
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 24](../../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** `app:valueFormat` is `%.0f%%` (percent) while `app:label` is `%.1fdB`; the percent format matches the 0–200 range and is used here. Recorded as a resource inconsistency.
+
+### 8. Restore Equalizer Presets
+
+- **Key:** `reset_eq_presets`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 9. Restore Reverb Presets
+
+- **Key:** `reset_reverb_presets`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 10. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Source:** `xml-v22/audio_tweaks.xml`, `xml/audio_tweaks.xml`
+
+## Screen-level evidence notes
+
+- `mod_gain_mb` and `mod_separation` declare ranges but no defaults.
+- The tracker formats named in the APK text are “.mod, *.s3c, *.xm, *.it”. “s3c” is preserved verbatim; it is probably a typo for `.s3m` (ScreamTracker 3), but that is unconfirmed.
+
+---
+
+← [Resampler Settings](Resampler%20Settings.md) · [Settings Reference Index](Index.md) · [Purchase Methods](Purchase%20Methods.md) →
+
+
+=== Appendices/Settings Reference/Audio Focus.md ===
+
+---
+title: "Audio Focus"
+screen_id: "audio_focus"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 12
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Audio Focus
+
+How Poweramp reacts to Android audio focus: calls, short interruptions (notifications, navigation), permanent focus loss, ducking, and resume-on-start behaviour.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_focus` |
+| In-app location | Settings › Audio › Audio Focus |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Audio Focus” (`audio_focus`) |
+| Links to | [Individual Audio Output Settings](Individual%20Audio%20Output%20Settings.md) (`cc_af_warning`) |
+| Declared entries | 12 — action or navigation 1, category 1, other 1, toggle 9 |
+| Resource files | `xml-v22/audio_focus.xml`, `xml/audio_focus.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 15 — Chromecast Output](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16 — Calls, Notifications and Interruptions](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Resume After Call | `resume_after_call` | Switch | On | — | — |
+| 2 | Resume On Start | `resume_on_start` | Switch | Off | — | — |
+| 3 | Resume On Reopen | `resume_on_resume` | Switch | On | — | Resume On Start (`resume_on_start`) |
+| 4 | Wait For Storage | `resume_on_mount` | Switch | Off | — | Resume On Start (`resume_on_start`) |
+| 5 | (untitled `cc_af_warning`) | `cc_af_warning` | Link | — | — | — |
+| 6 | Audio Focus | `audio_focus_cat` | Category | — | — | — |
+| 12 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Audio Focus**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Short Audio Focus Change / Calls | `af_short` | Switch | On | — | — |
+| 8 | Pause In Call | `pause_in_call` | Switch | On | — | — |
+| 9 | Resume On Focus Gain | `resume_on_focus` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
+| 10 | Duck Volume | `af_short_duck` | Switch | On | — | Short Audio Focus Change / Calls (`af_short`) |
+| 11 | Permanent Audio Focus Change | `af_permanent` | Switch | On | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Resume After Call
+
+- **Key:** `resume_after_call`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 2. Resume On Start
+
+- **Key:** `resume_on_start`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 3. Resume On Reopen
+
+- **Key:** `resume_on_resume`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Depends on:** Resume On Start (`resume_on_start`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 4. Wait For Storage
+
+- **Key:** `resume_on_mount`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Depends on:** Resume On Start (`resume_on_start`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 5. (untitled cc_af_warning)
+
+- **Key:** `cc_af_warning`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Individual Audio Output Settings](Individual%20Audio%20Output%20Settings.md) (`audio_output_device_opts?uniqName=com.maxmpz.audioplayer/output.cc&device=chromecast#no_af`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 6. Audio Focus
+
+- **Key:** `audio_focus_cat`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Evidence note:** Groups: Short Audio Focus Change / Calls, Pause In Call, Resume On Focus Gain, Duck Volume, Permanent Audio Focus Change.
+
+### 7. Short Audio Focus Change / Calls
+
+- **Key:** `af_short`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Audio Focus
+- **Declared default:** On
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 8. Pause In Call
+
+- **Key:** `pause_in_call`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Audio Focus
+- **Declared default:** On
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 9. Resume On Focus Gain
+
+- **Key:** `resume_on_focus`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Audio Focus
+- **Declared default:** On
+- **Depends on:** Short Audio Focus Change / Calls (`af_short`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 10. Duck Volume
+
+- **Key:** `af_short_duck`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Audio Focus
+- **Declared default:** On
+- **Depends on:** Short Audio Focus Change / Calls (`af_short`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 11. Permanent Audio Focus Change
+
+- **Key:** `af_permanent`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Audio Focus
+- **Declared default:** On
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+- **Discussed in:** [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+
+### 12. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_focus.xml`, `xml/audio_focus.xml`
+
+## Screen-level evidence notes
+
+- `cc_af_warning` links directly to the Chromecast output options with the anchor `#no_af` (Ignore Audio Focus).
+
+---
+
+← [Equalizer Settings](Equalizer%20Settings.md) · [Settings Reference Index](Index.md) · [Individual Audio Output Settings](Individual%20Audio%20Output%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Audio Output Advanced Tweaks.md ===
+
+---
+title: "Audio Output Advanced Tweaks"
+screen_id: "audio_outputs_tweaks"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 5
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Audio Output Advanced Tweaks
+
+Output-level compatibility workarounds: USB DAC auto-activation, forcing the speaker off for Hi-Res output, media-stream emulation, and the output detection log.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_outputs_tweaks` |
+| In-app location | Settings › Audio › Audio Outputs › Advanced Tweaks |
+| Reached from | [Audio Output Selection](Audio%20Output%20Selection.md) → “Advanced Tweaks” (`audio_outputs_tweaks`) |
+| Links to | `audio_platform_log` — not inventoried (`audio_platform_log`) |
+| Declared entries | 5 — action or navigation 1, other 1, toggle 3 |
+| Resource files | `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 12 — Choosing an Audio Output](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13 — USB DAC Setup and Compatibility](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 16 — Calls, Notifications and Interruptions](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Show Poweramp for USB DACs <sup>non-persistent</sup> | `usb_activity` | Switch | Not declared | — | — |
+| 2 | Force Speaker Off (for Hi-Res Output) | `force_no_speaker` | Switch | Not declared | — | — |
+| 3 | Emulate Media Stream (for Hi-Res output) | `use_stream3_player` | Switch | Off | — | — |
+| 4 | Audio Outputs Detection Log | `audio_platform_log` | Link | — | — | — |
+| 5 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Show Poweramp for USB DACs
+
+- **Key:** `usb_activity`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Force Speaker Off (for Hi-Res Output)
+
+- **Key:** `force_no_speaker`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Emulate Media Stream (for Hi-Res output)
+
+- **Key:** `use_stream3_player`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### 4. Audio Outputs Detection Log
+
+- **Key:** `audio_platform_log`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** `audio_platform_log`
+- **Source:** `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Navigation target `audio_platform_log` is not one of the 42 inventoried screens; its content is outside the extracted evidence.
+
+### 5. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_outputs_tweaks.xml`, `xml/audio_outputs_tweaks.xml`
+
+## Screen-level evidence notes
+
+- `audio_platform_log` opens a log screen that is not among the inventoried screens; its content is not documented by the extracted evidence.
+
+---
+
+← [Audio Output Selection](Audio%20Output%20Selection.md) · [Settings Reference Index](Index.md) · [Resampler Settings](Resampler%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Audio Output Selection.md ===
+
+---
+title: "Audio Output Selection"
+screen_id: "audio_outputs2"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 8
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Audio Output Selection
+
+The output category list (Wired Headset/AUX, Speaker, Bluetooth, USB DAC, Chromecast, Other Output Devices) and the link to output Advanced Tweaks.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_outputs2` |
+| In-app location | Settings › Audio › Audio Outputs |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Audio Outputs” (`audio_outputs2`) |
+| Links to | [Audio Output Advanced Tweaks](Audio%20Output%20Advanced%20Tweaks.md) (`audio_outputs_tweaks`) |
+| Declared entries | 8 — action or navigation 1, other 7 |
+| Resource files | `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml` |
+| Explained in | [Chapter 12 — Choosing an Audio Output](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Wired Headset/AUX <sup>non-persistent</sup> | `output_headset` | Button | — | — | — |
+| 2 | Speaker <sup>non-persistent</sup> | `output_speaker` | Button | — | — | — |
+| 3 | Bluetooth <sup>non-persistent</sup> | `output_bt` | Button | — | — | — |
+| 4 | USB DAC <sup>non-persistent</sup> | `output_usb` | Button | — | — | — |
+| 5 | Chromecast <sup>non-persistent</sup> | `output_chromecast` | Button | — | — | — |
+| 6 | Other Output Devices <sup>non-persistent</sup> | `output_other` | Button | — | — | — |
+| 8 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Advanced Tweaks | `audio_outputs_tweaks` | Link | — | — | — |
+
+## Entry details
+
+### 1. Wired Headset/AUX
+
+- **Key:** `output_headset`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Speaker
+
+- **Key:** `output_speaker`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Bluetooth
+
+- **Key:** `output_bt`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 4. USB DAC
+
+- **Key:** `output_usb`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 5. Chromecast
+
+- **Key:** `output_chromecast`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 6. Other Output Devices
+
+- **Key:** `output_other`
+- **Control:** Button (`ButtonPref`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 7. Advanced Tweaks
+
+- **Key:** `audio_outputs_tweaks`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Other
+- **Opens:** [Audio Output Advanced Tweaks](Audio%20Output%20Advanced%20Tweaks.md) (`audio_outputs_tweaks`)
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+
+### 8. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_outputs2.xml`, `xml/audio_outputs2.xml`
+
+## Screen-level evidence notes
+
+- The six output buttons are `ButtonPref` entries; each opens the per-output options screen for that category. The parameterization is runtime behaviour.
+
+---
+
+← [Individual Audio Output Settings](Individual%20Audio%20Output%20Settings.md) · [Settings Reference Index](Index.md) · [Audio Output Advanced Tweaks](Audio%20Output%20Advanced%20Tweaks.md) →
+
+
+=== Appendices/Settings Reference/Audio Settings.md ===
+
+---
+title: "Audio Settings"
+screen_id: "audio"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 9
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Audio Settings
+
+The Audio hub. It links to every audio sub-screen and exposes the Audio Info diagnostic page.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio` |
+| In-app location | Settings › Audio |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Audio” (`audio`) |
+| Links to | [Crossfade and Gapless Settings](Crossfade%20and%20Gapless%20Settings.md) (`fade`); [ReplayGain Settings](ReplayGain%20Settings.md) (`rg`); [Audio Focus](Audio%20Focus.md) (`audio_focus`); [Resampler Settings](Resampler%20Settings.md) (`audio_resampler`); [Direct Volume Control](Direct%20Volume%20Control.md) (`audio_dvc`); [Audio Output Selection](Audio%20Output%20Selection.md) (`audio_outputs2`); [Bit-Perfect and Precision Settings](Bit-Perfect%20and%20Precision%20Settings.md) (`audio_bit_perfect`); [Audio Advanced Tweaks](Audio%20Advanced%20Tweaks.md) (`audio_tweaks`) |
+| Declared entries | 9 — other 9 |
+| Resource files | `xml/audio.xml` |
+| Explained in | [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Audio Info | `audio_info` | Link | — | — | — |
+| 2 | Crossfade, Fade, and Gapless | `fade` | Link | — | — | — |
+| 3 | Replay Gain (RG) | `rg` | Link | — | — | — |
+| 4 | Audio Focus | `audio_focus` | Link | — | — | — |
+| 5 | Resampler | `audio_resampler` | Link | — | — | — |
+| 6 | Direct Volume Control (DVC) | `audio_dvc` | Link | — | — | — |
+| 7 | Audio Outputs | `audio_outputs2` | Link | — | — | — |
+| 8 | Bit Perfect | `audio_bit_perfect` | Link | — | — | — |
+| 9 | Advanced Tweaks | `audio_tweaks` | Link | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Audio Info
+
+- **Key:** `audio_info`
+- **Control:** Link (`PreferenceScreen`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 2. Crossfade, Fade, and Gapless
+
+- **Key:** `fade`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Crossfade and Gapless Settings](Crossfade%20and%20Gapless%20Settings.md) (`fade`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 3. Replay Gain (RG)
+
+- **Key:** `rg`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [ReplayGain Settings](ReplayGain%20Settings.md) (`rg`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 4. Audio Focus
+
+- **Key:** `audio_focus`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Audio Focus](Audio%20Focus.md) (`audio_focus`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 5. Resampler
+
+- **Key:** `audio_resampler`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Resampler Settings](Resampler%20Settings.md) (`audio_resampler`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 6. Direct Volume Control (DVC)
+
+- **Key:** `audio_dvc`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Direct Volume Control](Direct%20Volume%20Control.md) (`audio_dvc`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 7. Audio Outputs
+
+- **Key:** `audio_outputs2`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Audio Output Selection](Audio%20Output%20Selection.md) (`audio_outputs2`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 8. Bit Perfect
+
+- **Key:** `audio_bit_perfect`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Bit-Perfect and Precision Settings](Bit-Perfect%20and%20Precision%20Settings.md) (`audio_bit_perfect`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### 9. Advanced Tweaks
+
+- **Key:** `audio_tweaks`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Audio Advanced Tweaks](Audio%20Advanced%20Tweaks.md) (`audio_tweaks`)
+- **Source:** `xml/audio.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+## Screen-level evidence notes
+
+- `audio_info` is a `PreferenceScreen` whose content is generated at runtime. Its summary says the same information is available by long-pressing the small meta info on the Main and Equalizer screens.
+- The Equalizer settings screen (`audio_equ`) is not linked from this hub in the XML.
+
+---
+
+← [Purchase Restoration](Purchase%20Restoration.md) · [Settings Reference Index](Index.md) · [Bit-Perfect and Precision Settings](Bit-Perfect%20and%20Precision%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Background Appearance Settings.md ===
+
+---
+title: "Background Appearance Settings"
+screen_id: "aa_bg"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 11
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Background Appearance Settings
+
+Blurred album-art backgrounds and background gradients for the Player Screen, lists, and lyrics.
+
+| Property | Value |
+|---|---|
+| Screen ID | `aa_bg` |
+| In-app location | Settings › Background |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Background” (`aa_bg`) |
+| Declared entries | 11 — action or navigation 1, adjustable 5, other 1, toggle 4 |
+| Resource files | `xml-v22/aa_bg.xml`, `xml/aa_bg.xml` |
+| Explained in | [Chapter 27 — Album Art and Backgrounds](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28 — Lyrics](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Enable Blurred Backgrounds | `aa_blur_enabled` | Switch | Not declared | — | — |
+| 2 | List Background | `list_aa_blur_enabled` | Switch | Not declared | — | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 3 | Lyrics Background | `lyrics_aa_blur_enabled` | Switch | Not declared | — | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 4 | Background Gradient | `aa_bg_gradient` | Slider | Not declared | 0 to 10, step not declared (labels “None” … “Max”) | — |
+| 5 | Background Gradient Color | `aa_bg_gradient_color` | Color | Not declared | — | — |
+| 6 | Background Gradient For Lists | `aa_bg_gradient_for_list` | Switch | Not declared | — | — |
+| 7 | Background Blur | `aa_blur` | Slider | `5` | 0 to 15, step not declared (labels “Less” … “More”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 8 | Background Details | `aa_blur_scale` | Slider | `5` | 0 to 10, step not declared (labels “Solid Color” … “Detailed”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 9 | Background Intensity | `aa_blur_intensity` | Slider | 100% (`100`) | 0% to 250%, step not declared | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 10 | Background Saturation | `aa_blur_saturation` | Slider | 150% (`150`) | 0% to 300%, step 10% | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| 11 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Enable Blurred Backgrounds
+
+- **Key:** `aa_blur_enabled`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. List Background
+
+- **Key:** `list_aa_blur_enabled`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Lyrics Background
+
+- **Key:** `lyrics_aa_blur_enabled`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Background Gradient
+
+- **Key:** `aa_bg_gradient`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** 0 to 10, step not declared (labels “None” … “Max”)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Background Gradient Color
+
+- **Key:** `aa_bg_gradient_color`
+- **Control:** Color (`ColorPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Background Gradient For Lists
+
+- **Key:** `aa_bg_gradient_for_list`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Background Blur
+
+- **Key:** `aa_blur`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** `5`
+- **Range:** 0 to 15, step not declared (labels “Less” … “More”)
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 8. Background Details
+
+- **Key:** `aa_blur_scale`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** `5`
+- **Range:** 0 to 10, step not declared (labels “Solid Color” … “Detailed”)
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 9. Background Intensity
+
+- **Key:** `aa_blur_intensity`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 100% (`100`)
+- **Range:** 0% to 250%, step not declared
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 10. Background Saturation
+
+- **Key:** `aa_blur_saturation`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 150% (`150`)
+- **Range:** 0% to 300%, step 10%
+- **Depends on:** Enable Blurred Backgrounds (`aa_blur_enabled`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+
+### 11. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/aa_bg.xml`, `xml/aa_bg.xml`
+
+## Screen-level evidence notes
+
+- `aa_blur_enabled`, `list_aa_blur_enabled`, `lyrics_aa_blur_enabled`, `aa_bg_gradient`, `aa_bg_gradient_color` and `aa_bg_gradient_for_list` declare no default; their initial state must be observed on the device.
+
+---
+
+← [Album Art Settings](Album%20Art%20Settings.md) · [Settings Reference Index](Index.md) · [Purchase Restoration](Purchase%20Restoration.md) →
+
+
+=== Appendices/Settings Reference/Bass and Treble Tone Settings.md ===
+
+---
+title: "Bass and Treble Tone Settings"
+screen_id: "peq_equ_tone"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 5
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Bass and Treble Tone Settings
+
+Bass and treble tone-filter frequency and Q parameters.
+
+| Property | Value |
+|---|---|
+| Screen ID | `peq_equ_tone` |
+| In-app location | Entry point not declared in the settings XML (see notes) |
+| Reached from | [Equalizer Settings](Equalizer%20Settings.md) → “Tone” (`peq_equ_tone`) |
+| Declared entries | 5 — action or navigation 1, adjustable 4 |
+| Resource files | `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml` |
+| Explained in | [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `_bassFreq`) <sup>non-persistent</sup> | `_bassFreq` | Knob | Not declared | Not declared | — |
+| 2 | (untitled `_bassQ`) <sup>non-persistent</sup> | `_bassQ` | Knob | Not declared | Not declared | — |
+| 3 | (untitled `_trebleFreq`) <sup>non-persistent</sup> | `_trebleFreq` | Knob | Not declared | Not declared | — |
+| 4 | (untitled `_trebleQ`) <sup>non-persistent</sup> | `_trebleQ` | Knob | Not declared | Not declared | — |
+| 5 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+### 1. (untitled _bassFreq)
+
+- **Key:** `_bassFreq`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** Not declared
+- **Range:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. (untitled _bassQ)
+
+- **Key:** `_bassQ`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** Not declared
+- **Range:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. (untitled _trebleFreq)
+
+- **Key:** `_trebleFreq`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** Not declared
+- **Range:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 4. (untitled _trebleQ)
+
+- **Key:** `_trebleQ`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** Not declared
+- **Range:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 5. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/peq_equ_tone.xml`, `xml/peq_equ_tone.xml`
+
+## Screen-level evidence notes
+
+- The four tone knobs declare no titles, ranges or defaults in the XML; numeric values must not be inferred from this evidence.
+
+---
+
+← [Equalizer Band Settings](Equalizer%20Band%20Settings.md) · [Settings Reference Index](Index.md) · [ReplayGain Settings](ReplayGain%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Bit-Perfect and Precision Settings.md ===
+
+---
+title: "Bit-Perfect and Precision Settings"
+screen_id: "audio_bit_perfect"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 9
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Bit-Perfect and Precision Settings
+
+Global switches for the 64-bit pipeline, Follow Track Sample Rate, DSD Remastering, and Perfect Bit Perfect. Each switch has a per-output counterpart on the output options screen.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_bit_perfect` |
+| In-app location | Settings › Audio › Bit Perfect |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Bit Perfect” (`audio_bit_perfect`) |
+| Declared entries | 9 — action or navigation 1, informational or dynamic 4, toggle 4 |
+| Resource files | `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml` |
+| Explained in | [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07 — Sample Rates and Resampling](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 09 — 64-bit Floating-Point Processing](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md), [Chapter 10 — DSD Playback and Remastering](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 11 — Bit-Perfect Output](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | 64-bit Audio Pipeline | `global_pipeline64` | Switch | Not declared | — | — |
+| 2 | (untitled `pipeline64_opts`) | `pipeline64_opts` | Information | — | — | — |
+| 3 | Follow Track Sample Rate | `global_follow_sr` | Switch | Not declared | — | — |
+| 4 | (untitled `follow_sr_opts`) | `follow_sr_opts` | Information | — | — | — |
+| 5 | DSD Remastering | `global_dsd_remaster` | Switch | Not declared | — | — |
+| 6 | (untitled `dsd_remaster_opts`) | `dsd_remaster_opts` | Information | — | — | — |
+| 7 | Perfect Bit Perfect | `global_perfect_bit_perfect` | Switch | Not declared | — | — |
+| 8 | (untitled `perfect_bit_perfect_opts`) | `perfect_bit_perfect_opts` | Information | — | — | — |
+| 9 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. 64-bit Audio Pipeline
+
+- **Key:** `global_pipeline64`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. (untitled pipeline64_opts)
+
+- **Key:** `pipeline64_opts`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 3. Follow Track Sample Rate
+
+- **Key:** `global_follow_sr`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. (untitled follow_sr_opts)
+
+- **Key:** `follow_sr_opts`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 5. DSD Remastering
+
+- **Key:** `global_dsd_remaster`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. (untitled dsd_remaster_opts)
+
+- **Key:** `dsd_remaster_opts`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 7. Perfect Bit Perfect
+
+- **Key:** `global_perfect_bit_perfect`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 8. (untitled perfect_bit_perfect_opts)
+
+- **Key:** `perfect_bit_perfect_opts`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+- **Discussed in:** [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 9. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_bit_perfect.xml`, `xml/audio_bit_perfect.xml`
+
+## Screen-level evidence notes
+
+- None of the four global switches declares a default.
+- The four `*_opts` entries are runtime-filled information rows with no static text.
+- Each global switch has a per-output three-state counterpart (Auto/Enable/Disable) on the output options screen. That “Auto” defers to the global switch is an inference that requires runtime confirmation.
+
+---
+
+← [Audio Settings](Audio%20Settings.md) · [Settings Reference Index](Index.md) · [Direct Volume Control](Direct%20Volume%20Control.md) →
+
+
+=== Appendices/Settings Reference/Crossfade and Gapless Settings.md ===
+
+---
+title: "Crossfade and Gapless Settings"
+screen_id: "fade"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 11
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Crossfade and Gapless Settings
+
+Crossfade, manual-change fading, play/pause/stop and seek fades, gapless preloading, and inserted silence between tracks.
+
+| Property | Value |
+|---|---|
+| Screen ID | `fade` |
+| In-app location | Settings › Audio › Crossfade, Fade, and Gapless |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Crossfade, Fade, and Gapless” (`fade`) |
+| Declared entries | 11 — action or navigation 1, adjustable 8, toggle 2 |
+| Resource files | `xml-v22/fade.xml`, `xml/fade.xml` |

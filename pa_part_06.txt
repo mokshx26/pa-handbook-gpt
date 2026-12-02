@@ -1,0 +1,2558 @@
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Lists” (`library_lists`) |
+| Declared entries | 29 — action or navigation 2, adjustable 4, category 1, toggle 22 |
+| Resource files | `xml-v22/library_lists.xml`, `xml/library_lists.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 06 — Track Transitions and Gapless Playback](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 18 — Music Folders, Scanning and Tags](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 19 — Browsing the Library](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 21 — Shuffle](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 23 — Network Streams](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Look and Feel | `pref_look_and_feel` | Category | — | — | — |
+| 29 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Look and Feel**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 2 | Library List Options | `library_list_opts` | Action | — | — | — |
+| 3 | Static Navbar | `static_navbar` | Switch | Off | — | — |
+| 4 | Seekbar in Navbar | `navbar_seekbar` | Switch | Off | — | — |
+| 5 | Headers With Meta | `headers_meta` | Switch | On | — | — |
+| 6 | A-Z Scroll | `az_scroll` | Switch | On | — | — |
+| 7 | Localized A-Z Scroll | `localized_az` | Switch | Off | — | A-Z Scroll (`az_scroll`) |
+| 8 | Header Buttons | `list_header_buttons` | List | Not declared | Disabled; Enabled (positional†) | — |
+| 9 | Bottom Buttons | `list_bottom_toolbar` | List | Not declared | Disabled; Semi-transparent; Enabled (positional†) | — |
+| 10 | Show Track Number | `track_num_type` | List | `0` → Disabled† | Disabled; Separate number - relevant categories; In the meta - relevant categories; In the title - everywhere (positional†) | — |
+| 11 | Show Disc | `track_disc_meta` | Switch | Off | — | Show Track Number (`track_num_type`) |
+| 12 | Filename As Title | `title_filename` | Switch | Off | — | — |
+| 13 | Click Restarts Track | `list_action_resets` | Switch | Off | — | — |
+| 14 | List Item Action | `list_item_action` | List | Play and go to Main UI (`1`) | Play and go to Main UI = `1`; Play and stay in the list = `2`; Enqueue and stay in the list = `3` | — |
+| 15 | Delete Action | `enable_deletion` | Switch | On | — | — |
+
+**Category: Albums**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 16 | Join Albums | `join_albums` | Switch | On | — | — |
+| 17 | Album Artist Label for Tracks | `use_albumartist` | Switch | Off | — | — |
+| 18 | Album Artist Label for Albums | `use_albumartist_albums` | Switch | Off | — | — |
+| 19 | Album Artist Label for Album Artist Tracks | `use_albumartist_albumartists` | Switch | On | — | — |
+| 20 | Hide Unknown Album | `hide_unknown_album` | Switch | On | — | — |
+| 21 | Hide Unknown Artist <sup>Feature Pack</sup> | `hide_unknown_artist` | Switch | Off | — | Hide Unknown Album (`hide_unknown_album`) |
+
+**Category: Advanced**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 22 | Show Unsplit Combined Categories | `show_unsplit_cats` | Switch | Off | — | — |
+| 23 | No "Play All Categories" For Hier Folders | `hier_no_advance` | Switch | Off | — | — |
+| 24 | Folders Hierarchy Immediate Root | `root_hier_immediate` | Switch | Off | — | — |
+| 25 | Hierarchy Files Zoom Level | `hier_files_zoom` | Switch | Off | — | — |
+| 26 | Don't Ignore Articles For Sort | `no_sort_field` | Switch | Off | — | — |
+| 27 | Show CUE Disc Image Files | `show_cue_source` | Switch | Off | — | — |
+| 28 | Stream Name In Title | `stream_name_in_title` | Switch | Not declared | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Look and Feel
+
+- **Key:** `pref_look_and_feel`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Evidence note:** Groups: Library List Options, Static Navbar, Seekbar in Navbar, Headers With Meta, A-Z Scroll, Localized A-Z Scroll, Header Buttons, Bottom Buttons, Show Track Number, Show Disc, Filename As Title, Click Restarts Track, List Item Action, Delete Action.
+
+### 2. Library List Options
+
+- **Key:** `library_list_opts`
+- **Control:** Action (`Preference`)
+- **Category:** Look and Feel
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 3. Static Navbar
+
+- **Key:** `static_navbar`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 4. Seekbar in Navbar
+
+- **Key:** `navbar_seekbar`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 5. Headers With Meta
+
+- **Key:** `headers_meta`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 6. A-Z Scroll
+
+- **Key:** `az_scroll`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 7. Localized A-Z Scroll
+
+- **Key:** `localized_az`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Depends on:** A-Z Scroll (`az_scroll`)
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 8. Header Buttons
+
+- **Key:** `list_header_buttons`
+- **Control:** List (`TagListPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled
+  - Enabled
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+- **Evidence note:** The raw XML title attribute holds an option array; the title shown here was resolved during the research phase and is not independently confirmed in the UI.
+
+### 9. Bottom Buttons
+
+- **Key:** `list_bottom_toolbar`
+- **Control:** List (`TagListPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled
+  - Semi-transparent
+  - Enabled
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+- **Evidence note:** The raw XML title attribute holds an option array; the title shown here was resolved during the research phase and is not independently confirmed in the UI.
+
+### 10. Show Track Number
+
+- **Key:** `track_num_type`
+- **Control:** List (`TagListPreference`)
+- **Category:** Look and Feel
+- **Declared default:** `0` → Disabled†
+- **Options:**
+  - Disabled
+  - Separate number - relevant categories
+  - In the meta - relevant categories
+  - In the title - everywhere
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 11. Show Disc
+
+- **Key:** `track_disc_meta`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Depends on:** Show Track Number (`track_num_type`)
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 12. Filename As Title
+
+- **Key:** `title_filename`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 13. Click Restarts Track
+
+- **Key:** `list_action_resets`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+
+### 14. List Item Action
+
+- **Key:** `list_item_action`
+- **Control:** List (`TagListPreference`)
+- **Category:** Look and Feel
+- **Declared default:** Play and go to Main UI (`1`)
+- **Options:**
+  - Play and go to Main UI — `1`
+  - Play and stay in the list — `2`
+  - Enqueue and stay in the list — `3`
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 15. Delete Action
+
+- **Key:** `enable_deletion`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Look and Feel
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 16. Join Albums
+
+- **Key:** `join_albums`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 17. Album Artist Label for Tracks
+
+- **Key:** `use_albumartist`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 18. Album Artist Label for Albums
+
+- **Key:** `use_albumartist_albums`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 19. Album Artist Label for Album Artist Tracks
+
+- **Key:** `use_albumartist_albumartists`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 20. Hide Unknown Album
+
+- **Key:** `hide_unknown_album`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** On
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 21. Hide Unknown Artist
+
+- **Key:** `hide_unknown_artist`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Albums
+- **Declared default:** Off
+- **Depends on:** Hide Unknown Album (`hide_unknown_album`)
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 22. Show Unsplit Combined Categories
+
+- **Key:** `show_unsplit_cats`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 23. No "Play All Categories" For Hier Folders
+
+- **Key:** `hier_no_advance`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+- **Evidence note:** The XML title is wrapped in quotation marks or contains escaped quotes (Android string escaping); shown here without the escaping.
+
+### 24. Folders Hierarchy Immediate Root
+
+- **Key:** `root_hier_immediate`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 25. Hierarchy Files Zoom Level
+
+- **Key:** `hier_files_zoom`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 26. Don't Ignore Articles For Sort
+
+- **Key:** `no_sort_field`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+- **Evidence note:** The XML title is wrapped in quotation marks or contains escaped quotes (Android string escaping); shown here without the escaping.
+
+### 27. Show CUE Disc Image Files
+
+- **Key:** `show_cue_source`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Off
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+
+### 28. Stream Name In Title
+
+- **Key:** `stream_name_in_title`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 29. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_lists.xml`, `xml/library_lists.xml`
+
+## Screen-level evidence notes
+
+- Two titles (`list_header_buttons`, `list_bottom_toolbar`) were resolved during the research phase because their raw title attribute holds an option array. The displayed in-app titles remain unconfirmed.
+- `hide_unknown_artist` is the only Feature Pack–marked entry on this screen.
+
+---
+
+← [Music Library Settings](Music%20Library%20Settings.md) · [Settings Reference Index](Index.md) · [Playlist Settings](Playlist%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Lock Screen Settings.md ===
+
+---
+title: "Lock Screen Settings"
+screen_id: "lockscreen"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 12
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Lock Screen Settings
+
+Album art sent to the Android lock screen and the optional Poweramp lock screen.
+
+| Property | Value |
+|---|---|
+| Screen ID | `lockscreen` |
+| In-app location | Settings › Lock Screen |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Lock Screen” (`lockscreen`) |
+| Links to | [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`buttons`) |
+| Declared entries | 12 — action or navigation 2, category 2, other 1, toggle 7 |
+| Resource files | `xml-v22/lockscreen.xml`, `xml/lockscreen.xml` |
+| Explained in | [Chapter 31 — Lock Screen](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32 — Android Auto and Connected Apps](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Android Lock Screen | `ics_ls_cat` | Category | — | — | — |
+| 6 | Poweramp Lock Screen | `pref_poweramp_ls` | Category | — | — | — |
+| 12 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Android Lock Screen**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 2 | Album Art | `ics_ls_aa` | Switch | On | — | — |
+| 3 | Blur | `ls_aa_blur` | Switch | Off | — | Album Art (`ics_ls_aa`) |
+| 4 | Show Default Image | `ls_default_aa` | Switch | Off | — | — |
+| 5 | Buttons | `buttons` | Link | — | — | — |
+
+**Category: Poweramp Lock Screen**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Show On Lock Screen | `ls_enable` | Switch | Off | — | — |
+| 8 | Shorter Timeout | `ls_force_timeout` | Switch | On | — | Show On Lock Screen (`ls_enable`) |
+| 9 | Open App Settings <sup>non-persistent</sup> | `ls_app_settings` | Action | — | — | Show On Lock Screen (`ls_enable`) |
+| 10 | Landscape Layout | `ls_enable_land` | Switch | Off | — | Show On Lock Screen (`ls_enable`) |
+| 11 | Direct Unlock | `direct_unlock` | Switch | Off | — | Show On Lock Screen (`ls_enable`) |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Android Lock Screen
+
+- **Key:** `ics_ls_cat`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Evidence note:** Groups: Album Art, Blur, Show Default Image, Buttons.
+
+### 2. Album Art
+
+- **Key:** `ics_ls_aa`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Lock Screen
+- **Declared default:** On
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 3. Blur
+
+- **Key:** `ls_aa_blur`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Lock Screen
+- **Declared default:** Off
+- **Depends on:** Album Art (`ics_ls_aa`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 4. Show Default Image
+
+- **Key:** `ls_default_aa`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Lock Screen
+- **Declared default:** Off
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 5. Buttons
+
+- **Key:** `buttons`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Android Lock Screen
+- **Opens:** [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`ui_mediaactions`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 6. Poweramp Lock Screen
+
+- **Key:** `pref_poweramp_ls`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Evidence note:** Groups: Show On Lock Screen, Shorter Timeout, Open App Settings, Landscape Layout, Direct Unlock.
+
+### 7. Show On Lock Screen
+
+- **Key:** `ls_enable`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Poweramp Lock Screen
+- **Declared default:** Off
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 8. Shorter Timeout
+
+- **Key:** `ls_force_timeout`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Poweramp Lock Screen
+- **Declared default:** On
+- **Depends on:** Show On Lock Screen (`ls_enable`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 9. Open App Settings
+
+- **Key:** `ls_app_settings`
+- **Control:** Action (`Preference`)
+- **Category:** Poweramp Lock Screen
+- **Depends on:** Show On Lock Screen (`ls_enable`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 10. Landscape Layout
+
+- **Key:** `ls_enable_land`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Poweramp Lock Screen
+- **Declared default:** Off
+- **Depends on:** Show On Lock Screen (`ls_enable`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 11. Direct Unlock
+
+- **Key:** `direct_unlock`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Poweramp Lock Screen
+- **Declared default:** Off
+- **Depends on:** Show On Lock Screen (`ls_enable`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+- **Discussed in:** [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+
+### 12. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/lockscreen.xml`, `xml/lockscreen.xml`
+
+## Screen-level evidence notes
+
+- The Poweramp lock screen options depend on `ls_enable`.
+
+---
+
+← [Shuffle Settings](Shuffle%20Settings.md) · [Settings Reference Index](Index.md) · [Miscellaneous Settings](Miscellaneous%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Look and Feel.md ===
+
+---
+title: "Look and Feel"
+screen_id: "ui"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 16
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Look and Feel
+
+Look and Feel: skin, day/night following, settings theme and font, language, launcher icon, orientation, animations, startup screen, status bar, screen-on behaviour, and settings shortcuts.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui` |
+| In-app location | Settings › Look and Feel |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Look and Feel” (`ui`) |
+| Links to | [Theme Settings](Theme%20Settings.md) (`ui_theme`); [Player Screen](Player%20Screen.md) (`ui_player`); [Lyrics Settings](Lyrics%20Settings.md) (`ui_lyrics`); [Notification Settings](Notification%20Settings.md) (`ui_notify`); [Application Icon](Application%20Icon.md) (`ui_icon`) |
+| Declared entries | 16 — action or navigation 1, adjustable 6, other 5, toggle 4 |
+| Resource files | `xml-v22/ui.xml`, `xml/ui.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 25 — Look and Feel](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Skin | `ui_theme` | Link | — | — | — |
+| 2 | Follow Day/Night Mode | `follow_night_mode` | Switch | Off | — | — |
+| 3 | Settings Theme | `settings_theme` | List | `0` → Default† | Default; Light; Dark; Follow Day/Night Mode (positional†) | — |
+| 4 | Settings Font | `settings_font` | List | `2` → Bold† | Default; Alternative font; Bold; Bold+ (positional†) | — |
+
+**Category: General**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 5 | Player Screen | `ui_player` | Link | — | — | — |
+| 6 | Lyrics | `ui_lyrics` | Link | — | — | — |
+| 7 | Notifications | `ui_notify` | Link | — | — | — |
+
+**Category: Misc**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 8 | Language | `lang` | List | Auto (``) | 31 options (see appendix) | — |
+| 9 | Icon | `ui_icon` | Link | — | — | — |
+| 10 | Screen Orientation | `orientation` | List | `0` → Default† | Default; Portrait (Vertical); Landscape (Horizontal) (positional†) | — |
+| 11 | Animations <sup>Feature Pack</sup> | `anim_speed` | List | `false` (does not match any declared value) | Disabled = `0`; Fast = `2`; Default = `1` | — |
+| 12 | Start at Library | `start_at_lib` | Switch | Off | — | — |
+| 13 | Hide Status Bar | `hide_status_bar` | Switch | Off | — | — |
+| 14 | Keep Screen On | `keep_screen_on` | Switch | Not declared | — | — |
+| 15 | Settings Shortcuts in Main Menu | `num_settings_tags` | Slider | Not declared | 0 to 10, step not declared (minimum position labelled “Disabled”; labels “Disabled” … “Max”) | — |
+| 16 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Skin
+
+- **Key:** `ui_theme`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Theme Settings](Theme%20Settings.md) (`ui_theme`)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 2. Follow Day/Night Mode
+
+- **Key:** `follow_night_mode`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 3. Settings Theme
+
+- **Key:** `settings_theme`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → Default†
+- **Options:**
+  - Default
+  - Light
+  - Dark
+  - Follow Day/Night Mode
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 4. Settings Font
+
+- **Key:** `settings_font`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `2` → Bold†
+- **Options:**
+  - Default
+  - Alternative font
+  - Bold
+  - Bold+
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 5. Player Screen
+
+- **Key:** `ui_player`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** General
+- **Opens:** [Player Screen](Player%20Screen.md) (`ui_player`)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+
+### 6. Lyrics
+
+- **Key:** `ui_lyrics`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** General
+- **Opens:** [Lyrics Settings](Lyrics%20Settings.md) (`ui_lyrics`)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+
+### 7. Notifications
+
+- **Key:** `ui_notify`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** General
+- **Opens:** [Notification Settings](Notification%20Settings.md) (`ui_notify`)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+
+### 8. Language
+
+- **Key:** `lang`
+- **Control:** List (`ListPreference`)
+- **Category:** Misc
+- **Declared default:** Auto (``)
+- **Options:**
+  - Auto — ``
+  - العربية — `ar`
+  - বাংলা — `bn`
+  - Bahasa Indonesia — `in`
+  - Čeština — `cs`
+  - 中文(简体) — `zh_CN`
+  - 中文(繁體) — `zh_TW`
+  - Dansk — `da`
+  - Deutsch — `de`
+  - English — `en_US`
+  - Español — `es`
+  - فارسی — `fa`
+  - Français — `fr`
+  - ελληνικά — `el`
+  - עברית — `iw`
+  - हिन्दी — `hi`
+  - Italiano — `it`
+  - Limba română — `ro`
+  - Magyar — `hu`
+  - Nederlands — `nl`
+  - 日本語 — `ja`
+  - 한국어 — `ko`
+  - Polski — `pl`
+  - Português brasileiro — `pt_BR`
+  - Русский — `ru`
+  - Slovenčina — `sk`
+  - Cрпски — `sr`
+  - ไทย — `th`
+  - Tiếng Việt — `vi`
+  - Türkçe — `tr`
+  - Українська мова — `uk`
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 9. Icon
+
+- **Key:** `ui_icon`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Misc
+- **Opens:** [Application Icon](Application%20Icon.md) (`ui_icon`)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 10. Screen Orientation
+
+- **Key:** `orientation`
+- **Control:** List (`TagListPreference`)
+- **Category:** Misc
+- **Declared default:** `0` → Default†
+- **Options:**
+  - Default
+  - Portrait (Vertical)
+  - Landscape (Horizontal)
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 11. Animations
+
+- **Key:** `anim_speed`
+- **Control:** List (`TagListPreference`)
+- **Category:** Misc
+- **Declared default:** `false` (does not match any declared value)
+- **Options:**
+  - Disabled — `0`
+  - Fast — `2`
+  - Default — `1`
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Declared default `false` does not match any declared stored value — recorded as an APK resource anomaly.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 12. Start at Library
+
+- **Key:** `start_at_lib`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Misc
+- **Declared default:** Off
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 13. Hide Status Bar
+
+- **Key:** `hide_status_bar`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Misc
+- **Declared default:** Off
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 14. Keep Screen On
+
+- **Key:** `keep_screen_on`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Misc
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 15. Settings Shortcuts in Main Menu
+
+- **Key:** `num_settings_tags`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Misc
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 16. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Category:** Misc
+- **Source:** `xml-v22/ui.xml`, `xml/ui.xml`
+
+## Screen-level evidence notes
+
+- `anim_speed` declares the default `false`, which matches none of its declared values (`0`, `2`, `1`). This is recorded as an APK resource anomaly; the effective default must be observed.
+- `settings_font` declares default `2` (Bold); `settings_theme` declares `0` (Default). Both are positional mappings.
+- This reference page and Chapter 25 (Look and Feel) are separate documents by design.
+
+---
+
+← [Translations](Translations.md) · [Settings Reference Index](Index.md) · [Application Icon](Application%20Icon.md) →
+
+
+=== Appendices/Settings Reference/Lyrics Settings.md ===
+
+---
+title: "Lyrics Settings"
+screen_id: "ui_lyrics"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 12
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Lyrics Settings
+
+Lyrics access from the Player Screen, display size and offset, external lyrics apps, and lyrics scanning (tags and LRC files).
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_lyrics` |
+| In-app location | Settings › Look and Feel › Lyrics |
+| Reached from | [Look and Feel](Look%20and%20Feel.md) → “Lyrics” (`ui_lyrics`) |
+| Declared entries | 12 — action or navigation 1, adjustable 7, other 1, toggle 3 |
+| Resource files | `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml` |
+| Explained in | [Chapter 18 — Music Folders, Scanning and Tags](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 28 — Lyrics](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Lyrics Swipe Up | `main_lyrics_swipe` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+| 2 | Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+| 3 | Lyrics Item In The Track Menu | `lyrics_in_menu` | List | Not declared | Open lyrics UI = `0`; Open 3rd party app = `1` | — |
+| 4 | Keep Screen On | `lyrics_keep_screen` | Switch | Not declared | — | — |
+| 5 | Lyrics Time Offset | `lyrics_offset` | Slider | Not declared | −5000 ms to 5000 ms, step 50 ms (labels “-5000” … “0” … “5000”) | — |
+| 6 | Lyrics Size | `list_zoom_lyrics` | List | Not declared | Small Font = `-1`; Default = `0`; Large Font = `1` | — |
+| 7 | Preferred Lyrics App | `lyrics_plugin` | List | Not declared | None = `-1`; Browser via custom URL = `6`; Google = `2`; Google (Web) = `3`; MusiXmatch = `0`; Genius = `1`; QuickLyric = `4`; Walkman Lyrics Extension = `5` | — |
+| 8 | Custom URL | `lyrics_custom_url` | Text field | Not declared | Free text | — |
+| 12 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Scanner**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 9 | Rescan Lyrics Tags <sup>non-persistent</sup> | `rescan_lyrics_tags` | Action | — | — | — |
+| 10 | Scan LRC Files | `lrc_scan` | Switch | Not declared | — | — |
+| 11 | Always Use UTF-8 | `lrc_utf8` | Switch | Not declared | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Lyrics Swipe Up
+
+- **Key:** `main_lyrics_swipe`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `0`
+  - When local lyrics available — `1`
+  - Always — `2`
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. Lyrics Button
+
+- **Key:** `main_lyrics_button`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `0`
+  - When local lyrics available — `1`
+  - Always — `2`
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Lyrics Item In The Track Menu
+
+- **Key:** `lyrics_in_menu`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Open lyrics UI — `0`
+  - Open 3rd party app — `1`
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Keep Screen On
+
+- **Key:** `lyrics_keep_screen`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Lyrics Time Offset
+
+- **Key:** `lyrics_offset`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** −5000 ms to 5000 ms, step 50 ms (labels “-5000” … “0” … “5000”)
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Lyrics Size
+
+- **Key:** `list_zoom_lyrics`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Small Font — `-1`
+  - Default — `0`
+  - Large Font — `1`
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Preferred Lyrics App
+
+- **Key:** `lyrics_plugin`
+- **Control:** List (`NumberListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - None — `-1`
+  - Browser via custom URL — `6`
+  - Google — `2`
+  - Google (Web) — `3`
+  - MusiXmatch — `0`
+  - Genius — `1`
+  - QuickLyric — `4`
+  - Walkman Lyrics Extension — `5`
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 8. Custom URL
+
+- **Key:** `lyrics_custom_url`
+- **Control:** Text field (`EditTextPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 9. Rescan Lyrics Tags
+
+- **Key:** `rescan_lyrics_tags`
+- **Control:** Action (`ProgressPreference`)
+- **Category:** Scanner
+- **Markers:** non-persistent
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 10. Scan LRC Files
+
+- **Key:** `lrc_scan`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 11. Always Use UTF-8
+
+- **Key:** `lrc_utf8`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 12. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/ui_lyrics.xml`, `xml/ui_lyrics.xml`
+
+## Screen-level evidence notes
+
+- `main_lyrics_button` also appears on `ui_player`; the two declarations are identical.
+- Lyrics delay relative to audio is set per output (`vis_latency_ms` on the output options screen), separately from `lyrics_offset` here.
+
+---
+
+← [Application Icon](Application%20Icon.md) · [Settings Reference Index](Index.md) · [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) →
+
+
+=== Appendices/Settings Reference/Main Settings Menu.md ===
+
+---
+title: "Main Settings Menu"
+screen_id: "singlepane"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 24
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Main Settings Menu
+
+The top-level Settings menu: entry points to every major settings area, purchase entries, the Poweramp Equalizer link, support, settings export/import, and crash-report suggestion.
+
+| Property | Value |
+|---|---|
+| Screen ID | `singlepane` |
+| In-app location | Settings |
+| Links to | [Purchase Restoration](Purchase%20Restoration.md) (`already_purchased`); [Feature Packages](Feature%20Packages.md) (`feature_packages`); [Look and Feel](Look%20and%20Feel.md) (`ui`); [Audio Settings](Audio%20Settings.md) (`audio`); [Visualization Settings](Visualization%20Settings.md) (`vis`); [Background Appearance Settings](Background%20Appearance%20Settings.md) (`aa_bg`); [Album Art Settings](Album%20Art%20Settings.md) (`aa`); [Music Library Settings](Music%20Library%20Settings.md) (`folders_library`); [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) (`headset`); [Lock Screen Settings](Lock%20Screen%20Settings.md) (`lockscreen`); [Miscellaneous Settings](Miscellaneous%20Settings.md) (`misc`); [About Poweramp](About%20Poweramp.md) (`general`); external Google Play page for the Poweramp Equalizer app (`equalizer_for_spot_ytm_etc`); [Support](Support.md) (`get_support`) |
+| Declared entries | 24 — action or navigation 2, category 1, informational or dynamic 1, other 19, toggle 1 |
+| Resource files | `xml/singlepane.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37 — About, Updates and Support](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `manage_app_warn`) | `manage_app_warn` | Warning | — | — | — |
+| 2 | (untitled `perm_warn`) | `perm_warn` | Information | — | — | — |
+| 3 | (untitled `buy_play_fv`) | `buy_play_fv` | Purchase | — | — | — |
+| 4 | (untitled `buy_rustore_fv`) | `buy_rustore_fv` | Purchase | — | — | — |
+| 5 | (untitled `buy_huawei_fv`) | `buy_huawei_fv` | Purchase | — | — | — |
+| 6 | (untitled `fp1`) | `fp1` | Purchase | — | — | — |
+| 7 | Already Purchased? | `already_purchased` | Link | — | — | — |
+| 8 | Feature Packages | `feature_packages` | Link | — | — | — |
+| 19 | Other | `other` | Category | — | — | — |
+
+**Category: Settings**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 9 | Look and Feel | `ui` | Link | — | — | — |
+| 10 | Audio | `audio` | Link | — | — | — |
+| 11 | Visualization | `vis` | Link | — | — | — |
+| 12 | Background | `aa_bg` | Link | — | — | — |
+| 13 | Album Art | `aa` | Link | — | — | — |
+| 14 | Library | `folders_library` | Link | — | — | — |
+| 15 | Headset/Bluetooth | `headset` | Link | — | — | — |
+| 16 | Lock Screen | `lockscreen` | Link | — | — | — |
+| 17 | Misc | `misc` | Link | — | — | — |
+| 18 | About | `general` | Link | — | — | — |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 20 | Equalizer for Spotify and YouTube Music | `equalizer_for_spot_ytm_etc` | Link | — | — | — |
+| 21 | Get Support | `get_support` | Link | — | — | — |
+| 22 | Export Settings/Data <sup>non-persistent</sup> | `settings_export` | Action | — | — | — |
+| 23 | Import Settings/Data <sup>non-persistent</sup> | `settings_import` | Action | — | — | — |
+| 24 | Send Errors To Developer | `send_errors` | Switch | On | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. (untitled manage_app_warn)
+
+- **Key:** `manage_app_warn`
+- **Control:** Warning (`ManageAppWarnPref`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### 2. (untitled perm_warn)
+
+- **Key:** `perm_warn`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 3. (untitled buy_play_fv)
+
+- **Key:** `buy_play_fv`
+- **Control:** Purchase (`BuyPlayFvPref`)
+- **Source:** `xml/singlepane.xml`
+
+### 4. (untitled buy_rustore_fv)
+
+- **Key:** `buy_rustore_fv`
+- **Control:** Purchase (`BuyRustoreFvPref`)
+- **Source:** `xml/singlepane.xml`
+
+### 5. (untitled buy_huawei_fv)
+
+- **Key:** `buy_huawei_fv`
+- **Control:** Purchase (`BuyHuaweiFvPref`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 6. (untitled fp1)
+
+- **Key:** `fp1`
+- **Control:** Purchase (`FeaturePackPref`)
+- **Source:** `xml/singlepane.xml`
+
+### 7. Already Purchased?
+
+- **Key:** `already_purchased`
+- **Control:** Link (`AlreadyPurchasedRedirectPref`)
+- **Opens:** [Purchase Restoration](Purchase%20Restoration.md) (`already_purchased`)
+- **Source:** `xml/singlepane.xml`
+
+### 8. Feature Packages
+
+- **Key:** `feature_packages`
+- **Control:** Link (`FeaturePackRedirectPref`)
+- **Opens:** [Feature Packages](Feature%20Packages.md) (`feature_packages`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 9. Look and Feel
+
+- **Key:** `ui`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Look and Feel](Look%20and%20Feel.md) (`ui`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 10. Audio
+
+- **Key:** `audio`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Audio Settings](Audio%20Settings.md) (`audio`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 11. Visualization
+
+- **Key:** `vis`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Visualization Settings](Visualization%20Settings.md) (`vis`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 12. Background
+
+- **Key:** `aa_bg`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Background Appearance Settings](Background%20Appearance%20Settings.md) (`aa_bg`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 13. Album Art
+
+- **Key:** `aa`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Album Art Settings](Album%20Art%20Settings.md) (`aa`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 14. Library
+
+- **Key:** `folders_library`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Music Library Settings](Music%20Library%20Settings.md) (`library`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 15. Headset/Bluetooth
+
+- **Key:** `headset`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) (`headset`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 16. Lock Screen
+
+- **Key:** `lockscreen`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Lock Screen Settings](Lock%20Screen%20Settings.md) (`lockscreen`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 17. Misc
+
+- **Key:** `misc`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [Miscellaneous Settings](Miscellaneous%20Settings.md) (`misc`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 18. About
+
+- **Key:** `general`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Settings
+- **Opens:** [About Poweramp](About%20Poweramp.md) (`general`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 19. Other
+
+- **Key:** `other`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml/singlepane.xml`
+- **Evidence note:** Groups: Equalizer for Spotify and YouTube Music, Get Support, Export Settings/Data, Import Settings/Data, Send Errors To Developer.
+
+### 20. Equalizer for Spotify and YouTube Music
+
+- **Key:** `equalizer_for_spot_ytm_etc`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Other
+- **Opens:** `https://play.google.com/store/apps/details?id=com.maxmpz.equalizer&referrer=utm_source%3Dapp%26utm_medium%3Dapp%26utm_campaign%3Dpa1`
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 21. Get Support
+
+- **Key:** `get_support`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Other
+- **Opens:** [Support](Support.md) (`support`)
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+
+### 22. Export Settings/Data
+
+- **Key:** `settings_export`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Markers:** non-persistent
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 23. Import Settings/Data
+
+- **Key:** `settings_import`
+- **Control:** Action (`Preference`)
+- **Category:** Other
+- **Markers:** non-persistent
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 24. Send Errors To Developer
+
+- **Key:** `send_errors`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Other
+- **Declared default:** On
+- **Source:** `xml/singlepane.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+
+## Screen-level evidence notes
+
+- Several entries are marked `removeAsNeeded`; they are hidden at runtime when they do not apply (for example, purchase entries after purchase). The exact conditions are not declared.
+- `manage_app_warn` and `perm_warn` are runtime warnings (app management / permissions) with no static text.
+
+---
+
+← [ReplayGain Settings](ReplayGain%20Settings.md) · [Settings Reference Index](Index.md) · [Storage and Maintenance](Storage%20and%20Maintenance.md) →
+
+
+=== Appendices/Settings Reference/Media Buttons and Actions.md ===
+
+---
+title: "Media Buttons and Actions"
+screen_id: "ui_mediaactions"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 7
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Media Buttons and Actions
+
+Up to six extra media-action buttons used by the notification, Android Auto and other media controllers.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_mediaactions` |
+| In-app location | Settings › Lock Screen › Buttons |
+| Reached from | [Lock Screen Settings](Lock%20Screen%20Settings.md) → “Buttons” (`buttons`); [Miscellaneous Settings](Miscellaneous%20Settings.md) → “Buttons” (`buttons`); [Notification Settings](Notification%20Settings.md) → “Buttons” (`buttons`) |
+| Declared entries | 7 — action or navigation 1, adjustable 6 |
+| Resource files | `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml` |
+| Explained in | [Chapter 30 — Notifications and Media Buttons](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+
+## Settings at a glance
+
+**Category: Notification/Android Auto**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Button 1 | `notify_action1` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| 2 | Button 2 | `notify_action2` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+
+**Category: Android Auto/Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 3 | Button 3 | `notify_action3` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| 4 | Button 4 | `notify_action4` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| 5 | Button 5 | `notify_action5` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| 6 | Button 6 | `notify_action6` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+### 1. Button 1
+
+- **Key:** `notify_action1`
+- **Control:** List (`TagListPreference`)
+- **Category:** Notification/Android Auto
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. Button 2
+
+- **Key:** `notify_action2`
+- **Control:** List (`TagListPreference`)
+- **Category:** Notification/Android Auto
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Button 3
+
+- **Key:** `notify_action3`
+- **Control:** List (`TagListPreference`)
+- **Category:** Android Auto/Other
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Button 4
+
+- **Key:** `notify_action4`
+- **Control:** List (`TagListPreference`)
+- **Category:** Android Auto/Other
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Button 5
+
+- **Key:** `notify_action5`
+- **Control:** List (`TagListPreference`)
+- **Category:** Android Auto/Other
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Button 6
+
+- **Key:** `notify_action6`
+- **Control:** List (`TagListPreference`)
+- **Category:** Android Auto/Other
+- **Declared default:** Not declared
+- **Options:**
+  - None — `0`
+  - Repeat — `1`
+  - Shuffle — `2`
+  - Close — `3` — Pause player and remove the notification
+  - Like — `4`
+  - Unlike — `5`
+  - Rating — `6` — Rating is switched between Like/Unlike/None
+  - -10 — `8`
+  - +10 — `7`
+  - Prev. category — `10`
+  - Next category — `9`
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/ui_mediaactions.xml`, `xml/ui_mediaactions.xml`
+
+## Screen-level evidence notes
+
+- Buttons 1–2 are categorized “Notification/Android Auto” and Buttons 3–6 “Android Auto/Other”.
+- Stored values are not in label order (for example “-10” = `8` and “+10” = `7`), so the mapping must be taken from the value list, not from position.
+- No button declares a default.
+
+---
+
+← [Lyrics Settings](Lyrics%20Settings.md) · [Settings Reference Index](Index.md) · [Notification Settings](Notification%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Miscellaneous Settings.md ===
+
+---
+title: "Miscellaneous Settings"
+screen_id: "misc"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 26
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Miscellaneous Settings
+
+Scrobbling, Android Auto browsing, compatibility tweaks (wakelock, intents, album art for the old API), network stream parameters, experimental options, and volume-key long press.
+
+| Property | Value |
+|---|---|
+| Screen ID | `misc` |
+| In-app location | Settings › Misc |
+| Reached from | [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) → “long_volume_press” (`long_volume_press`); [Main Settings Menu](Main%20Settings%20Menu.md) → “Misc” (`misc`) |
+| Links to | [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`buttons`) |
+| Declared entries | 26 — action or navigation 1, adjustable 4, category 3, informational or dynamic 2, other 1, toggle 15 |
+| Resource files | `xml-v22/misc.xml`, `xml/misc.xml` |
+| Explained in | [Chapter 03 — Volume Control and DVC](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 17 — Headphones and Hardware Buttons](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 23 — Network Streams](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 25 — Look and Feel](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 27 — Album Art and Backgrounds](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32 — Android Auto and Connected Apps](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Settings at a glance
+
+**Category: Scrobbling**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Scrobble via Official Last.fm app | `scrobble_to_last_fm` | Switch | Off | — | — |
+| 2 | Scrobble via Simple Scrobbler | `scrobble_to_simple_last_fm` | Switch | Off | — | — |
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 3 | Android Auto | `android_auto` | Category | — | — | — |
+| 9 | Tweaks | `tweaks` | Category | — | — | — |
+| 23 | Volume Keys Long Press | `volume_keys_long_press_cat` | Category | — | — | — |
+| 26 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Android Auto**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 4 | Buttons | `buttons` | Link | — | — | — |
+| 5 | Grid View for Categories | `mb_a_grid` | Switch | Not declared | — | — |
+| 6 | Images for Categories | `mb_a_aa_cats` | Switch | On | — | — |
+| 7 | Album Art for Tracks | `mb_a_aa_tracks` | Switch | On | — | — |
+| 8 | Now Playing List For Connected Devices/Apps | `send_mediasession_q` | Switch | Not declared | — | — |
+
+**Category: Tweaks**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 10 | Metachanged Intent | `send_metachanged` | Switch | On | — | — |
+| 11 | Use Wakelock | `use_wakelock` | Switch | Not declared | — | — |
+| 12 | Send Album Art for old API | `send_old_api_aa` | Switch | Off | — | — |
+| 13 | Always Reload Skin | `check_for_skin_reload` | Switch | Off | — | — |
+| 14 | Shutdown Intent | `shutdown_intent` | Text field | Empty (declared) | Free text | — |
+| 15 | Pause on Screen Off <sup>Experiment</sup> | `pause_on_screen_off` | Switch | Off | — | — |
+| 16 | Apply OP High Framerate <sup>Experiment</sup> | `op_framerate` | Switch | Not declared | — | — |
+| 17 | Migrate Data to Android 10 <sup>non-persistent</sup> | `migrate_data_29` | Information | — | — | — |
+| 18 | Network Stream Timeout | `stream_timeout_ms` | Slider | 30 s (`30000`) | Positions: 1 s, 5 s, 10 s, 15 s, 30 s, 60 s, 120 s, 300 s, Never | — |
+| 19 | Network Stream Buffer | `stream_buffer_bytes` | Slider | 1.00 MB (`1048576`) | 0.50 MB to 4.00 MB, step 10 KiB (`10240` bytes) (labels “Small” … “More”) | — |
+| 20 | User Agent | `user_agent` | Text field | Not declared | Free text | — |
+| 21 | Load custom .so library <sup>Experiment, non-persistent</sup> | `load_user_so` | Switch | Off | — | — |
+| 22 | Override Region | `override_region` | Switch | Off | — | — |
+
+**Category: Volume Keys Long Press**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 24 | (untitled `volume_keys_long_press_hint`) <sup>non-persistent</sup> | `volume_keys_long_press_hint` | Information | — | — | — |
+| 25 | Change Tracks By Long Volume Keys Press | `long_volume_controls` | Switch | Off | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Scrobble via Official Last.fm app
+
+- **Key:** `scrobble_to_last_fm`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scrobbling
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 2. Scrobble via Simple Scrobbler
+
+- **Key:** `scrobble_to_simple_last_fm`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scrobbling
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 3. Android Auto
+
+- **Key:** `android_auto`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Evidence note:** Groups: Buttons, Grid View for Categories, Images for Categories, Album Art for Tracks, Now Playing List For Connected Devices/Apps.
+
+### 4. Buttons
+
+- **Key:** `buttons`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Android Auto
+- **Opens:** [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`ui_mediaactions`)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 5. Grid View for Categories
+
+- **Key:** `mb_a_grid`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Auto
+- **Declared default:** Not declared
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 6. Images for Categories
+
+- **Key:** `mb_a_aa_cats`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Auto
+- **Declared default:** On
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 7. Album Art for Tracks
+
+- **Key:** `mb_a_aa_tracks`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Auto
+- **Declared default:** On
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+### 8. Now Playing List For Connected Devices/Apps
+
+- **Key:** `send_mediasession_q`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Android Auto
+- **Declared default:** Not declared
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 9. Tweaks
+
+- **Key:** `tweaks`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Evidence note:** Groups: Metachanged Intent, Use Wakelock, Send Album Art for old API, Always Reload Skin, Shutdown Intent, Pause on Screen Off, Apply OP High Framerate, Migrate Data to Android 10, Network Stream Timeout, Network Stream Buffer, User Agent, Load custom .so library, Override Region.
+
+### 10. Metachanged Intent
+
+- **Key:** `send_metachanged`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** On
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 11. Use Wakelock
+
+- **Key:** `use_wakelock`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Not declared
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 12. Send Album Art for old API
+
+- **Key:** `send_old_api_aa`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 13. Always Reload Skin
+
+- **Key:** `check_for_skin_reload`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 14. Shutdown Intent
+
+- **Key:** `shutdown_intent`
+- **Control:** Text field (`EditTextPreference`)
+- **Category:** Tweaks
+- **Declared default:** Empty (declared)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### 15. Pause on Screen Off
+
+- **Key:** `pause_on_screen_off`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Off
+- **Markers:** Experiment
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 16. Apply OP High Framerate
+
+- **Key:** `op_framerate`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Not declared
+- **Markers:** Experiment
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 17. Migrate Data to Android 10
+
+- **Key:** `migrate_data_29`
+- **Control:** Information (`RawTextPreference`)
+- **Category:** Tweaks
+- **Markers:** non-persistent
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 18. Network Stream Timeout
+
+- **Key:** `stream_timeout_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Tweaks
+- **Declared default:** 30 s (`30000`)
+- **Options:**
+  - 1 — `1000`
+  - 5 — `5000`
+  - 10 — `10000`
+  - 15 — `15000`
+  - 30 — `30000`
+  - 60 — `60000`
+  - 120 — `120000`
+  - 300 — `300000`
+  - Never — `2147483647`
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md)
+
+### 19. Network Stream Buffer
+
+- **Key:** `stream_buffer_bytes`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Tweaks
+- **Declared default:** 1.00 MB (`1048576`)
+- **Range:** 0.50 MB to 4.00 MB, step 10 KiB (`10240` bytes) (labels “Small” … “More”)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md)
+
+### 20. User Agent
+
+- **Key:** `user_agent`
+- **Control:** Text field (`EditTextPreference`)
+- **Category:** Tweaks
+- **Declared default:** Not declared
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 21. Load custom .so library
+
+- **Key:** `load_user_so`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Off
+- **Markers:** Experiment, non-persistent
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+- **Evidence note:** Marked “Experiment” in the APK; its explanatory text reference (`pref_experimental_msg`) did not resolve during the research phase.
+
+### 22. Override Region
+
+- **Key:** `override_region`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Tweaks
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### 23. Volume Keys Long Press
+
+- **Key:** `volume_keys_long_press_cat`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Evidence note:** Groups: volume_keys_long_press_hint, Change Tracks By Long Volume Keys Press.
+
+### 24. (untitled volume_keys_long_press_hint)
+
+- **Key:** `volume_keys_long_press_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Category:** Volume Keys Long Press
+- **Markers:** non-persistent
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 25. Change Tracks By Long Volume Keys Press
+
+- **Key:** `long_volume_controls`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Volume Keys Long Press
+- **Declared default:** Off
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+
+### 26. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/misc.xml`, `xml/misc.xml`
+
+## Screen-level evidence notes
+
+- Three entries on this screen are marked Experiment: `pause_on_screen_off`, `op_framerate` and `load_user_so`.
+- `load_user_so` names `ffmpeg_neon.so`; the path shown is runtime text.
+- `override_region` has no description in the XML.
+
+---
+
+← [Lock Screen Settings](Lock%20Screen%20Settings.md) · [Settings Reference Index](Index.md) · [Equalizer Band Settings](Equalizer%20Band%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Music Library Settings.md ===
+
+---
+title: "Music Library Settings"
+screen_id: "library"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 21
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Music Library Settings
+
+Library maintenance and behaviour: rescans, music folders, legacy file access, track filtering, per-track progress, play counting, and links to the Lists, Search, Queue, Playlists, Shuffle and Scanner screens.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library` |
+| In-app location | Settings › Library |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Library” (`folders_library`) |
+| Links to | [Library Lists](Library%20Lists.md) (`library_lists`); [Search Settings](Search%20Settings.md) (`library_search`); [Playback Queue](Playback%20Queue.md) (`library_queue`); [Playlist Settings](Playlist%20Settings.md) (`library_playlists`); [Shuffle Settings](Shuffle%20Settings.md) (`library_shuffle`); [Music Scanner](Music%20Scanner.md) (`library_scanner`) |
+| Declared entries | 21 — action or navigation 3, adjustable 3, informational or dynamic 3, other 8, toggle 4 |
+| Resource files | `xml-v22/library.xml`, `xml/library.xml` |
+| Explained in | [Chapter 18 — Music Folders, Scanning and Tags](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Rescan <sup>non-persistent</sup> | `rescan_folders` | Action | — | — | — |
+| 2 | Full Rescan <sup>non-persistent</sup> | `erase_and_rescan` | Action | — | — | — |
+| 3 | Music Folders | `music_folders_button` | Information | — | — | — |
+| 4 | (untitled `some_saf_folders_unavailable`) | `some_saf_folders_unavailable` | Information | — | — | — |
+| 5 | File Access Legacy Mode | `file_access_legacy` | Switch | Off | — | — |
+| 6 | (untitled `_legacy_access_warning`) | `_legacy_access_warning` | Information | — | — | — |
+| 7 | Ignore Short Tracks (Notifications, etc.) | `scan_min_track_duration` | List | 6 (`6`) | Don't ignore - include all = `0`; 2 = `2`; 6 = `6`; 10 = `10`; 15 = `15`; 30 = `30`; 45 = `45`; 60 = `60` | — |
+| 8 | Ignore Video Tracks | `skip_video` | Switch | Not declared | — | — |
+| 9 | Auto-Find Music Folders | `auto_find_button` | Action | — | — | — |
+| 20 | Reset stats | `reset_stats` | Action | — | — | — |
+| 21 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Advanced**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 10 | Store/Restore Per Track Progress | `restore_pos` | Switch | On | — | — |
+| 11 | -10/+10s Rewind Pro Buttons | `long_skip_rewind` | Switch | On | — | — |
+| 12 | Track Duration For Per Track Progress and -10/+10s Buttons | `restore_pos_min_dur` | Slider | 45 min (`45`) | 0 min to 60 min, step not declared | — |
+| 13 | Count As Played | `played_dur` | Slider | 50% (`50`) | 0% to 100%, step not declared | — |
+| 14 | Lists | `library_lists` | Link | — | — | — |
+| 15 | Search | `library_search` | Link | — | — | — |
+| 16 | Queue | `library_queue` | Link | — | — | — |
+| 17 | Playlists | `library_playlists` | Link | — | — | — |
+| 18 | Shuffle | `library_shuffle` | Link | — | — | — |
+| 19 | Scanner | `library_scanner` | Link | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Rescan
+
+- **Key:** `rescan_folders`
+- **Control:** Action (`ProgressPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Full Rescan
+
+- **Key:** `erase_and_rescan`
+- **Control:** Action (`ProgressPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Music Folders
+
+- **Key:** `music_folders_button`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 4. (untitled some_saf_folders_unavailable)
+
+- **Key:** `some_saf_folders_unavailable`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 5. File Access Legacy Mode
+
+- **Key:** `file_access_legacy`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### 6. (untitled _legacy_access_warning)
+
+- **Key:** `_legacy_access_warning`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 7. Ignore Short Tracks (Notifications, etc.)
+
+- **Key:** `scan_min_track_duration`
+- **Control:** List (`NumberListPreference`)
+- **Declared default:** 6 (`6`)
+- **Options:**
+  - Don't ignore - include all — `0`
+  - 2 — `2`
+  - 6 — `6`
+  - 10 — `10`
+  - 15 — `15`
+  - 30 — `30`
+  - 45 — `45`
+  - 60 — `60`
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 8. Ignore Video Tracks
+
+- **Key:** `skip_video`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 9. Auto-Find Music Folders
+
+- **Key:** `auto_find_button`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 10. Store/Restore Per Track Progress
+
+- **Key:** `restore_pos`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** On
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 11. -10/+10s Rewind Pro Buttons
+
+- **Key:** `long_skip_rewind`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** On
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 12. Track Duration For Per Track Progress and -10/+10s Buttons
+
+- **Key:** `restore_pos_min_dur`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Advanced
+- **Declared default:** 45 min (`45`)
+- **Range:** 0 min to 60 min, step not declared
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 13. Count As Played
+
+- **Key:** `played_dur`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Advanced
+- **Declared default:** 50% (`50`)
+- **Range:** 0% to 100%, step not declared
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 14. Lists
+
+- **Key:** `library_lists`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Library Lists](Library%20Lists.md) (`library_lists`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 15. Search
+
+- **Key:** `library_search`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Search Settings](Search%20Settings.md) (`library_search`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 16. Queue
+
+- **Key:** `library_queue`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Playback Queue](Playback%20Queue.md) (`library_queue`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 17. Playlists
+
+- **Key:** `library_playlists`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Playlist Settings](Playlist%20Settings.md) (`library_playlists`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 18. Shuffle
+
+- **Key:** `library_shuffle`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Shuffle Settings](Shuffle%20Settings.md) (`library_shuffle`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 19. Scanner
+
+- **Key:** `library_scanner`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Advanced
+- **Opens:** [Music Scanner](Music%20Scanner.md) (`library_scanner`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+### 20. Reset stats
+
+- **Key:** `reset_stats`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 21. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library.xml`, `xml/library.xml`
+
+## Screen-level evidence notes
+
+- `music_folders_button` is an information/action row; the Music Folders dialog itself is not part of the settings XML.
+- Two keys on this screen also appear elsewhere: `erase_and_rescan` (also on `space`) and `long_skip_rewind` (also on `ui_player`).
+
+---
+
+← [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) · [Settings Reference Index](Index.md) · [Library Lists](Library%20Lists.md) →
+
+
+=== Appendices/Settings Reference/Music Scanner.md ===
+
+---
+title: "Music Scanner"
+screen_id: "library_scanner"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 14
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Music Scanner
+
+Automatic scanning triggers, multi-value tag splitting, tag encoding for non-Unicode files, `.m3u` encoding, and CUE parsing.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_scanner` |
+| In-app location | Settings › Library › Scanner |
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Scanner” (`library_scanner`) |
+| Declared entries | 14 — action or navigation 1, adjustable 1, other 4, toggle 8 |
+| Resource files | `xml-v22/library_scanner.xml`, `xml/library_scanner.xml` |
+| Explained in | [Chapter 18 — Music Folders, Scanning and Tags](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+
+## Settings at a glance
+
+**Category: Scanner**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Auto-scan | `auto_scan` | Switch | On | — | — |
+| 2 | Rescan Immediately | `scan_no_wait` | Switch | Off | — | Auto-scan (`auto_scan`) |
+| 3 | Initial Scan | `initial_scan` | Switch | On | — | Auto-scan (`auto_scan`) |
+| 4 | Scan Providers | `scan_providers` | Switch | Off | — | Auto-scan (`auto_scan`) |
+| 5 | USB Disconnection/SD Card Mount | `scan_post_usb_mount` | Switch | On | — | Auto-scan (`auto_scan`) |
+| 6 | System Media Scanner/MTP | `scan_post_system` | Switch | On | — | Auto-scan (`auto_scan`) |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Symbols to Split Multiple Artists | `artists_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| 8 | Unsplit Artists | `artists_split_ignore` | Tag list | `AC/DC`, `+/-` | Up to 25 entries | — |
+| 9 | Symbols to Split Multiple Composers | `composers_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| 10 | Symbols to Split Multiple Genres | `genres_split_chars` | Tag list | Not declared | Up to 25 entries | — |
+| 11 | Tag Encoding | `tag_encoding` | List | Default (`_default_`) | 18 options (see appendix) | — |
+| 12 | Always Use UTF-8 for .m3u | `m3u_utf8` | Switch | On | — | — |
+| 13 | Parse CUE Files | `process_cues` | Switch | On | — | — |
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 14 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Auto-scan
+
+- **Key:** `auto_scan`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** On
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 2. Rescan Immediately
+
+- **Key:** `scan_no_wait`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** Off
+- **Depends on:** Auto-scan (`auto_scan`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 3. Initial Scan
+
+- **Key:** `initial_scan`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** On
+- **Depends on:** Auto-scan (`auto_scan`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 4. Scan Providers
+
+- **Key:** `scan_providers`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** Off
+- **Depends on:** Auto-scan (`auto_scan`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 5. USB Disconnection/SD Card Mount
+
+- **Key:** `scan_post_usb_mount`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** On
+- **Depends on:** Auto-scan (`auto_scan`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 6. System Media Scanner/MTP
+
+- **Key:** `scan_post_system`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Scanner
+- **Declared default:** On
+- **Depends on:** Auto-scan (`auto_scan`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 7. Symbols to Split Multiple Artists
+
+- **Key:** `artists_split_chars`
+- **Control:** Tag list (`TagsPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Range:** Up to 25 entries
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 8. Unsplit Artists
+
+- **Key:** `artists_split_ignore`
+- **Control:** Tag list (`TagsPreference`)
+- **Category:** Other
+- **Declared default:** `AC/DC`, `+/-`
+- **Range:** Up to 25 entries
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 9. Symbols to Split Multiple Composers
+
+- **Key:** `composers_split_chars`
+- **Control:** Tag list (`TagsPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Range:** Up to 25 entries
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 10. Symbols to Split Multiple Genres
+
+- **Key:** `genres_split_chars`
+- **Control:** Tag list (`TagsPreference`)
+- **Category:** Other
+- **Declared default:** Not declared
+- **Range:** Up to 25 entries
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 11. Tag Encoding
+
+- **Key:** `tag_encoding`
+- **Control:** List (`ListPreference`)
+- **Category:** Other
+- **Declared default:** Default (`_default_`)
+- **Options:**
+  - Default — `_default_`
+  - Chinese Traditional (Big5) — `Big5`
+  - Chinese Simplified (GB2312) — `GB2312`
+  - Chinese Simplified (GBK) — `GBK`
+  - Eastern European (ISO-8859-2) — `ISO-8859-2`
+  - Eastern European (Win-1250) — `Windows-1250`
+  - Greek (ISO-8859-7) — `ISO-8859-7`
+  - Greek (Windows-1253) — `Windows-1253`
+  - Hebrew (ISO-8859-8) — `ISO-8859-8`
+  - Hebrew (Win-1255) — `Windows-1255`
+  - Japanese (Shift_JIS) — `SJIS`
+  - Japanese (ISO-2022-JP) — `ISO-2022-JP`
+  - Japanese (EUC-JP) — `EUC-JP`
+  - Korean (EUC-KR) — `EUC-KR`
+  - Russian (Win-1251) — `Windows-1251`
+  - Thai (Win-874) — `TIS-620`
+  - Western (Win-1252) — `Windows-1252`
+  - Western (ISO-8859-1) — `ISO-8859-1`
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 12. Always Use UTF-8 for .m3u
+
+- **Key:** `m3u_utf8`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Other
+- **Declared default:** On
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 13. Parse CUE Files
+
+- **Key:** `process_cues`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Other
+- **Declared default:** On
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+- **Discussed in:** [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+
+### 14. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_scanner.xml`, `xml/library_scanner.xml`
+
+## Screen-level evidence notes
+
+- `artists_split_ignore` declares the default list “AC/DC | +/-”, separated by “ | ”, so two entries are protected from artist splitting by default.
+- The three split-character lists declare no default.
+
+---
+
+← [Playback Queue](Playback%20Queue.md) · [Settings Reference Index](Index.md) · [Search Settings](Search%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Notification Settings.md ===
+
+---
+title: "Notification Settings"
+screen_id: "ui_notify"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 14
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Notification Settings
+
+Notification style, colours, buttons, priority, and keeping the notification or service alive.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_notify` |
+| In-app location | Settings › Look and Feel › Notifications |
+| Reached from | [Look and Feel](Look%20and%20Feel.md) → “Notifications” (`ui_notify`) |
+| Links to | [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`buttons`) |
+| Declared entries | 14 — action or navigation 1, adjustable 3, category 1, informational or dynamic 1, other 1, toggle 7 |
+| Resource files | `xml-v22/ui_notify.xml`, `xml/ui_notify.xml` |
+| Explained in | [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 30 — Notifications and Media Buttons](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Notification Type | `notification_type` | List | `0` → Auto† | Auto; Media / Colorized; Media with the custom cover; Legacy (positional†) | — |
+| 2 | Notification Colors | `notification_colors` | List | `0` → Auto† | Auto; Black; White (positional†) | — |
+| 3 | Colorize Notification | `notify_colorize` | Switch | On | — | — |
+| 4 | Buttons | `buttons` | Link | — | — | — |
+| 5 | Navigate to the List | `status_lib` | Switch | Off | — | — |
+| 6 | Show Previous Track Action (<<) | `notify_prefer_nav` | Switch | Off | — | — |
+| 7 | Notification Priority | `notify_prio` | List | Not declared | Max = `2`; High = `1`; Default = `0`; Low = `-1`; Min = `-2` | — |
+| 8 | Notification Keeping | `notification_keeping` | Category | — | — | — |
+| 14 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Notification Keeping**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 9 | Keep Notification | `keep_notification` | Switch | Not declared | — | — |
+| 10 | Keep Inactive Media Notification | `notify_resume` | Switch | Not declared | — | — |
+| 11 | (untitled `_notify_resume_hint`) | `_notify_resume_hint` | Information | — | — | — |
+| 12 | Keep Service | `keep_service` | Switch | Not declared | — | — |
+| 13 | Remove Notification on Disconnection | `no_keep_notif_on_dscn` | Switch | Not declared | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Notification Type
+
+- **Key:** `notification_type`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → Auto†
+- **Options:**
+  - Auto
+  - Media / Colorized
+  - Media with the custom cover
+  - Legacy
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 2. Notification Colors
+
+- **Key:** `notification_colors`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → Auto†
+- **Options:**
+  - Auto
+  - Black
+  - White
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 3. Colorize Notification
+
+- **Key:** `notify_colorize`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+
+### 4. Buttons
+
+- **Key:** `buttons`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) (`ui_mediaactions`)
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+
+### 5. Navigate to the List
+
+- **Key:** `status_lib`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+
+### 6. Show Previous Track Action (<<)
+
+- **Key:** `notify_prefer_nav`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+
+### 7. Notification Priority
+
+- **Key:** `notify_prio`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Max — `2`
+  - High — `1`
+  - Default — `0`
+  - Low — `-1`
+  - Min — `-2`
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 8. Notification Keeping
+
+- **Key:** `notification_keeping`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Evidence note:** Groups: Keep Notification, Keep Inactive Media Notification, _notify_resume_hint, Keep Service, Remove Notification on Disconnection.
+
+### 9. Keep Notification
+
+- **Key:** `keep_notification`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Notification Keeping
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 10. Keep Inactive Media Notification
+
+- **Key:** `notify_resume`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Notification Keeping
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 11. (untitled _notify_resume_hint)
+
+- **Key:** `_notify_resume_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Category:** Notification Keeping
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+
+### 12. Keep Service
+
+- **Key:** `keep_service`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Notification Keeping
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 13. Remove Notification on Disconnection
+
+- **Key:** `no_keep_notif_on_dscn`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Notification Keeping
+- **Declared default:** Not declared
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 14. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/ui_notify.xml`, `xml/ui_notify.xml`
+
+## Screen-level evidence notes
+
+- Several keep-alive options declare no default.
+
+---
+
+← [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) · [Settings Reference Index](Index.md) · [Player Screen](Player%20Screen.md) →
+
+
+=== Appendices/Settings Reference/Playback Queue.md ===
+
+---
+title: "Playback Queue"
+screen_id: "library_queue"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 9
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Playback Queue
+

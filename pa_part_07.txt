@@ -1,0 +1,2088 @@
+When the Queue starts and ends, insert positions, clearing behaviour, and shuffle handling.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_queue` |
+| In-app location | Settings › Library › Queue |
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Queue” (`library_queue`) |
+| Declared entries | 9 — action or navigation 1, adjustable 4, toggle 4 |
+| Resource files | `xml-v22/library_queue.xml`, `xml/library_queue.xml` |
+| Explained in | [Chapter 20 — Playlists and the Queue](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 21 — Shuffle](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 22 — Search](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Start Playing Queue | `queue_start` | List | After the current song (`2`) | Immediately = `1`; After the current song = `2`; After the current category/folder/album/... = `3` | — |
+| 2 | On Queue End | `queue_end` | List | `1` → Return to previous category† | Stay in Queue / repeat Queue; Return to previous category (positional†) | — |
+| 3 | Queue Insert Position | `queue_insert_pos` | List | Not declared | Normal = `0`; Shuffled = `2` | — |
+| 4 | Play Next Insert Position | `play_next_insert_pos` | List | Not declared | Normal = `0`; Shuffled = `2` | — |
+| 5 | Play Next: Start Queue | `q_next_forces_after_song` | Switch | On | — | — |
+| 6 | Always Clear On Add | `queue_clear_on_add` | Switch | Off | — | — |
+| 7 | Never Clear On Add | `queue_never_clear_on_add` | Switch | Off | — | — |
+| 8 | Ignore Shuffle | `queue_no_shuffle` | Switch | Off | — | — |
+| 9 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Start Playing Queue
+
+- **Key:** `queue_start`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** After the current song (`2`)
+- **Options:**
+  - Immediately — `1`
+  - After the current song — `2`
+  - After the current category/folder/album/... — `3`
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+
+### 2. On Queue End
+
+- **Key:** `queue_end`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `1` → Return to previous category†
+- **Options:**
+  - Stay in Queue / repeat Queue
+  - Return to previous category
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 3. Queue Insert Position
+
+- **Key:** `queue_insert_pos`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Normal — `0`
+  - Shuffled — `2`
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Play Next Insert Position
+
+- **Key:** `play_next_insert_pos`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Normal — `0`
+  - Shuffled — `2`
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Play Next: Start Queue
+
+- **Key:** `q_next_forces_after_song`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+
+### 6. Always Clear On Add
+
+- **Key:** `queue_clear_on_add`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+
+### 7. Never Clear On Add
+
+- **Key:** `queue_never_clear_on_add`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+
+### 8. Ignore Shuffle
+
+- **Key:** `queue_no_shuffle`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+
+### 9. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_queue.xml`, `xml/library_queue.xml`
+
+## Screen-level evidence notes
+
+- `queue_insert_pos` and `play_next_insert_pos` declare values but no default.
+
+---
+
+← [Playlist Settings](Playlist%20Settings.md) · [Settings Reference Index](Index.md) · [Music Scanner](Music%20Scanner.md) →
+
+
+=== Appendices/Settings Reference/Player Screen.md ===
+
+---
+title: "Player Screen"
+screen_id: "ui_player"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 20
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Player Screen
+
+Player Screen behaviour: animations, button layout editing, Chromecast button placement, ratings, menu button, lyrics button, second-line actions, track counter, and previous-button behaviour.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_player` |
+| In-app location | Settings › Look and Feel › Player Screen |
+| Reached from | [Look and Feel](Look%20and%20Feel.md) → “Player Screen” (`ui_player`) |
+| Declared entries | 20 — action or navigation 1, adjustable 7, informational or dynamic 2, other 1, toggle 9 |
+| Resource files | `xml-v22/ui_player.xml`, `xml/ui_player.xml` |
+| Explained in | [Chapter 15 — Chromecast Output](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 17 — Headphones and Hardware Buttons](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 19 — Browsing the Library](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 26 — The Player Screen](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Album Art Animation | `aa_anim` | Switch | On | — | — |
+| 2 | Animate Long Labels | `anim_long_labels` | Switch | On | — | — |
+| 3 | Animate Long Labels Everywhere | `anim_long_labels_in_lists` | Switch | On | — | Animate Long Labels (`anim_long_labels`) |
+| 13 | Line2 Press <sup>Feature Pack</sup> | `line2_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+| 14 | Line2 Long Press <sup>Feature Pack</sup> | `line2_long_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+| 15 | Track Counter | `show_counter` | Switch | Off | — | — |
+| 16 | (untitled `_counter_hint`) | `_counter_hint` | Information | — | — | — |
+| 17 | << Button Resets Current Track | `previous_resets` | Switch | Off | — | — |
+| 18 | -10/+10s Rewind Pro Buttons | `long_skip_rewind` | Switch | On | — | — |
+| 19 | Navigate to the Folders | `menu_nav_to_folders` | Switch | Off | — | — |
+| 20 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Player Screen Buttons**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 4 | Edit Player Screen Buttons <sup>Feature Pack</sup> | `edit_player_screen_buttons` | Link | — | — | — |
+| 5 | Prefer No Gap <sup>Feature Pack</sup> | `sub_aa_buttons_no_gap` | Switch | Not declared | — | — |
+| 6 | Do Not Edit On Long Press <sup>Feature Pack</sup> | `sub_aa_buttons_no_lp_edit` | Switch | Not declared | — | — |
+
+**Category: Other Buttons**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 7 | Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
+| 8 | Rating Type | `rating_type` | List | `1` → Like/unlike thumbs† | Disabled; Like/unlike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
+| 9 | (untitled `hint_5stars`) | `hint_5stars` | Information | — | — | — |
+| 10 | Menu Button | `hide_menu` | List | Not declared | Disabled = `1`; Enabled = `0` | — |
+| 11 | Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| 12 | Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Album Art Animation
+
+- **Key:** `aa_anim`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 2. Animate Long Labels
+
+- **Key:** `anim_long_labels`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 3. Animate Long Labels Everywhere
+
+- **Key:** `anim_long_labels_in_lists`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Depends on:** Animate Long Labels (`anim_long_labels`)
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 4. Edit Player Screen Buttons
+
+- **Key:** `edit_player_screen_buttons`
+- **Control:** Link (`EditButtonsRedirPref`)
+- **Category:** Player Screen Buttons
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 5. Prefer No Gap
+
+- **Key:** `sub_aa_buttons_no_gap`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Player Screen Buttons
+- **Declared default:** Not declared
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 6. Do Not Edit On Long Press
+
+- **Key:** `sub_aa_buttons_no_lp_edit`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Player Screen Buttons
+- **Declared default:** Not declared
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 7. Chromecast Button
+
+- **Key:** `cc_button`
+- **Control:** List (`TagListPreference`)
+- **Category:** Other Buttons
+- **Declared default:** Player Screen (`1`)
+- **Options:**
+  - Disabled — `0`
+  - Player Screen — `1`
+  - Player Screen Button — `4`
+  - Main Menu — `2`
+  - Player Screen and Main Menu — `3`
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 8. Rating Type
+
+- **Key:** `rating_type`
+- **Control:** List (`TagListPreference`)
+- **Category:** Other Buttons
+- **Declared default:** `1` → Like/unlike thumbs†
+- **Options:**
+  - Disabled
+  - Like/unlike thumbs
+  - 5 stars
+  - 5 stars (menu/lists only)
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 9. (untitled hint_5stars)
+
+- **Key:** `hint_5stars`
+- **Control:** Information (`RawTextPreference`)
+- **Category:** Other Buttons
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 10. Menu Button
+
+- **Key:** `hide_menu`
+- **Control:** List (`TagListPreference`)
+- **Category:** Other Buttons
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `1`
+  - Enabled — `0`
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 11. Menu Button Long Press
+
+- **Key:** `menu_button_long_press`
+- **Control:** List (`TagListPreference`)
+- **Category:** Other Buttons
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled
+  - Delete
+  - Add to Playlist
+  - Info/Tags
+  - Album Art
+  - Artist
+  - Album
+  - Folder
+  - Genre
+  - Share
+  - Like
+  - Unlike
+- **Depends on:** Menu Button (`hide_menu`)
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 12. Lyrics Button
+
+- **Key:** `main_lyrics_button`
+- **Control:** List (`TagListPreference`)
+- **Category:** Other Buttons
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `0`
+  - When local lyrics available — `1`
+  - Always — `2`
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 13. Line2 Press
+
+- **Key:** `line2_click`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `0`
+  - Artist — `1`
+  - Album — `2`
+  - Folder — `3`
+  - Genre — `4`
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 14. Line2 Long Press
+
+- **Key:** `line2_long_click`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Disabled — `0`
+  - Artist — `1`
+  - Album — `2`
+  - Folder — `3`
+  - Genre — `4`
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 15. Track Counter
+
+- **Key:** `show_counter`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 16. (untitled _counter_hint)
+
+- **Key:** `_counter_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+
+### 17. << Button Resets Current Track
+
+- **Key:** `previous_resets`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 18. -10/+10s Rewind Pro Buttons
+
+- **Key:** `long_skip_rewind`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 19. Navigate to the Folders
+
+- **Key:** `menu_nav_to_folders`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+- **Discussed in:** [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+
+### 20. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/ui_player.xml`, `xml/ui_player.xml`
+
+## Screen-level evidence notes
+
+- Six entries are Feature Pack–marked.
+- `long_skip_rewind` and its summary refer to a “Pro Buttons” skin option at `settings/ui_theme#more_buttons`; per-skin options are not part of the inventoried XML.
+
+---
+
+← [Notification Settings](Notification%20Settings.md) · [Settings Reference Index](Index.md) · [Theme Settings](Theme%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Playlist Settings.md ===
+
+---
+title: "Playlist Settings"
+screen_id: "library_playlists"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 8
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Playlist Settings
+
+Playlist import/export and playlist entry handling (ratings import, insert position, duplicates, entry resolution).
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_playlists` |
+| In-app location | Settings › Library › Playlists |
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Playlists” (`library_playlists`) |
+| Declared entries | 8 — action or navigation 3, adjustable 1, toggle 4 |
+| Resource files | `xml-v22/library_playlists.xml`, `xml/library_playlists.xml` |
+| Explained in | [Chapter 20 — Playlists and the Queue](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Import System Library Playlists <sup>non-persistent</sup> | `playlists_import` | Action | — | — | — |
+| 2 | Export Poweramp Playlists <sup>non-persistent</sup> | `playlists_export` | Action | — | — | — |
+| 3 | Import Ratings | `pl_import_ratings` | Switch | On | — | — |
+| 4 | Playlist Insert Position | `playlist_insert_pos` | List | Not declared | Insert at start = `1`; Add to end = `0`; Shuffled = `2` | — |
+| 5 | Remove Playlist Entries On Track Deletion | `pl_del_entry_w_track` | Switch | On | — | — |
+| 6 | Resolve Playlist Entries | `pl_auto_resolve` | Switch | On | — | — |
+| 7 | Don't Add Duplicates | `pl_no_dups` | Switch | Off | — | — |
+| 8 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Import System Library Playlists
+
+- **Key:** `playlists_import`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Export Poweramp Playlists
+
+- **Key:** `playlists_export`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Import Ratings
+
+- **Key:** `pl_import_ratings`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+
+### 4. Playlist Insert Position
+
+- **Key:** `playlist_insert_pos`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Insert at start — `1`
+  - Add to end — `0`
+  - Shuffled — `2`
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Remove Playlist Entries On Track Deletion
+
+- **Key:** `pl_del_entry_w_track`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 6. Resolve Playlist Entries
+
+- **Key:** `pl_auto_resolve`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+
+### 7. Don't Add Duplicates
+
+- **Key:** `pl_no_dups`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+- **Discussed in:** [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+- **Evidence note:** The XML title is wrapped in quotation marks or contains escaped quotes (Android string escaping); shown here without the escaping.
+
+### 8. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_playlists.xml`, `xml/library_playlists.xml`
+
+## Screen-level evidence notes
+
+- `playlist_insert_pos` declares values but no default.
+
+---
+
+← [Library Lists](Library%20Lists.md) · [Settings Reference Index](Index.md) · [Playback Queue](Playback%20Queue.md) →
+
+
+=== Appendices/Settings Reference/Purchase Methods.md ===
+
+---
+title: "Purchase Methods"
+screen_id: "buy_methods"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 5
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Purchase Methods
+
+Purchase options for the Full Version (Google Play, RuStore, website) with links to purchase restoration and the Purchase FAQ.
+
+| Property | Value |
+|---|---|
+| Screen ID | `buy_methods` |
+| In-app location | Entry point not declared in the settings XML (see notes) |
+| Links to | [Purchase Restoration](Purchase%20Restoration.md) (`already_purchased`) |
+| Declared entries | 5 — action or navigation 1, other 4 |
+| Resource files | `xml/buy_methods.xml` |
+| Explained in | [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `buy_play_fv`) | `buy_play_fv` | Purchase | — | — | — |
+| 2 | (untitled `buy_rustore_fv`) | `buy_rustore_fv` | Purchase | — | — | — |
+| 3 | (untitled `buy_from_website`) | `buy_from_website` | Purchase | — | — | — |
+| 4 | Already Purchased? | `already_purchased` | Link | — | — | — |
+
+**Category: Get Support**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 5 | Purchase FAQ <sup>non-persistent</sup> | `get_support` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. (untitled buy_play_fv)
+
+- **Key:** `buy_play_fv`
+- **Control:** Purchase (`BuyPlayFvPref`)
+- **Source:** `xml/buy_methods.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 2. (untitled buy_rustore_fv)
+
+- **Key:** `buy_rustore_fv`
+- **Control:** Purchase (`BuyRustoreFvPref`)
+- **Source:** `xml/buy_methods.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 3. (untitled buy_from_website)
+
+- **Key:** `buy_from_website`
+- **Control:** Purchase (`BuyWebsiteFvPref`)
+- **Source:** `xml/buy_methods.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 4. Already Purchased?
+
+- **Key:** `already_purchased`
+- **Control:** Link (`AlreadyPurchasedRedirectPref`)
+- **Opens:** [Purchase Restoration](Purchase%20Restoration.md) (`already_purchased`)
+- **Source:** `xml/buy_methods.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 5. Purchase FAQ
+
+- **Key:** `get_support`
+- **Control:** Action (`Preference`)
+- **Category:** Get Support
+- **Markers:** non-persistent
+- **Source:** `xml/buy_methods.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+## Screen-level evidence notes
+
+- Three purchase buttons are declared “button only”. Storefront visibility by edition is not established.
+- This is one of three places that declare a Purchase FAQ entry (`get_support` here, `get_support` on `already_purchased`, `purchase_faq` on `support`).
+
+---
+
+← [Audio Advanced Tweaks](Audio%20Advanced%20Tweaks.md) · [Settings Reference Index](Index.md) · [Crossfade and Gapless Settings](Crossfade%20and%20Gapless%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Purchase Restoration.md ===
+
+---
+title: "Purchase Restoration"
+screen_id: "already_purchased"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 6
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Purchase Restoration
+
+Purchase restoration for each storefront Poweramp supports: Google Play in-app purchases, the legacy Unlocker app, RuStore, Huawei AppGallery, and website purchases.
+
+| Property | Value |
+|---|---|
+| Screen ID | `already_purchased` |
+| In-app location | Settings › Already Purchased? |
+| Reached from | [Purchase Methods](Purchase%20Methods.md) → “Already Purchased?” (`already_purchased`); [Main Settings Menu](Main%20Settings%20Menu.md) → “Already Purchased?” (`already_purchased`) |
+| Declared entries | 6 — informational or dynamic 1, other 5 |
+| Resource files | `xml/already_purchased.xml` |
+| Explained in | [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | In-App Purchases on Google Play | `restore_purchase` | Purchase restore | — | — | — |
+| 2 | Unlocker Purchase on Google Play | `restore_unlocker` | Purchase restore | — | — | — |
+| 3 | RuStore | `rustore` | Purchase restore | — | — | — |
+| 4 | Huawei AppGallery | `huawei` | Purchase restore | — | — | — |
+| 5 | Website | `website` | Purchase restore | — | — | — |
+| 6 | Purchase FAQ <sup>non-persistent</sup> | `get_support` | Information | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. In-App Purchases on Google Play
+
+- **Key:** `restore_purchase`
+- **Control:** Purchase restore (`RestoreFvPurchasePref`)
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 2. Unlocker Purchase on Google Play
+
+- **Key:** `restore_unlocker`
+- **Control:** Purchase restore (`RestorePlayUnlockerPurchasePref`)
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 3. RuStore
+
+- **Key:** `rustore`
+- **Control:** Purchase restore (`RestoreRustoreFvPurchasePref`)
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 4. Huawei AppGallery
+
+- **Key:** `huawei`
+- **Control:** Purchase restore (`RestoreHuaweiFvPurchasePref`)
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 5. Website
+
+- **Key:** `website`
+- **Control:** Purchase restore (`RestoreWebsiteFvPurchasePref`)
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 6. Purchase FAQ
+
+- **Key:** `get_support`
+- **Control:** Information (`RawTextPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml/already_purchased.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+## Screen-level evidence notes
+
+- Which restore rows appear is storefront-dependent; the XML declares all five, but runtime visibility by app edition is not established.
+- This screen restores purchases. It is unrelated to settings import/export and to per-screen Restore Defaults (see Chapter 35).
+
+---
+
+← [Background Appearance Settings](Background%20Appearance%20Settings.md) · [Settings Reference Index](Index.md) · [Audio Settings](Audio%20Settings.md) →
+
+
+=== Appendices/Settings Reference/ReplayGain Settings.md ===
+
+---
+title: "ReplayGain Settings"
+screen_id: "rg"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 5
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# ReplayGain Settings
+
+ReplayGain mode, source (album or track), preamp, and the preamp for files without ReplayGain information.
+
+| Property | Value |
+|---|---|
+| Screen ID | `rg` |
+| In-app location | Settings › Audio › Replay Gain (RG) |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Replay Gain (RG)” (`rg`) |
+| Declared entries | 5 — action or navigation 1, adjustable 4 |
+| Resource files | `xml-v22/rg.xml`, `xml/rg.xml` |
+| Explained in | [Chapter 05 — ReplayGain and Loudness Normalization](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Replay Gain | `rg_type` | List | `0` → Don't apply† | Don't apply; Apply Gain; Apply Gain/prevent clipping according to Peak (positional†) | — |
+| 2 | Source | `rg_source` | List | `0` → Album† | Album; Track (positional†) | — |
+| 3 | RG preamp | `rg_preamp_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
+| 4 | Preamp for songs without RG info | `rg_default_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
+| 5 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+### 1. Replay Gain
+
+- **Key:** `rg_type`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → Don't apply†
+- **Options:**
+  - Don't apply
+  - Apply Gain
+  - Apply Gain/prevent clipping according to Peak
+- **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
+- **Discussed in:** [Chapter 05](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 2. Source
+
+- **Key:** `rg_source`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → Album†
+- **Options:**
+  - Album
+  - Track
+- **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
+- **Discussed in:** [Chapter 05](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 3. RG preamp
+
+- **Key:** `rg_preamp_mb`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** 0.0 dB (`0`)
+- **Range:** −16.0 dB to 16.0 dB, step 0.1 dB
+- **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
+- **Discussed in:** [Chapter 05](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)
+
+### 4. Preamp for songs without RG info
+
+- **Key:** `rg_default_mb`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** 0.0 dB (`0`)
+- **Range:** −16.0 dB to 16.0 dB, step 0.1 dB
+- **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
+- **Discussed in:** [Chapter 05](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)
+
+### 5. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/rg.xml`, `xml/rg.xml`
+
+## Screen-level evidence notes
+
+- Mode and source lists declare labels but no stored values; the declared default `0` is mapped positionally (Don’t apply; Album).
+
+---
+
+← [Bass and Treble Tone Settings](Bass%20and%20Treble%20Tone%20Settings.md) · [Settings Reference Index](Index.md) · [Main Settings Menu](Main%20Settings%20Menu.md) →
+
+
+=== Appendices/Settings Reference/Resampler Settings.md ===
+
+---
+title: "Resampler Settings"
+screen_id: "audio_resampler"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 4
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Resampler Settings
+
+Resampler engine, resampler cutoff ratio, and dither type.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_resampler` |
+| In-app location | Settings › Audio › Resampler |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Resampler” (`audio_resampler`) |
+| Declared entries | 4 — action or navigation 1, adjustable 3 |
+| Resource files | `xml-v22/audio_resampler.xml`, `xml/audio_resampler.xml` |
+| Explained in | [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07 — Sample Rates and Resampling](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08 — Bit Depth, Sample Format and Dither](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Resampler Type | `resampler_type` | List | `0` → SW - high quality† | SW - high quality; SoX - very high quality (positional†) | — |
+| 2 | Resampler Cutoff Frequency Ratio | `resampler_cutoff` | Knob | 97.0% (`970`) | 80.0% to 99.0%, step not declared | — |
+| 3 | Dither | `dither` | List | `0` → None (fastest)† | None (fastest); Rectangular (fast); Triangular (fast); Triangular with high pass (fast); F-weighted noise shaping (slow); Modified-e-weighted noise shaping (slow); Improved-e-weighted noise shaping (slow); Shibata noise shaping (slow); Low shibata noise shaping (slow) (positional†) | — |
+| 4 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Resampler Type
+
+- **Key:** `resampler_type`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → SW - high quality†
+- **Options:**
+  - SW - high quality
+  - SoX - very high quality
+- **Source:** `xml-v22/audio_resampler.xml`, `xml/audio_resampler.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 2. Resampler Cutoff Frequency Ratio
+
+- **Key:** `resampler_cutoff`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** 97.0% (`970`)
+- **Range:** 80.0% to 99.0%, step not declared
+- **Source:** `xml-v22/audio_resampler.xml`, `xml/audio_resampler.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+
+### 3. Dither
+
+- **Key:** `dither`
+- **Control:** List (`NumberListPreference`)
+- **Declared default:** `0` → None (fastest)†
+- **Options:**
+  - None (fastest)
+  - Rectangular (fast)
+  - Triangular (fast)
+  - Triangular with high pass (fast)
+  - F-weighted noise shaping (slow)
+  - Modified-e-weighted noise shaping (slow)
+  - Improved-e-weighted noise shaping (slow)
+  - Shibata noise shaping (slow)
+  - Low shibata noise shaping (slow)
+- **Source:** `xml-v22/audio_resampler.xml`, `xml/audio_resampler.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 4. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_resampler.xml`, `xml/audio_resampler.xml`
+
+## Screen-level evidence notes
+
+- The resampler names (“SW - high quality”, “SoX - very high quality”) come from resolved string resources. The underlying algorithms and filter parameters are not declared.
+- `dither` notes that the output driver can override this setting.
+
+---
+
+← [Audio Output Advanced Tweaks](Audio%20Output%20Advanced%20Tweaks.md) · [Settings Reference Index](Index.md) · [Audio Advanced Tweaks](Audio%20Advanced%20Tweaks.md) →
+
+
+=== Appendices/Settings Reference/Search Settings.md ===
+
+---
+title: "Search Settings"
+screen_id: "library_search"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 5
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Search Settings
+
+Search categories and how search results are played.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_search` |
+| In-app location | Settings › Library › Search |
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Search” (`library_search`) |
+| Declared entries | 5 — action or navigation 2, informational or dynamic 1, toggle 2 |
+| Resource files | `xml-v22/library_search.xml`, `xml/library_search.xml` |
+| Explained in | [Chapter 22 — Search](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `msg`) | `msg` | Information | — | — | — |
+| 2 | Search Categories | `list_opts` | Action | — | — | — |
+| 3 | Play Tracks Only | `search_play_tracks` | Switch | Not declared | — | — |
+| 4 | Search Track Titles Only | `search_track_titles_only` | Switch | Not declared | — | — |
+| 5 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. (untitled msg)
+
+- **Key:** `msg`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/library_search.xml`, `xml/library_search.xml`
+- **Discussed in:** [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 2. Search Categories
+
+- **Key:** `list_opts`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_search.xml`, `xml/library_search.xml`
+- **Discussed in:** [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+
+### 3. Play Tracks Only
+
+- **Key:** `search_play_tracks`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library_search.xml`, `xml/library_search.xml`
+- **Discussed in:** [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Search Track Titles Only
+
+- **Key:** `search_track_titles_only`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library_search.xml`, `xml/library_search.xml`
+- **Discussed in:** [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_search.xml`, `xml/library_search.xml`
+
+## Screen-level evidence notes
+
+- `msg` is an information row with no static text.
+- `list_opts` opens the search-category selector; its options are not declared in the XML.
+
+---
+
+← [Music Scanner](Music%20Scanner.md) · [Settings Reference Index](Index.md) · [Shuffle Settings](Shuffle%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Shuffle Settings.md ===
+
+---
+title: "Shuffle Settings"
+screen_id: "library_shuffle"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 6
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Shuffle Settings
+
+Shuffle randomization, reshuffle behaviour, category shuffle mode, and folder-hierarchy shuffle.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_shuffle` |
+| In-app location | Settings › Library › Shuffle |
+| Reached from | [Music Library Settings](Music%20Library%20Settings.md) → “Shuffle” (`library_shuffle`) |
+| Declared entries | 6 — action or navigation 1, adjustable 2, toggle 3 |
+| Resource files | `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml` |
+| Explained in | [Chapter 21 — Shuffle](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Shuffle Randomization | `shuffle_random_factor` | Slider | Not declared | 0 to 12, step 2 (labels “Less Random” … “Full Random”) | — |
+| 2 | No Reshuffle | `no_reshuffle` | Switch | Not declared | — | — |
+| 3 | No Reshuffle For Large Lists | `no_reshuffle_for_large_lists` | Switch | Not declared | — | — |
+| 4 | Category Items Shuffle | `category_shuffle` | List | Not declared | Shuffle Songs/Categories = `4`; Shuffle Categories = `3`; Shuffle Songs = `2` | — |
+| 5 | Shuffle All Songs In Folder Hierarchy | `hier_flat_shf` | Switch | On | — | — |
+| 6 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Shuffle Randomization
+
+- **Key:** `shuffle_random_factor`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Range:** 0 to 12, step 2 (labels “Less Random” … “Full Random”)
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+- **Discussed in:** [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. No Reshuffle
+
+- **Key:** `no_reshuffle`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+- **Discussed in:** [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. No Reshuffle For Large Lists
+
+- **Key:** `no_reshuffle_for_large_lists`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+- **Discussed in:** [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Category Items Shuffle
+
+- **Key:** `category_shuffle`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Shuffle Songs/Categories — `4` — List header Shuffle button shuffles sub-categories and songs within those categories
+  - Shuffle Categories — `3` — List header Shuffle button shuffles sub-categories only, songs are in order
+  - Shuffle Songs — `2` — List header Shuffle button shuffles All (category) Songs instead of sub-Albums. Applied to Artists, Album Artists, Genres, Years, Composers
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+- **Discussed in:** [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Shuffle All Songs In Folder Hierarchy
+
+- **Key:** `hier_flat_shf`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+- **Discussed in:** [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+
+### 6. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/library_shuffle.xml`, `xml/library_shuffle.xml`
+
+## Screen-level evidence notes
+
+- Only `hier_flat_shf` declares a default. The randomization slider stores 0–12 in steps of 2 (seven positions); its numeric meaning is not declared.
+
+---
+
+← [Search Settings](Search%20Settings.md) · [Settings Reference Index](Index.md) · [Lock Screen Settings](Lock%20Screen%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Storage and Maintenance.md ===
+
+---
+title: "Storage and Maintenance"
+screen_id: "space"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 3
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Storage and Maintenance
+
+Storage-related maintenance actions: deleting the image cache, a full library rescan, and a full visualization preset rescan.
+
+| Property | Value |
+|---|---|
+| Screen ID | `space` |
+| In-app location | Entry point not declared in the settings XML (see notes) |
+| Declared entries | 3 — action or navigation 1, other 2 |
+| Resource files | `xml/space.xml` |
+| Explained in | [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Delete Cache <sup>non-persistent</sup> | `clear_aa_cache` | Action | — | — | — |
+| 2 | Full Rescan <sup>non-persistent</sup> | `erase_and_rescan` | Action | — | — | — |
+| 3 | Full Presets Rescan <sup>non-persistent</sup> | `vis_full_rescan` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Delete Cache
+
+- **Key:** `clear_aa_cache`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml/space.xml`
+- **Discussed in:** [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Full Rescan
+
+- **Key:** `erase_and_rescan`
+- **Control:** Action (`ProgressPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml/space.xml`
+- **Discussed in:** [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Full Presets Rescan
+
+- **Key:** `vis_full_rescan`
+- **Control:** Action (`ProgressPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml/space.xml`
+- **Discussed in:** [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+## Screen-level evidence notes
+
+- No redirect in the inventoried screens opens this screen; how it is reached is not declared in the settings XML. All three actions also appear on other screens.
+
+---
+
+← [Main Settings Menu](Main%20Settings%20Menu.md) · [Settings Reference Index](Index.md) · [Support](Support.md) →
+
+
+=== Appendices/Settings Reference/Support.md ===
+
+---
+title: "Support"
+screen_id: "support"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 4
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Support
+
+Support links: FAQ, Purchase FAQ, forum, and log sending.
+
+| Property | Value |
+|---|---|
+| Screen ID | `support` |
+| In-app location | Settings › Get Support |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Get Support” (`get_support`) |
+| Declared entries | 4 — action or navigation 4 |
+| Resource files | `xml/support.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37 — About, Updates and Support](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | FAQ <sup>non-persistent</sup> | `faq` | Action | — | — | — |
+| 2 | Purchase FAQ <sup>non-persistent</sup> | `purchase_faq` | Action | — | — | — |
+| 3 | Forum <sup>non-persistent</sup> | `poweramp_forum` | Action | — | — | — |
+| 4 | Send Log <sup>non-persistent</sup> | `send_log` | Action | — | — | — |
+
+## Entry details
+
+### 1. FAQ
+
+- **Key:** `faq`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml/support.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Purchase FAQ
+
+- **Key:** `purchase_faq`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml/support.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Forum
+
+- **Key:** `poweramp_forum`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml/support.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+- **Evidence note:** `app:skipSearch="play"` names specific app editions; interpretation (hidden from settings search in those editions) is inferred.
+
+### 4. Send Log
+
+- **Key:** `send_log`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml/support.xml`
+- **Discussed in:** [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+## Screen-level evidence notes
+
+- The four entries are actions with no static targets in the XML.
+
+---
+
+← [Storage and Maintenance](Storage%20and%20Maintenance.md) · [Settings Reference Index](Index.md) · [Translations](Translations.md) →
+
+
+=== Appendices/Settings Reference/Theme Settings.md ===
+
+---
+title: "Theme Settings"
+screen_id: "ui_theme"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 2
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Theme Settings
+
+Built-in and third-party skin lists.
+
+| Property | Value |
+|---|---|
+| Screen ID | `ui_theme` |
+| In-app location | Settings › Look and Feel › Skin |
+| Reached from | [Look and Feel](Look%20and%20Feel.md) → “Skin” (`ui_theme`) |
+| Declared entries | 2 — category 2 |
+| Resource files | `xml/ui_theme.xml` |
+| Explained in | [Chapter 25 — Look and Feel](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Built-in Skins | `theme_list` | Skin list | — | — | — |
+| 2 | 3rd Party Skins | `theme_list_3rdparty` | Skin list | — | — | — |
+
+## Entry details
+
+### 1. Built-in Skins
+
+- **Key:** `theme_list`
+- **Control:** Skin list (`BuiltinSkinsPreferenceCategory`)
+- **Source:** `xml/ui_theme.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+### 2. 3rd Party Skins
+
+- **Key:** `theme_list_3rdparty`
+- **Control:** Skin list (`ThirdPartySkinsPreferenceCategory`)
+- **Source:** `xml/ui_theme.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+## Screen-level evidence notes
+
+- Only the two skin-list categories are declared; skins and per-skin options (Pro Buttons, Static Seekbar, as named in the Skin summary on `ui`) are runtime content.
+
+---
+
+← [Player Screen](Player%20Screen.md) · [Settings Reference Index](Index.md) · [Visualization Settings](Visualization%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Translations.md ===
+
+---
+title: "Translations"
+screen_id: "translations"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 1
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Translations
+
+A link to the Poweramp translation project on Crowdin.
+
+| Property | Value |
+|---|---|
+| Screen ID | `translations` |
+| In-app location | Settings › About › Translations |
+| Reached from | [About Poweramp](About%20Poweramp.md) → “Translations” (`translations`) |
+| Declared entries | 1 — action or navigation 1 |
+| Resource files | `xml/translations.xml` |
+| Explained in | [Chapter 25 — Look and Feel](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Poweramp Crowdin Project | `visit_crowdin` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Poweramp Crowdin Project
+
+- **Key:** `visit_crowdin`
+- **Control:** Action (`Preference`)
+- **Source:** `xml/translations.xml`
+- **Discussed in:** [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+
+## Screen-level evidence notes
+
+- Single entry; the Crowdin URL is not declared in the XML.
+
+---
+
+← [Support](Support.md) · [Settings Reference Index](Index.md) · [Look and Feel](Look%20and%20Feel.md) →
+
+
+=== Appendices/Settings Reference/Visualization Settings.md ===
+
+---
+title: "Visualization Settings"
+screen_id: "vis"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 24
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Visualization Settings
+
+Visualization on the Player Screen, Equalizer spectrum, faded-controls behaviour, MilkDrop-format (`.milk`) preset rendering options, and preset scanning.
+
+| Property | Value |
+|---|---|
+| Screen ID | `vis` |
+| In-app location | Settings › Visualization |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Visualization” (`vis`) |
+| Declared entries | 24 — action or navigation 1, adjustable 6, category 2, informational or dynamic 1, other 3, toggle 11 |
+| Resource files | `xml-v22/vis.xml`, `xml/vis.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 29 — Visualization](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Visualization On Player Screen <sup>non-persistent</sup> | `enable_vis` | Switch | Not declared | — | — |
+| 2 | Equalizer Screen Spectrum | `vis_frs_type` | List | `2` → Rounded† | Disabled; Classic; Rounded (positional†) | — |
+| 3 | Visualization in Library | `vis_in_lib` | Switch | Off | — | — |
+| 4 | Preset Duration | `vis_preset_change_sec` | Slider | 15 s (`15`) | 3 s to 120 s, step not declared | — |
+| 5 | Top Visualization Panel Opacity | `vis_panel_faded_alpha` | Slider | 60% (`60`) | 0% to 100%, step not declared | — |
+| 6 | Faded Controls Opacity | `vis_controls_faded_alpha` | Slider | 50% (`50`) | 0% to 100%, step not declared | — |
+| 7 | UI Timeout | `vis_temp_ui_ms` | Slider | 1500 ms (`1500`) | 500 ms to 15000 ms, step 100 ms | — |
+| 8 | Visible Album Art | `vis_aa_visible` | Switch | On | — | — |
+| 9 | Ignore Touch | `vis_ignore_touch_faded` | Switch | Not declared | — | — |
+| 10 | Track Opacity | `vis_list_faded_alpha` | Slider | 25% (`25`) | 0% to 100%, step not declared | — |
+| 11 | Hide System Bars For Full Screen <sup>Feature Pack</sup> | `vis_fs_hide_bars` | Switch | Off | — | — |
+| 12 | Scaled Bars For Faded Controls | `vis_use_compact_bars` | Switch | On | — | — |
+| 13 | HD | `milk_hd` | Switch | Off | — | — |
+| 14 | Crop Aspect | `milk_crop_aspect` | Switch | Off | — | — |
+| 15 | Force 30 FPS | `milk_30_fps` | Switch | Off | — | — |
+| 16 | Strict | `milk_strict` | Switch | Off | — | — |
+| 17 | Visualization Delay <sup>non-persistent</sup> | `vis_extra_delay_info` | Link | — | — | — |
+| 18 | Presets | `list` | Category | — | — | — |
+| 23 | 3rd Party Presets | `list_3rdparty` | Category | — | — | — |
+| 24 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Presets**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 19 | Rescan Presets <sup>non-persistent</sup> | `vis_rescan` | Action | — | — | — |
+| 20 | (untitled `vis_rescan_hint`) | `vis_rescan_hint` | Information | — | — | — |
+| 21 | Full Presets Rescan <sup>non-persistent</sup> | `vis_full_rescan` | Action | — | — | — |
+| 22 | Hide Unliked Presets | `milk_hide_unliked` | Switch | Off | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Visualization On Player Screen
+
+- **Key:** `enable_vis`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 2. Equalizer Screen Spectrum
+
+- **Key:** `vis_frs_type`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `2` → Rounded†
+- **Options:**
+  - Disabled
+  - Classic
+  - Rounded
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 3. Visualization in Library
+
+- **Key:** `vis_in_lib`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 4. Preset Duration
+
+- **Key:** `vis_preset_change_sec`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 15 s (`15`)
+- **Range:** 3 s to 120 s, step not declared
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 5. Top Visualization Panel Opacity
+
+- **Key:** `vis_panel_faded_alpha`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 60% (`60`)
+- **Range:** 0% to 100%, step not declared
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 6. Faded Controls Opacity
+
+- **Key:** `vis_controls_faded_alpha`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 50% (`50`)
+- **Range:** 0% to 100%, step not declared
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 7. UI Timeout
+
+- **Key:** `vis_temp_ui_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 1500 ms (`1500`)
+- **Range:** 500 ms to 15000 ms, step 100 ms
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 8. Visible Album Art
+
+- **Key:** `vis_aa_visible`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 9. Ignore Touch
+
+- **Key:** `vis_ignore_touch_faded`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 10. Track Opacity
+
+- **Key:** `vis_list_faded_alpha`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 25% (`25`)
+- **Range:** 0% to 100%, step not declared
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 11. Hide System Bars For Full Screen
+
+- **Key:** `vis_fs_hide_bars`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Markers:** Feature Pack
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+- **Evidence note:** Marked with `app:featurePack="1"`: associated with a Feature Pack (see Chapter 36). Whether it is locked without the pack requires runtime verification.
+
+### 12. Scaled Bars For Faded Controls
+
+- **Key:** `vis_use_compact_bars`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 13. HD
+
+- **Key:** `milk_hd`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 14. Crop Aspect
+
+- **Key:** `milk_crop_aspect`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 15. Force 30 FPS
+
+- **Key:** `milk_30_fps`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 16. Strict
+
+- **Key:** `milk_strict`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 17. Visualization Delay
+
+- **Key:** `vis_extra_delay_info`
+- **Control:** Link (`RedirectPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 18. Presets
+
+- **Key:** `list`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Evidence note:** Groups: Rescan Presets, vis_rescan_hint, Full Presets Rescan, Hide Unliked Presets.
+
+### 19. Rescan Presets
+
+- **Key:** `vis_rescan`
+- **Control:** Action (`ProgressPreference`)
+- **Category:** Presets
+- **Markers:** non-persistent
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 20. (untitled vis_rescan_hint)
+
+- **Key:** `vis_rescan_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Category:** Presets
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 21. Full Presets Rescan
+
+- **Key:** `vis_full_rescan`
+- **Control:** Action (`ProgressPreference`)
+- **Category:** Presets
+- **Markers:** non-persistent
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 22. Hide Unliked Presets
+
+- **Key:** `milk_hide_unliked`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Presets
+- **Declared default:** Off
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### 23. 3rd Party Presets
+
+- **Key:** `list_3rdparty`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+- **Discussed in:** [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 24. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/vis.xml`, `xml/vis.xml`
+
+## Screen-level evidence notes
+
+- The `list` and `list_3rdparty` categories are filled at runtime with built-in and third-party presets.
+- The per-output Visualization/Lyrics Delay is referenced here by `vis_extra_delay_info` but stored on the output options screen.
+
+---
+
+← [Theme Settings](Theme%20Settings.md) · [Settings Reference Index](Index.md) · [Glossary](../Glossary.md) →
+
+
+=== ./EDITORIAL-CHANGELOG.md ===
+
+# Editorial Changelog
+
+**Poweramp Player Technical Handbook · documentation baseline APK build 1031**
+
+The newest entry is first. Entries for 1.0.0 and 1.0.1 are historical records of internal candidate versions that were not released.
+
+## v0.1.0-alpha.1 — public-export candidate (2026-11-04)
+
+Changes after independent review of the private alpha:
+
+| Area | Change |
+|---|---|
+| About This Edition | Corrected the `xml`/`xml-v22` description: 500 `xml/` and 426 `xml-v22/` declarations; 74 only in `xml/`; 43 shared declarations differ only in `android:singleLineTitle`. |
+| README, release notes | Error reporting now points to the project's GitHub issue tracker and its two templates; open publication blockers (licence, quoted text) stated. |
+| File set and manifest | Internal release-preparation records are excluded from the distribution file set; `PUBLICATION-MANIFEST.json` regenerated for the distributed files only. |
+| Setting titles | `hier_no_advance`, `no_sort_field`, `pl_no_dups` kept as displayed; differences from the raw research catalog are consistent with Android string escaping. |
+| Private GitHub preview | The historical technical validation and publication QA reports are excluded from the preview and kept in internal records; references in the contents page, README, About This Edition and release notes updated. |
+
+## v0.1.0-alpha.1 (alpha release preparation, 2026-11-04)
+
+First public-alpha preparation of the 1.0.1 content, following an independent read-only audit. Summary below; full list in the [Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md).
+
+| Area | Change |
+|---|---|
+| Release identity | All 86 YAML headers: `edition: "v0.1.0-alpha.1"`, `publication_status: "Unofficial community alpha — technical verification ongoing"`, `affiliation` added, `build_date` renamed `content_build_date`, `release_prep_date` added. Cover, contents, About This Edition and README rewritten for the alpha identity and non-affiliation. |
+| Third-party text | Cover no longer claims that application text is not reproduced; it states that APK text is quoted verbatim and belongs to its owner. |
+| Data preservation | Full Rescan cautions (Ch. 18, 35, 38); Export/Import scope and overwrite warnings (Ch. 35, 38, About This Edition); Import Ratings caution (Ch. 20). |
+| Inferred defaults (†) | Disclosure in About This Edition and the settings index; footnotes and evidence sections of 16 chapters; prose in Ch. 05, 06, 08, 20, 25, 29, 30 no longer states † defaults as fact. |
+| Technical qualifications | Ch. 01, 03, 04, 07, 08, 11, 13, 14, 16, 18, 19, 21, 22, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 38 and the Glossary (see release notes). |
+| Editorial | Process-history sentences removed from reader pages; callouts converted to GitHub alert syntax; Quick Start page added; glossary terms added and sorted. |
+
+---
+
+## Historical entries (1.0.x candidates)
+
+**Poweramp Player Technical Handbook · APK build 1031 · Edition 1.0.1 · unapproved publication candidate · build date 2026-10-21**
+
+This changelog summarises the substantive changes from the candidate publication (`PUBLICATION - CANDIDATE`, 38 drafts plus 43 appendix files) to this edition. Line counts for the candidate come from the Phase 8J inventory. Word counts for this edition come from the built files.
+
+## Version 1.0.1 (correction pass, 2026-10-21)
+
+| File | Change |
+|---|---|
+| [38 Troubleshooting Guide](Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) | Section A: replaced “Bluetooth on phones is 48 kHz by design” with codec-negotiation guidance (rate negotiated per codec and device; check developer options and Audio Info; link to Ch. 14). |
+| [14 Bluetooth Audio](Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) | “The Bluetooth chain”: replaced the unqualified 48 kHz claim with A2DP negotiation guidance; kept the APK hint as an attributed statement. “Codec sample rate and parameters”: the phone recommendation is now conditional on observed 48 kHz enforcement. Same factual error as in Ch. 38, corrected for consistency. |
+| All 86 reader-facing pages with YAML properties | `published` removed; `build_date`, `publication_status` and `approval: not granted` added; edition now “Edition 1.0.1 (publication candidate)”. |
+| Cover, Master Table of Contents, About This Edition, README | Visible notice that this is an unapproved publication candidate; version history row added. |
+| `Coverage Manifest.json`, reports, manifest | Regenerated; build and approval-status metadata in place of the publication date. |
+
+The version 1.0.0 changes from the candidate drafts follow.
+
+## Publication-wide changes
+
+- Every chapter was rewritten for readers. Raw JSON attribute blocks, “Editorial status” banners, research checklists and “Record runtime observations here” scaffolding were removed.
+- Settings tables are generated from the evidence database. Keys, defaults and ranges cannot drift from the APK evidence.
+- Option labels are resolved from APK strings throughout. No `@string/` references remain.
+- A uniform evidence-label scheme (APK VERIFIED, RESEARCH SUPPORTED, RUNTIME VERIFICATION REQUIRED, GENERAL PRINCIPLE) and an “Evidence and limitations” section in every chapter.
+- Navigation: front matter (cover, master contents, About This Edition), breadcrumbs, previous/next links on every chapter and appendix page, and “Related” sections. Links are relative Markdown links checked against the built files. Obsidian wikilinks to research notes were removed.
+- YAML properties on every page: title, chapter/part, application, build, edition, date.
+- The seven-part structure and all 38 chapter titles and filenames were kept.
+
+## Appendices
+
+- The 43 appendix files were regenerated with the **same filenames**: Index plus one page per screen. Each page now has a purpose statement, a location and navigation table, an “at a glance” table grouped by category, entry details (APK text, options with stored values, converted ranges, dependencies, markers, sources, chapters), automatic evidence notes, and screen-level notes.
+- Raw JSON inventory records and the `<details>` blocks were removed. Synthesized title-case names for untitled entries were replaced by “(untitled `key`)”.
+- `Coverage Manifest.json` was regenerated in the same folder with per-declaration chapter coverage.
+- New appendices: **Glossary** and **Preference Key Index** (all 452 keys).
+- The Look and Feel appendix and Chapter 25 remain separate documents.
+
+## Chapters
+
+| Ch. | Title | Candidate (lines, status) | This edition (words) | Substantive changes |
+|---:|---|---|---:|---|
+| 01 | [01 How Poweramp's Settings Are Organized](Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) | 81 lines, source-derived draft | 1668 | Rewritten. Added the reconstructed navigation tree, screens without declared entry points, the global vs per-output model, entry-kind statistics, how to read an entry (defaults, †, units, dependencies, markers), per-screen Restore Defaults, settings search and shortcuts, and the Player/Equalizer distinction. The research counts were kept and reconciled. |
+| 02 | [02 The Poweramp Audio Path](Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) | 218 lines, source-derived draft | 1653 | Rewritten from an output-category list into a signal-path map: stage diagram with chapter pointers, Audio hub table, Audio Info as the verification tool, system-override warnings, a processing-mode comparison, and a baseline procedure with a safety callout. Output-category detail moved to Ch. 12, troubleshooting to Ch. 38. |
+| 03 | [03 Volume Control and DVC](Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) | 125 lines, editorial rewrite, unverified | 1920 | Substantially rewritten. Added a labelled DVC working model synthesising all related APK texts, Bluetooth Absolute Volume hint rows and probing caution, per-output volume settings (Volume Type with resolved summaries, hardware sync with a maximum-volume warning), Volume Levels value interpretation, and a configuration table. The broken research link was removed. |
+| 04 | [04 Equalizer and Tone Controls](Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) | 156 lines, editorial rewrite, unverified | 1759 | Corrected the Smooth Gains description; resolved value-display labels; added band-count/ISO context, the Block Size note, tone parameters and their evidence limits, the AutoEq workflow, per-output EQ controls including `eq_preset`, preset export/restore with risk notes, the existence of reverb presets, and MusicFX vs Poweramp Equalizer. |
+| 05 | [05 ReplayGain and Loudness Normalization](Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) | 145 lines, editorial rewrite, unverified | 1037 | Resolved mode and source labels and both preamp ranges (previously “not established”). Added peak-protection explanation, untagged preamp guidance, tag and analysis notes, interactions, and a recipe table. Positional mapping marked. |
+| 06 | [06 Track Transitions and Gapless Playback](Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) | 364 lines, source-derived draft | 1245 | Restructured into concepts, automatic and manual changes (resolved labels), fades, preload and silence, external causes of gaps (rate switching, codec changes, reconfiguration delay, PCM/DSD warm-ups), and recipes. Troubleshooting moved to Ch. 38. |
+| 07 | [07 Sample Rates and Resampling](Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) | 220 lines, source-derived draft | 1442 | Rewritten: resolved resampler labels, cutoff ratio explanation with the libswresample correspondence (labelled), Follow Track algorithm from APK hints, a worked illustration, platform-imposed rates, the DSD override, gapless side effects, and a choice table. |
+| 08 | [08 Bit Depth, Sample Format and Dither](Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) | 129 lines, source-derived draft | 936 | Expanded from rate/format extracts to sample format, Float32, the nine resolved dither options with a method comparison, when dither matters, and the relation to bit-perfect output. |
+| 09 | [09 64-bit Floating-Point Processing](Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md) | 61 lines, source-derived draft | 692 | Expanded: global and per-output controls, precision figures (corrected), what 64-bit processing does and does not do, and a usage recommendation with runtime caveats. |
+| 10 | [10 DSD Playback and Remastering](Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) | 147 lines, source-derived draft | 1156 | Rewritten to separate native DSD playback, DoP vs raw transport, and PCM-to-DSD remastering (override and PCM-only rules), with USB switching aids and a safe test sequence. |
+| 11 | [11 Bit-Perfect Output](Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) | 88 lines, source-derived draft | 945 | Rewritten: what Perfect Bit Perfect disables (evidence-labelled table), six prerequisites (volume, rate, DVC, system effects, driver, DSD Remaster), verification methods, and when not to use it. |
+| 12 | [12 Choosing an Audio Output](Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) | 166 lines, source-derived draft | 1505 | Rewritten: output categories, a grouped map of all 57 per-output entries, output driver, status rows, buffering and timing, output Advanced Tweaks, speaker/wired notes, and per-output Restore Defaults. |
+| 13 | [13 USB DAC Setup and Compatibility](Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) | 93 lines, source-derived draft | 1347 | Expanded from a short extract to the complete USB DAC treatment: connection behaviour, two-stage volume, rates and formats, compatibility quirks with USB Audio Class background, and an ordered troubleshooting table. |
+| 14 | [14 Bluetooth Audio](Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) | 67 lines, source-derived draft | 1686 | Rewritten to address the handoff concern: the Bluetooth chain, what Poweramp controls (DVC/Absolute Volume, codec parameters, resampling, latency, per-device EQ), connection and remote-control options, calls, uncontrollable aspects, and troubleshooting. |
+| 15 | [15 Chromecast Output](Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) | 34 lines, source-derived draft | 849 | Rewritten from a 34-line stub: Cast button placement, Chromecast output options, the audio-focus link, session keep-alive, and an explicit table of evidence gaps. |
+| 16 | [16 Calls, Notifications and Interruptions](Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) | 211 lines, source-derived draft | 1112 | Rewritten around Android focus types, with sections for short interruptions, permanent loss, calls, output overrides, workarounds and resume-on-start, plus recipes. Research checklists removed. |
+| 17 | [17 Headphones and Hardware Buttons](Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) | 654 lines, source-derived draft | 1063 | Condensed from 654 lines: a connection-event table, media buttons, feedback, volume-key long press, and a diagnostic procedure using Last Processed Commands. Raw per-key dumps were replaced by generated tables. |
+| 18 | [18 Music Folders, Scanning and Tags](Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) | 1154 lines, source-derived draft | 1674 | Condensed from 1,154 lines of per-key dumps into explained sections: folder access (SAF), scanning triggers, filtering, multi-value tags, encodings, CUE, progress and statistics, common problems. |
+| 19 | [19 Browsing the Library](Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) | 894 lines, source-derived draft | 1136 | Condensed from 894 lines: list appearance, track labels, tap actions, album/artist grouping, folder hierarchy, sorting; resolved list titles flagged as research-supported. |
+| 20 | [20 Playlists and the Queue](Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) | 562 lines, source-derived draft | 909 | Condensed from 562 lines: playlists (import/export, entry resolution, encodings) and the Queue (start, end, insertion, clearing, shuffle) with typical setups. |
+| 21 | [21 Shuffle](Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) | 144 lines, source-derived draft | 609 | Rewritten: randomization, reshuffle, category shuffle with resolved summaries, hierarchy shuffle, and related behaviour elsewhere. |
+| 22 | [22 Search](Part%204%20-%20Library%20and%20Playback/22%20Search.md) | 63 lines, source-derived draft | 582 | Expanded: search options, Queue interactions, a playback-outcome table, tips, and the distinction from settings search. |
+| 23 | [23 Network Streams](Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md) | 159 lines, source-derived draft | 789 | Rewritten: timeout positions and buffer converted to readable units, User Agent added, titles and artwork with the Wi-Fi-only download default, situational guidance, and an explicit evidence-gap section. |
+| 24 | [24 Tracker Module Playback](Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) | 81 lines, source-derived draft | 530 | Rewritten: extra gain and stereo separation with ranges, the “*.s3c” and dB/percent anomalies recorded, and tracker background. |
+| 25 | [25 Look and Feel](Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) | 129 lines, source-derived draft | 1086 | Expanded from four extracted settings to the complete Look and Feel screen, skins, icon, translations, the `anim_speed` anomaly, and a map of appearance settings on other screens. Kept distinct from the Look and Feel appendix. |
+| 26 | [26 The Player Screen](Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) | 193 lines, source-derived draft | 1090 | Expanded from six to all twenty Player Screen entries: animation, button editing (Feature Pack), other buttons with resolved options, second-line actions, transport behaviour. |
+| 27 | [27 Album Art and Backgrounds](Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) | 916 lines, source-derived draft | 1402 | Condensed from 916 lines: art sources, cache, quality and memory, art for other apps and devices, backgrounds with ranges, common problems. |
+| 28 | [28 Lyrics](Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) | 433 lines, source-derived draft | 961 | Condensed from 433 lines: opening lyrics, display, two-level timing correction, scanning, external apps, problems. |
+| 29 | [29 Visualization](Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) | 745 lines, source-derived draft | 932 | Condensed from 745 lines: enabling, presets, faded controls, rendering trade-off table, synchronization. |
+| 30 | [30 Notifications and Media Buttons](Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) | 881 lines, source-derived draft | 1092 | Condensed from 881 lines: notification style and colours (resolved labels), behaviour, keep options, and the six media buttons with their non-sequential stored values. |
+| 31 | [31 Lock Screen](Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) | 381 lines, source-derived draft | 726 | Condensed from 381 lines: Android lock screen vs Poweramp lock screen, the hi-res art priority note, permissions, and a choice table. |
+| 32 | [32 Android Auto and Connected Apps](Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) | 569 lines, source-derived draft | 874 | Rewritten: Android Auto browsing, Now Playing list, artwork for cars and watches, head-unit command options, and the Android Auto rendering boundary. Button details moved to Ch. 30. |
+| 33 | [33 Scrobbling and App Integration](Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) | 95 lines, source-derived draft | 825 | Expanded from three settings to all integration points (scrobblers, broadcasts, API art, shutdown intent, provider plugins, lyrics apps, skins, presets, Addons, Poweramp Equalizer). |
+| 34 | [34 Background Operation and Compatibility](Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) | 112 lines, source-derived draft | 1149 | Rewritten as a two-step method (system settings first, then keep-alive options in escalating order), with audio-stop workarounds, version- and device-specific switches with an Experiment warning, shutdown handling, and crash reports. |
+| 35 | [35 Backup, Restore and Maintenance](Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) | 524 lines, source-derived draft | 1394 | Rewritten to separate four kinds of “restore”: export/import, the 31 per-screen Restore Defaults (listed), rated destructive actions, and the storage screen. Maintenance routine and safe-change protocol added; purchase restoration moved to Ch. 36. |
+| 36 | [36 Purchases and Feature Packages](Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) | 240 lines, source-derived draft | 1119 | Rewritten: a storefront table, purchase methods, choosing the right restore row, Feature Packages with the nine marked settings, and the three Purchase FAQ entries consolidated. |
+| 37 | [37 About, Updates and Support](Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) | 68 lines, source-derived draft | 907 | Expanded from two misassigned entries to the complete About and Get Support screens, updates, crash reports, a diagnostic toolbox, and a support-request checklist. The website purchase row moved to Ch. 36. |
+| 38 | [38 Troubleshooting Guide](Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) | 174 lines, source-derived draft | 2448 | Rebuilt by symptom (sections A–G) from per-topic lists; duplicates merged; every step uses in-app names and links to its chapter. |
+
+
+=== ./README.md ===
+
+# Poweramp Player Technical Handbook
+
+**Version:** `v0.1.0-alpha.1` · **Documentation baseline:** Poweramp Player APK build 1031 · **Status:** Unofficial community alpha — technical verification ongoing
+
+> [!WARNING]
+> **Unofficial and unverified.**
+> This handbook is independently created. It is **not** affiliated with, endorsed, reviewed or verified by the developer of Poweramp. “Poweramp” is a name and trademark of its owner and is used only to identify the application being documented.
+
+## What this is
+
+A technical reference to the settings of **Poweramp Player build 1031** for Android. It explains what each declared setting does, when it matters and how settings interact. It covers audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, dither, 64-bit processing, DSD, bit-perfect output), outputs (wired, speaker, USB DAC, Bluetooth, Chromecast), the music library, the interface, Android integration, and maintenance.
+
+- **38 chapters** in 7 parts, plus front matter.
+- **42 settings-reference pages** (one per declared settings screen) plus an index, a **Preference Key Index** (452 keys) and a **Glossary**.
+
+## Read this before you use it
+
+- **Build-specific.** It documents build 1031. Newer Poweramp builds exist and may differ in names, defaults, options or behaviour. A build-1031 statement is not automatically wrong for a newer build, but it is not verified for one either.
+- **Settings evidence, not runtime proof.** Most content is derived from the settings resources extracted from the build 1031 APK. A declared setting, default or description does not prove how the app behaves on a particular device, Android version or output.
+- **Runtime testing is incomplete.** No measurements or listening tests were performed. Open questions are listed in the [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md).
+- **Some defaults are inferred.** Values marked † are inferred from option order and are unverified ([About This Edition](00%20Front%20Matter/02%20About%20This%20Edition.md)).
+- **Poweramp Equalizer is out of scope.** The separate Poweramp Equalizer app is outside this handbook's primary scope. Controls on Player's main Equalizer screen that are not in the settings XML (such as band gains, preamp, limiter, balance and reverb parameters) are not documented.
+- **Preserve your settings.** Before you change anything, use **Export Settings/Data** and copy the file off the device. Its exact scope is not verified, so also note any per-output settings you rely on. Treat **Full Rescan** as high risk until its effect on ratings and play counts is verified ([Chapter 35](Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+- **Protect your hearing.** Lower the volume before you test volume, DVC, Bluetooth, USB DAC or bit-perfect changes. Several of them can jump to full level.
+
+## How to navigate
+
+| If you want to… | Start with |
+|---|---|
+| A short, safe path through the handbook | [Quick Start](00%20Front%20Matter/03%20Quick%20Start.md) |
+| The full list of chapters | [Master Table of Contents](00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) |
+| How to read evidence labels and settings tables | [About This Edition](00%20Front%20Matter/02%20About%20This%20Edition.md) |
+| Fix a specific problem | [Chapter 38 — Troubleshooting Guide](Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) |
+| Look up a setting by screen | [Settings Reference Index](Appendices/Settings%20Reference/Index.md) |
+| Look up a setting by key | [Preference Key Index](Appendices/Preference%20Key%20Index.md) |
+| Look up a term | [Glossary](Appendices/Glossary.md) |
+
+| Part | Chapters |
+|---|---|
+| 1 — Getting Oriented | 01–02: the settings map and the audio path |
+| 2 — Sound and Audio Processing | 03–11: DVC, EQ, ReplayGain, transitions, resampling, dither, 64-bit, DSD, bit-perfect |
+| 3 — Outputs and Devices | 12–17: outputs, USB DAC, Bluetooth, Chromecast, interruptions, buttons |
+| 4 — Library and Playback | 18–24: scanning and tags, browsing, playlists and queue, shuffle, search, streams, tracker modules |
+| 5 — Interface and Visuals | 25–29: look and feel, player screen, album art, lyrics, visualization |
+| 6 — Android Integration | 30–34: notifications, lock screen, Android Auto, scrobbling, background operation |
+| 7 — Maintenance and Support | 35–38: backup and restore, purchases, about and support, troubleshooting |
+
+The files are plain Markdown with relative links. They render in GitHub-style viewers and can be opened as an Obsidian vault.
+
+## Evidence labels
+
+| Label | Meaning |
+|---|---|
+| **APK VERIFIED** | Matches the settings resources extracted from build 1031 during research. Those resources are **not** distributed here, and a declaration does not prove runtime behaviour. |
+| **RESEARCH SUPPORTED** | An interpretation that goes beyond the literal declaration (for example the meaning of a key name, or a value inferred from option order, marked †). Not verified. |
+| **GENERAL PRINCIPLE** | Background audio or Android knowledge. It describes how such things generally work, not verified Poweramp behaviour. |
+| **RUNTIME VERIFICATION REQUIRED** | Depends on the device, Android version, hardware or configuration, or is simply not established. |
+
+## Known limitations
+
+See [Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md) for the full list. In short: the extracted evidence and research files are not included; runtime behaviour is largely unverified; † defaults are inferences; the main Equalizer screen, the casting pipeline, stream protocols, export scope and Feature Pack enforcement are outside the evidence; and the treatment of quoted application text is still under review.
+
+## Reporting mistakes
+
+Corrections are welcome, especially device test results for items in the [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md). A useful report names:
+
+1. the chapter or settings-reference page and the exact sentence;
+2. the Poweramp version/build, device model and Android version;
+3. what you observed (Audio Info contents or screenshots help) and how you tested it.
+
+Report them through the project's GitHub issue tracker: [https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues](https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues). Two issue templates are provided: **Documentation correction** and **Runtime observation**. The repository is currently private, so the tracker is reachable only by invited collaborators until the repository is made public. Please remove personal data, licence details and private paths before posting, and do not upload APK files. Please do not contact the Poweramp developer about errors in this handbook: it is not their publication.
+
+## Third-party text and licence
+
+The independently authored handbook text is licensed under [CC BY 4.0](../LICENSE). The [third-party notice](../THIRD-PARTY-NOTICE.md) clarifies exclusions for Poweramp proprietary material, interface labels and limited necessary quotations. Full application hints have been omitted from the settings-reference pages, and longer quotations in chapters paraphrased. Settings keys, declared values, ranges and dependencies remain documented; consult Poweramp for exact in-app wording.
+
+## Layout
+
+```text
+00 Front Matter/                      cover, contents, about this edition, quick start
+Part 1 - Getting Oriented/            chapters 01–02
+Part 2 - Sound and Audio Processing/  chapters 03–11
+Part 3 - Outputs and Devices/         chapters 12–17
+Part 4 - Library and Playback/        chapters 18–24
+Part 5 - Interface and Visuals/       chapters 25–29
+Part 6 - Android Integration/         chapters 30–34
+Part 7 - Maintenance and Support/     chapters 35–38
+Appendices/Settings Reference/        Index + 42 screen reference pages + Coverage Manifest.json
+Appendices/                           Glossary, Preference Key Index
+RELEASE-NOTES-v0.1.0-alpha.1.md       current release notes
+RUNTIME-VERIFICATION-REGISTER.md      open runtime questions
+EDITORIAL-CHANGELOG.md                change history
+PUBLICATION-MANIFEST.json             file list with sizes and SHA-256
+```
+
+## Release documents
+
+- [Release Notes — v0.1.0-alpha.1](RELEASE-NOTES-v0.1.0-alpha.1.md)
+- [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md) (still maintained) · [Editorial Changelog](EDITORIAL-CHANGELOG.md) · [Manifest](PUBLICATION-MANIFEST.json)
+- The 1.0.x technical validation and publication QA reports are kept in the project's internal records and are not part of this preview.
+
+
+=== ./RELEASE-NOTES-v0.1.0-alpha.1.md ===
+
+# Release Notes — v0.1.0-alpha.1
+
+**Poweramp Player Technical Handbook · documentation baseline: Poweramp Player APK build 1031 · Unofficial community alpha — technical verification ongoing**
+
+> [!WARNING]
+> **Unofficial alpha.**
+> Independently created; not affiliated with, endorsed, reviewed or verified by the Poweramp developer. It documents build 1031; newer builds may behave differently.
+
+## What this release is
+
+The first public-alpha preparation of a handbook whose content was built as internal candidate versions 1.0.0 and 1.0.1 (October 2026, not released). This alpha keeps that content and its structure — 38 chapters in 7 parts, 42 settings-reference pages plus an index, the Preference Key Index and the Glossary — and applies the corrections from an independent read-only audit.
+
+The version series restarts at `v0.1.0-alpha.1` to reflect alpha maturity. The 1.0.x technical validation and publication QA reports are kept in the project's internal records and are not part of this preview. The editorial changelog keeps the 1.0.x history.
+
+## Known limitations
+
+1. **Evidence not included.** Statements labelled **APK VERIFIED** were checked against settings resources extracted from build 1031 during research. Those resources, the research notes and the APK are not distributed with the handbook, so readers cannot re-check the label from the published material.
+2. **Runtime behaviour largely unverified.** No measurements, listening tests or systematic device tests were performed. A declared setting, default or description does not prove what the app does on a particular device. Open questions: [Runtime Verification Register](RUNTIME-VERIFICATION-REGISTER.md) (59 items).
+3. **Inferred defaults (†).** 25 option lists declare no stored values. The handbook assumes first option = `0`, but the same build declares lists numbered from `1` or out of order, so † values and defaults may be wrong (RV-054).
+4. **119 adjustable settings declare no default.** Their initial values come from the app or the device.
+5. **Outside the evidence:** the main Equalizer screen (band gains, preamp, limiter, balance, reverb parameters), the Block Size setting, the casting pipeline, network-stream protocols, the export file's scope and format, Feature Pack enforcement, and several runtime-generated screens (Audio Info, Last Processed Commands, Audio Outputs Detection Log).
+6. **Poweramp Equalizer** (the separate app) is outside the primary scope.
+7. **Android-version statements.** Several GENERAL PRINCIPLE notes about Android behaviour (audio focus on Android 12+, media notifications on Android 11/13+, lock-screen art on Android 11+, bit-perfect USB on Android 14+) are general platform knowledge, not tested with Poweramp.
+8. **Third-party text.** Original editorial writing is CC BY 4.0; bulk verbatim application hints have been omitted from the settings references and long chapter quotations paraphrased. Poweramp's proprietary resources are excluded from this license.
+9. **Rendering.** Alerts use GitHub alert syntax (`> [!WARNING]`), which Obsidian also renders. Tables use HTML `<sup>` markers. Other viewers may show these as plain text.
+
+## Technical verification status
+
+| Area | Status |
+|---|---|
+| Structure, links, tables, front matter | Checked by script for this release (see the manifest) |
+| Settings keys, titles, types, declared defaults, ranges, dependencies | Consistent between chapters, appendices and the generated catalog. This is internal consistency, not independent APK verification |
+| Declared defaults | From the extracted XML (not re-checkable from published material) |
+| † defaults | Unverified inference |
+| Runtime behaviour | Largely unverified; 59 open register items |
+
+## Changes in this release
+
+**Release identity and status**
+- All reader pages now carry `v0.1.0-alpha.1`, the unofficial-alpha status and a non-affiliation statement; the earlier “unapproved publication candidate” labels are gone from reader pages.
+- New README with scope, navigation, evidence labels, limitations and how to report mistakes.
+- New [Quick Start](00%20Front%20Matter/03%20Quick%20Start.md) page.
+
+**Third-party text**
+- The Cover explains that occasional application text may appear. The bulk 304 appendix hint lines were omitted and 75 long quoted passages in chapters paraphrased for the community alpha.
+
+**Data preservation**
+- Full Rescan: prominent caution, rated high risk until verified, backup steps and a “try Rescan first” rule (Ch. 18, 35, 38).
+- Export/Import: export and restore coverage remains unverified; Import may overwrite current settings, so export the current state to a separate file first (Ch. 35, 38, Quick Start). Replacement versus merge and restoration of per-output settings still need device testing (RV-056, Ch. 35). About This Edition also advises exporting first and recording per-output settings because export coverage is unverified.
+- Import Ratings: caution that opening an old playlist can overwrite ratings (Ch. 20).
+
+**Inferred defaults**
+- Disclosure added to About This Edition and the settings-reference index; every chapter that uses † now says it is unverified.
+- On Queue End (Ch. 20): the alternative reading of default `1` is stated.
+
+**Technical qualifications and corrections**
+- Ch. 01, 03: unsupported statements about Poweramp Equalizer replaced by an explicit evidence gap; Ch. 01 now lists four out-of-inventory targets.
+- Ch. 03, 14: the −6 dB preamp reduction for Bluetooth Absolute Volume is labelled as an inference; the −10 dB limit of the preamp knob is stated.
+- Ch. 04: `eq_preset` label corrected; “cuts cannot clip” qualified.
+- Ch. 07, 08: SW/SoX engine identity and the Float32 interpretation relabelled from GENERAL PRINCIPLE to RESEARCH SUPPORTED.
+- Ch. 11: bit-perfect path statement qualified (Android framework behaviour); Bluetooth statement qualified.
+- Ch. 13: USB DAC capability statement qualified; new hearing-safety alert.
+- Ch. 14: a remaining unqualified “stack usually runs at 48 kHz” claim replaced with negotiated-rate wording; resampling advice made conditional on the actual Bluetooth rate.
+- Ch. 16: “both will be heard” qualified for Android 12+ focus behaviour.
+- Ch. 18: encoding description corrected (single-byte, multibyte and stateful code pages; applies to tags and `.m3u`); ringtone filter claim softened; CUE statement now quotes the APK text.
+- Ch. 19, 21, 22: overstatements corrected (Filename As Title, Click Restarts Track condition, Search Track Titles Only, settings search).
+- Ch. 23: buffer units clarified as MiB; the unresolved step arithmetic recorded; artwork-download dependency labelled; high-bitrate buffer advice corrected.
+- Ch. 24: separation scale and `.s3c` inference relabelled.
+- Ch. 26: incorrect coverage claim removed.
+- Ch. 27: key-name inferences relabelled; folder image names now match the APK text.
+- Ch. 28: the garbled-lyrics fix is now conditional on how the files are encoded.
+- Ch. 29: bar and MilkDrop-preset visualizations distinguished; 30 FPS statement corrected.
+- Ch. 30, 31: Android-version caveats added; mislabelled inference corrected.
+- Ch. 32: paraphrase replaced with the exact APK text; out-of-evidence screen labelled.
+- Ch. 33, 34: scrobbling mechanisms separated; “metachanged” described accurately; shutdown-broadcast statements reconciled; security warning for loading a custom native library.
+- Ch. 38: No Duck advice corrected; settings-precedence statement labelled.
+- Glossary: noise shaping and `xml`/`xml-v22` corrected; terms added (Bluetooth codecs, Experiment marker, Hi-Res output, LRC offset, media session, metachanged broadcast, notification channel, skin); entries sorted.
+
+**Editorial**
+- Process-history sentences (“candidate draft”, research phase numbers) removed from reader pages.
+- Duplicated option lists removed in Ch. 05 and 06; merged quotations repaired in Ch. 23.
+- Obsidian callouts converted to GitHub alert syntax.
+
+## Corrections planned after this alpha
+
+- Device testing for the Runtime Verification Register, starting with RV-040 (Full Rescan), RV-054 († defaults) and RV-056 (Import).
+- Review any remaining limited, context-specific third-party excerpts when revising the handbook.
+- Reduce remaining generator artefacts: back-to-back APK quotations, raw format strings such as “%d ms”, untitled-entry rows, repeated value lists (Ch. 30).
+- Add the missing chapter mappings in the coverage manifest (`download_album_art`, `_counter_hint`, `buttons`, `list_3rdparty`, `vis_latency_ms`).
+- Further Android-version caveats where chapters describe platform behaviour.
+
+## Reporting errors
+
+See “Reporting mistakes” in the [README](README.md). Issues go to the project's GitHub issue tracker ([https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues](https://github.com/Camburgerhelpers/Poweramp-Player-Technical-Handbook/issues)), using the **Documentation correction** or **Runtime observation** template. The repository is currently private, so the tracker is reachable only by invited collaborators until it is made public. Please do not contact the Poweramp developer about errors in this handbook.
+
+## Copyright scope and ongoing limitations
+
+This unofficial, build-1031-specific alpha licenses only its original editorial writing under [CC BY 4.0](../LICENSE). Poweramp's proprietary resources and trademarks are excluded; see the [third-party notice](../THIRD-PARTY-NOTICE.md). Bulk in-app hint quotations were removed from the settings appendices and longer chapter passages paraphrased. Functional labels and limited short excerpts remain where needed for identification; the license does not grant permission to redistribute application resources.
+
+The 59 runtime-verification questions remain open, and no device-dependent behavior is certified by this release.
+
+## Changes in the public-export candidate
+
+- About This Edition: the description of the `xml`/`xml-v22` resource variants is corrected (74 declarations exist only in `xml/`; 43 shared declarations differ only in `android:singleLineTitle`), matching the Glossary and the settings-reference index.
+- README and these notes: reporting now points to the project's GitHub issue tracker.
+- Internal release-preparation records are not part of this file set; the manifest was regenerated for exactly the files distributed.
+- Private GitHub preview: the historical technical validation and publication QA reports are excluded, and the references to them were updated.
+
+
+=== ./RUNTIME-VERIFICATION-REGISTER.md ===
+
+# Runtime Verification Register
+
+**Poweramp Player Technical Handbook · APK build 1031 · v0.1.0-alpha.1 · unofficial community alpha · build date 2026-10-21**
+
+> [!NOTE]
+> **Still maintained for v0.1.0-alpha.1.**

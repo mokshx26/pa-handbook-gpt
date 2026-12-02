@@ -1,0 +1,737 @@
+- **Visit Website** carries `app:skipSearch="play,huawei"`, which suggests the Play and Huawei editions handle it differently. That is an inference ([Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)).
+- **Translations** opens the Crowdin project link ([Chapter 25 — Look and Feel](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)).
+- **Addons** is a category declared empty in the XML. Its contents are generated at runtime ([Chapter 33 — Scrobbling and App Integration](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)).
+
+## Updates
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Check For Updates | `check_updates` | Switch | Not declared | — | — |
+| Check For Beta Versions | `check_beta_updates` | Switch | Not declared | — | Check For Updates (`check_updates`) |
+| Check Now <sup>non-persistent</sup> | `check_update` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
+
+
+- **Check For Updates:** “Check for updates once a week on startup”. No default is declared.
+- **Check For Beta Versions** depends on it.
+- **Check Now** runs a check immediately.
+
+**GENERAL PRINCIPLE:** apps installed from a store normally update through that store. **RUNTIME VERIFICATION REQUIRED:** whether these options appear, or have any effect, in each storefront edition. The XML does not say which editions use the built-in checker.
+
+## Get Support
+
+**Settings › Get Support** (screen `support`).
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| FAQ <sup>non-persistent</sup> | `faq` | Action | — | — | — |
+| Purchase FAQ <sup>non-persistent</sup> | `purchase_faq` | Action | — | — | — |
+| Forum <sup>non-persistent</sup> | `poweramp_forum` | Action | — | — | — |
+| Send Log <sup>non-persistent</sup> | `send_log` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Support](../Appendices/Settings%20Reference/Support.md).*
+
+
+**Forum** is marked `skipSearch="play"`. **Send Log** sends a diagnostic log. Its contents and delivery method are not declared. **Purchase FAQ** is the same FAQ that is linked from the purchase screens ([Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md)).
+
+## Crash reports
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Send Errors To Developer | `send_errors` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+
+
+**Send Errors To Developer** is on by default: “Suggest sending a crash log via email”. You are asked before anything is sent.
+
+## Diagnostic toolbox
+
+| Tool | Where | Use it for |
+|---|---|---|
+| **Audio Info** | Settings › Audio, or long-press the small meta info on the Player or Equalizer screen | the actual processing chain, output rate and format ([Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)) |
+| **Status rows** on the per-output screen | Audio Outputs › (category) | why an option is unavailable or forced on this device ([Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)) |
+| **Audio Outputs Detection Log** | Audio Outputs › Advanced Tweaks | device detection and routing problems ([Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)) |
+| **Last Processed Commands** | Headset/Bluetooth | unexpected play, pause or skip from headsets and cars ([Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)) |
+| **Bluetooth Absolute Volume status** | Direct Volume Control | whether DVC is active on Bluetooth ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)) |
+| **Send Log** | Get Support | sending diagnostics to the developer |
+
+## Writing a useful support request
+
+Include:
+
+1. **Device model, Android version, and Poweramp version/build** (Version/Changelog).
+2. **The output involved** (category and device model), and the **Audio Info** contents while the problem occurs.
+3. **Exact steps to reproduce** and what you expected to happen.
+4. **What you already changed**, ideally one setting at a time, as in the protocol in [Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md).
+5. The relevant log: Send Log, the Detection Log, or Last Processed Commands.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** all keys, texts, dependencies and skipSearch attributes.
+- **GENERAL PRINCIPLE:** store-managed updates.
+- **RUNTIME VERIFICATION REQUIRED:** update-check defaults and availability per edition, Send Log contents, Addons contents, and link destinations (none declared in the XML).
+
+## Related
+
+- [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md) · [Support](../Appendices/Settings%20Reference/Support.md) · [Translations](../Appendices/Settings%20Reference/Translations.md)
+- [Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md) · [Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md) · [Chapter 38 — Troubleshooting Guide](38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 38 — Troubleshooting Guide](38%20Troubleshooting%20Guide.md) →
+
+
+=== Part 7 - Maintenance and Support/38 Troubleshooting Guide.md ===
+
+---
+title: "Troubleshooting Guide"
+chapter: 38
+part: "7 — Maintenance and Support"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 7 — Maintenance and Support › Chapter 38
+
+# 38. Troubleshooting Guide
+
+This guide is organised by **symptom**. Each entry lists the settings to check, in the order most likely to help, and points to the chapter with the full explanation. Every step uses the in-app setting names from build 1031.
+
+## Before you start
+
+1. **Record a baseline.** Play a known track, open **Audio Info**, and note the output, driver, rate and format ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)).
+2. **Export your settings** ([Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md)).
+3. **Change one thing at a time**, test at a safe volume, and revert anything that doesn't help.
+4. **Identify the output.** Most audio symptoms are specific to one output. Per-output settings appear to take precedence over global ones (**RESEARCH SUPPORTED** inference, not verified at runtime; see [Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)).
+
+> [!CAUTION]
+> **Safety**
+> Lower the physical volume before you test volume-type, hardware-sync, DVC, Bluetooth Absolute Volume or bit-perfect changes. Several of these can jump straight to full level.
+
+## A. Level and sound quality
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Distortion when using EQ or tone boosts | 1. Reduce the boosts (prefer cuts) · 2. Is DVC active for this output? If not, keep **No DVC - Preamp Reduction** at least as large as the boost and check **No Headroom Gain Reduction** is off · 3. Keep **Smooth Equalizer/Tone Gains** on · 4. **RG preamp** and **Apply Gain** without peak protection · 5. **Tracker Decoder Extra Gain** for modules | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md), [Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) |
+| Quieter than other players | 1. DVC off for this output (including automatically for Bluetooth Absolute Volume)? Per the APK, the preamp reduction (default −6 dB) is “applied only when DVC is disabled”; for the automatic Bluetooth case this is **RESEARCH SUPPORTED**. Set it nearer 0 dB if you use no boosts · 2. **Compensate DVC Volume** (Android 15+) · 3. **Volume Type** and the DAC's own volume · 4. ReplayGain preamps | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| Volume jumps to maximum on connect | 1. Turn down the device · 2. **Synchronize Hardware Volume** on for DACs that don't keep their level · 3. **Volume Type** | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Bluetooth volume coarse or capped | Keep **No DVC for Bluetooth Absolute Volume** on; clear it only if Absolute Volume is disabled system-wide | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| Audio Info shows 48 kHz/16-bit despite Hi-Res settings | 1. **No DVC** for this output (the APK warns DVC may force standard definition) · 2. Turn off system effects (Dolby, MusicFX) · 3. Check **Output Driver**, **Sample Rate**, **Sample Format** · 4. On Bluetooth, the sample rate is negotiated between Android and the receiver for the active codec and is implementation-dependent: check the codec and sample rate in Android's developer options, and compare with Audio Info ([Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md), [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| Crackles or dropouts | 1. **Buffer Size** larger · 2. Background restrictions (Part 6) · 3. USB cable, hub, power · 4. Reduce CPU load: 64-bit pipeline to Auto/Disable, resampler SW instead of SoX, visualization off | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| Equalizer has no effect | 1. **No Equ/Tone** set for this output? · 2. Perfect Bit Perfect active? · 3. The EQ switched on in the Equalizer screen | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+
+## B. Playback stops, starts or interrupts
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Stops with the screen off or in the background | 1. Android battery setting “Unrestricted” for Poweramp · 2. **Keep Service** / **Keep Notification** · 3. **Use Wakelock** · 4. **Play silence in background** | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| Stops after a notification sound and doesn't continue | 1. **Resume On Focus Gain** · 2. **Force Audio On Audio Focus Change** · 3. If ducking on this output causes glitches, **No Duck** makes Poweramp pause briefly instead of ducking. It does not prevent the pause | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Doesn't resume after a call | **Resume After Call**; the APK notes that some firmwares don't support **Pause In Call** | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Starts by itself when headphones or a car connect | 1. **Resume On Wired Headset** / **Resume On Bluetooth** · 2. **Last Processed Commands** · 3. **Ignore Bluetooth Commands** for a few seconds | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| Starts when the app is opened | **Resume On Start**, **Resume On Reopen** | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Keeps playing on the speaker after unplugging | **Pause On Headset Disconnect** | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| Another app's audio plays at the same time | **Permanent Audio Focus Change** on; **Ignore Audio Focus** off for this output | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Speaker stays on after a call (Hi-Res output) | **Force Speaker Off (for Hi-Res Output)** | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| Volume keys or lock-screen controls don't work (Hi-Res output) | **Emulate Media Stream (for Hi-Res output)** | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+
+## C. Track transitions
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Gaps in gapless albums | 1. **Auto-advance Fading** = No fading · 2. **Silence Between Tracks** = 0 · 3. **Preload Gapless Tracks** up, for slow storage · 4. A fixed sample rate instead of Follow Track · 5. **Set BT Codec Parameters** off | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| Songs overlap unexpectedly | **Auto-advance Fading**, **Manual Track Change Fading**, **Crossfade Length** | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| Clicks on seek, pause or skip | **Fade on Seek**, **Fade Play/Pause/Stop**; note that the output driver may override manual fading | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| Long pauses at track changes on a USB DAC | **Reconfiguration Delay** lower; warm-ups only if needed; avoid rate switching | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+
+## D. USB DAC, Bluetooth and Chromecast
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Pop or noise when a USB DAC connects | **Pause On USB DAC connection** → **USB DAC Warmup on Startup** | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Silence or distortion right after connecting | **USB DAC Warmup on Startup** → **USB DAC Sample Rate Quirk** | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Distortion after a rate or PCM/DSD change | **USB DAC PCM/DSD Warmups** → **Reconfiguration Delay** | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Old DAC unstable | **Force USB 1.1**; **Audio Outputs Detection Log** | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Loud noise instead of DSD | **Allow DSD DOP** / **Prefer DSD Raw** to match the DAC; Perfect Bit Perfect on; no system effects | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| Car or headset toggles shuffle or repeat | **Ignore Repeat/Shuffle** | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| Head unit sends stray pause/play | **Strict Resume/Pause/Stop**; inspect **Last Processed Commands** | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| Lyrics or visualization lag on Bluetooth | **Visualization/Lyrics Delay** on the Bluetooth output | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| Silence after enabling Bluetooth codec parameters | **Set BT Codec Parameters** off | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| Chromecast interrupted by phone notifications | **Ignore Audio Focus** on the Chromecast output | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+| Chromecast receiver shows no cover | **Force Send Album Art** | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+| Casting stops when the phone sleeps | background measures in [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+
+## E. Library and metadata
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Can't add a folder | add sub-folders (Android restriction); **Auto-Find Music Folders**; **File Access Legacy Mode** where allowed | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| New files missing | **Auto-scan** and its triggers; **Rescan**; **System Media Scanner/MTP** | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| Ringtones in the library | **Ignore Short Tracks** | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| Multi-artist tags not split, or a band split wrongly | **Symbols to Split Multiple Artists**; **Unsplit Artists**; then Rescan | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| Garbled titles or lyrics | **Tag Encoding**, then Rescan (Full Rescan only after a backup); **Always Use UTF-8** options, set to match how your files are encoded | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| Compilation split into many albums | **Join Albums**; tag Album Artist | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| Library wrong after an SD card or ROM change | Export settings and playlists, then **Full Rescan**. Its effect on ratings and play counts is not verified | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 35](35%20Backup,%20Restore%20and%20Maintenance.md) |
+| Playlist entries unplayable after moving files | **Resolve Playlist Entries**; Rescan from the Playlists category | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| Search results clear the Queue | expected behaviour even with **Never Clear On Add** | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+
+## F. Display, artwork and integration
+
+| Symptom | Check, in order | See |
+|---|---|---|
+| Missing covers | folder or embedded art; **Download Album Art** (Wi-Fi only by default); **Reset Negative Status** | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| No covers in Android Auto or other apps | **API Compatibility**; lock screen **Album Art**; **Images for Categories** | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| Watch shows no cover | **Always Send Album Art**; **Show Default Image** | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| Notification text or icons invisible | **Notification Colors**; **Notification Type** | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| Notification can't be dismissed | **Keep Inactive Media Notification** (a reboot may be needed after disabling, per the APK) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| Poweramp lock screen doesn't appear | **Show On Lock Screen**; **Open App Settings** for permissions | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| Lyrics missing | **Rescan Lyrics Tags**; **Scan LRC Files**; Lyrics Button = Always | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| Visualization stutters or heats the phone | **HD** and **Strict** off; **Force 30 FPS** on | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| Scrobbles missing | the scrobbler switch for the app you use; **Metachanged Intent** on | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+
+## G. Recovery
+
+| Situation | Action | See |
+|---|---|---|
+| One area misbehaves after many changes | Consider **Restore Defaults** (reset scope unverified, RV-002); record working settings first | [Chapter 35](35%20Backup,%20Restore%20and%20Maintenance.md) |
+| Configuration broken everywhere | Export the current state to a separate file, then **Import Settings/Data** from a known-good export (Import may overwrite current settings; its scope is not verified) | [Chapter 35](35%20Backup,%20Restore%20and%20Maintenance.md) |
+| Purchase not recognised | **Already Purchased?** → the row for your store | [Chapter 36](36%20Purchases%20and%20Feature%20Packages.md) |
+| Still unresolved | gather Audio Info, logs and steps; contact support | [Chapter 37](37%20About,%20Updates%20and%20Support.md) |
+
+## Evidence and limitations
+
+The steps above combine **APK VERIFIED** setting texts with **GENERAL PRINCIPLE** troubleshooting order. Whether a step fixes a given device's problem is always **RUNTIME VERIFICATION REQUIRED**. The linked chapters label the evidence for each setting.
+
+## Related
+
+- [Settings Reference Index](../Appendices/Settings%20Reference/Index.md) · [Preference Key Index](../Appendices/Preference%20Key%20Index.md)
+
+---
+
+← [Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Settings Reference](../Appendices/Settings%20Reference/Index.md) →
+
+
+=== Appendices/Glossary.md ===
+
+---
+title: "Glossary"
+document: "Appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Settings%20Reference/Index.md)
+
+# Glossary
+
+Terms are defined as they are used in this handbook. Definitions of general audio and Android concepts are **GENERAL PRINCIPLE**. Where a term names a Poweramp setting, the chapter reference gives the evidence.
+
+| Term | Definition |
+|---|---|
+| **Absolute Volume (Bluetooth)** | An Android/Bluetooth mode in which the phone's volume control sets the headset's own volume instead of scaling the digital signal. Interacts with DVC ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)). |
+| **Album Artist** | A tag naming the artist of the album as a whole (for example “Various Artists”), used to keep compilations together ([Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)). |
+| **Album gain / Track gain** | ReplayGain adjustments computed per album (preserving relative levels within it) or per track ([Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)). |
+| **Allowed Sample Rates** | The per-output set of rates Follow Track Sample Rate may use ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
+| **Audio focus** | Android's mechanism for sharing audio output between apps: permanent, transient, and transient-may-duck requests ([Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)). |
+| **Audio Info** | Poweramp's runtime page describing the current processing chain, also opened by long-pressing the small meta info on the Player or Equalizer screen ([Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)). |
+| **AutoEq** | Equalizer presets computed from published headphone measurements to approach a target response ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **AVRCP** | Audio/Video Remote Control Profile: the Bluetooth profile that carries play, pause and skip commands, and in newer versions metadata and Absolute Volume ([Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)). |
+| **Base-rate family** | Sample rates that are multiples of 44.1 kHz or of 48 kHz ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
+| **Bit depth / sample format** | How each sample is represented: 16-bit, 24-bit or 32-bit integer, or floating point ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)). |
+| **Bit-perfect** | Delivery of decoded samples to the DAC without any alteration ([Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)). |
+| **Block size** | The processing block length of a block-based filter design; larger blocks give finer frequency resolution. Referenced, but not inventoried, in build 1031 ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **Bluetooth codecs (SBC, AAC, aptX, LDAC, LC3)** | The audio codecs used to send music over Bluetooth. Android and the receiver negotiate the codec, sample rate and bit depth; most are lossy ([Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)). |
+| **Cast / Chromecast** | Google's protocol for playing media on a network receiver ([Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)). |
+| **Category** | (1) A heading that groups settings. (2) A library grouping such as Albums or Genres. |
+| **Crossfade** | Overlapping the end of one track with the start of the next while fading between them ([Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)). |
+| **CUE sheet** | A text file that describes track boundaries inside a single-file album image ([Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)). |
+| **DAC** | Digital-to-analogue converter. Built into phones, USB DACs and Bluetooth headsets. |
+| **Declared default** | The `android:defaultValue` in the settings XML. Absent means “not declared”, not “off”. |
+| **Dependency** | An XML link that makes a setting available only when its parent switch is on. |
+| **Dither** | Low-level noise added before reducing bit depth so that rounding error becomes benign noise ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)). |
+| **DoP** | DSD over PCM: DSD data packed into PCM frames with a marker byte ([Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)). |
+| **DSD** | Direct Stream Digital: a 1-bit, very-high-rate audio format (DSD64 = 2.8224 MHz) ([Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)). |
+| **DSD Remastering** | Poweramp's conversion of PCM to DSD at a target DSD rate ([Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)). |
+| **Ducking** | Temporarily lowering music volume during a short interruption ([Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)). |
+| **DVC (Direct Volume Control)** | Poweramp-side volume control within its own processing chain ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)). |
+| **Experiment (marker)** | A badge the APK puts on six settings to mark them as experimental. Their explanatory text did not resolve from the extracted resources ([Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)). |
+| **Feature Pack** | An optional paid package. Nine settings are marked as associated with it ([Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)). |
+| **Float32 / Float64** | 32-bit and 64-bit floating-point number formats. Float64 is Poweramp's optional internal processing precision; Float32 an optional output sample format ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md), [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)). |
+| **Follow Track Sample Rate** | Matching the output rate to each track's rate within the allowed and supported set ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
+| **Gapless playback** | Joining consecutive tracks without added silence or overlap ([Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)). |
+| **Headroom** | The margin between signal peaks and digital full scale, needed for EQ and other boosts ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)). |
+| **Hi-Res output** | This handbook's term for output above 48 kHz/16-bit, as named in the APK hints (“for Hi-Res output”). Whether it is available depends on the device, the driver and the output ([Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)). |
+| **Key (preference key)** | The internal name of a setting, for example `dvc_enabled`. |
+| **LRC** | A text format for time-synchronized lyrics ([Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)). |
+| **LRC offset** | An `[offset:…]` tag inside an LRC file that shifts all lyric timestamps by a number of milliseconds ([Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)). |
+| **Media session** | The Android mechanism through which a player publishes what is playing and accepts transport commands. Notifications, the lock screen, Bluetooth remotes, Android Auto and many scrobblers read it ([Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)). |
+| **Metachanged broadcast** | A de facto Android convention (from the old AOSP Music app) for announcing track changes to other apps; not a formal platform API ([Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)). |
+| **MilkDrop / `.milk`** | A visualization preset format, used for Poweramp's visualizations ([Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)). |
+| **MusicFX** | Android's system audio-effects panel, separate from Poweramp's equalizer ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **Noise shaping** | Error-feedback filtering of the quantisation error that moves noise into less audible frequency regions, usually combined with dither; it raises total noise power while lowering audible noise ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)). |
+| **Non-persistent** | Declared with `android:persistent="false"`, so not stored as a standard Android preference by that declaration. |
+| **Notification channel** | Since Android 8, the per-app category that controls a notification's importance and behaviour; it largely replaced per-notification priority ([Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)). |
+| **Nyquist frequency** | Half the sample rate: the highest frequency a sampled signal can represent. |
+| **Output driver** | The audio output path Poweramp uses for an output category. The options are populated at runtime ([Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)). |
+| **PCM** | Pulse-code modulation: the standard multi-bit sampled audio representation. |
+| **Perfect Bit Perfect** | Poweramp's direct decoder-to-output mode: no EQ, no DSP, no software volume; DSD output for DSD tracks ([Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)). |
+| **Positional mapping (†)** | Inferring a list's stored values from the order of its labels when the XML declares no values. |
+| **Preamp** | A fixed gain offset applied before later processing ([Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)). |
+| **Q** | A filter's bandwidth or sharpness parameter ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **ReplayGain** | Tag-based loudness normalization ([Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)). |
+| **Resampling** | Converting audio from one sample rate to another ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
+| **SAF** | Storage Access Framework: Android's folder-access permission system ([Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)). |
+| **Scrobbling** | Recording plays to a listening-history service such as Last.fm ([Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)). |
+| **Shelving filter** | A filter that boosts or cuts all frequencies above or below a corner frequency ([Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)). |
+| **Skin** | A Poweramp visual theme; third-party skins are installed separately ([Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)). |
+| **SoX / SW** | The two resampler engines offered: “SoX - very high quality” and “SW - high quality” ([Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)). |
+| **SYLT / USLT** | ID3v2 frames for synchronized and unsynchronized lyrics ([Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)). |
+| **Tag encoding** | The character set used to decode non-Unicode tags and playlists ([Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)). |
+| **TPDF** | Triangular probability-density-function dither: the standard choice for 16-bit output ([Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)). |
+| **Tracker module** | A music file of patterns and samples rendered in real time (MOD, S3M, XM, IT) ([Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md)). |
+| **Uberpatron badges** | Optional supporter purchases. No settings depend on them ([Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)). |
+| **USB Audio Class** | The standard USB device class for audio interfaces and DACs ([Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)). |
+| **Wakelock** | An Android mechanism that keeps the CPU running with the screen off ([Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)). |
+| **`xml` / `xml-v22`** | Two resource-variant folders in the APK; `-v22` holds versions used on Android API level 22 and later. In build 1031, 426 declarations exist in both and differ only in a cosmetic attribute on 43 entries; 74 declarations exist only in `xml`. |
+
+---
+
+← [Settings Reference Index](Settings%20Reference/Index.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Preference Key Index](Preference%20Key%20Index.md) →
+
+
+=== Appendices/Preference Key Index.md ===
+
+---
+title: "Preference Key Index"
+document: "Appendix"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Settings%20Reference/Index.md)
+
+# Preference Key Index
+
+All 452 distinct preference keys declared in the 42 inventoried settings screens of APK build 1031, sorted alphabetically (leading underscores ignored for sorting). Keys that occur on several screens list each occurrence.
+
+
+## A
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `aa` | Album Art | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `aa_8888` | Use 24-bit RGB | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_always` | Always Send Album Art | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `aa_anim` | Album Art Animation | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `aa_aspect` | Aspect Ratio | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_bg` | Background | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `aa_bg_gradient` | Background Gradient | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_bg_gradient_color` | Background Gradient Color | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_bg_gradient_for_list` | Background Gradient For Lists | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_blur` | Background Blur | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_blur_enabled` | Enable Blurred Backgrounds | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_blur_intensity` | Background Intensity | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_blur_saturation` | Background Saturation | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_blur_scale` | Background Details | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_download_hd` | High Resolution | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_force_default` | Force Default Image | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_hi_res_for_apis` | Send High Resolution Album Art | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `aa_higher_res` | Increase Resolution | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `aa_no_ashmem` | API Compatibility | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `aa_per_stream_track` | Prefer Track Cover for Streams | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `about_version` | Version/Changelog | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `addons` | Addons | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `af_permanent` | Permanent Audio Focus Change | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `af_short` | Short Audio Focus Change / Calls | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `af_short_duck` | Duck Volume | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `allow_dsd_dop` | Allow DSD DOP | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `allow_platform_fx` | MusicFX | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `allowed_srs` | Allowed Sample Rates | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `already_purchased` | Already Purchased? | `buy_methods` | [Purchase Methods](Settings%20Reference/Purchase%20Methods.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `already_purchased` | Already Purchased? | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | — |
+| `android_auto` | Android Auto | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | — |
+| `anim_long_labels` | Animate Long Labels | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `anim_long_labels_in_lists` | Animate Long Labels Everywhere | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `anim_speed` | Animations | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `artists_split_chars` | Symbols to Split Multiple Artists | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `artists_split_ignore` | Unsplit Artists | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `audio` | Audio | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `audio_bit_perfect` | Bit Perfect | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_dvc` | Direct Volume Control (DVC) | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_focus` | Audio Focus | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_focus_cat` | Audio Focus | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | — |
+| `audio_info` | Audio Info | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_outputs2` | Audio Outputs | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_outputs_tweaks` | Advanced Tweaks | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | — |
+| `audio_platform_log` | Audio Outputs Detection Log | `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `audio_resampler` | Resampler | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_tweaks` | Advanced Tweaks | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `auto_find_button` | Auto-Find Music Folders | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `auto_scan` | Auto-scan | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `_autosave` | Auto Save | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `avrcp_controls` | Bluetooth | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `az_scroll` | A-Z Scroll | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+
+## B
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `_bassFreq` | (untitled `_bassFreq`) | `peq_equ_tone` | [Bass and Treble Tone Settings](Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `_bassQ` | (untitled `_bassQ`) | `peq_equ_tone` | [Bass and Treble Tone Settings](Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `beep_more` | Beep More | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `bg_warn` | (untitled `bg_warn`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `bluetooth_headset` | Bluetooth | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | — |
+| `bt_absvol_status` | (untitled `bt_absvol_status`) | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `bt_ignore_repeat_shuffle` | Ignore Repeat/Shuffle | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `buffer_size` | Buffer Size | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `buttons` | Buttons | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `buttons` | Buttons | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `buttons` | Buttons | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | — |
+| `buy_from_website` | (untitled `buy_from_website`) | `buy_methods` | [Purchase Methods](Settings%20Reference/Purchase%20Methods.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `buy_huawei_fv` | (untitled `buy_huawei_fv`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `buy_play_fv` | (untitled `buy_play_fv`) | `buy_methods` | [Purchase Methods](Settings%20Reference/Purchase%20Methods.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `buy_play_fv` | (untitled `buy_play_fv`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | — |
+| `buy_rustore_fv` | (untitled `buy_rustore_fv`) | `buy_methods` | [Purchase Methods](Settings%20Reference/Purchase%20Methods.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `buy_rustore_fv` | (untitled `buy_rustore_fv`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | — |
+| `buy_uber_badges` | Buy Uberpatron Badges | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## C
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `category_shuffle` | Category Items Shuffle | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `cc_af_warning` | (untitled `cc_af_warning`) | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `cc_button` | Chromecast Button | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `cc_force_aa` | Force Send Album Art | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+| `cc_show_meta` | Show Meta Information | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+| `check_beta_updates` | Check For Beta Versions | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `check_for_skin_reload` | Always Reload Skin | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `check_update` | Check Now | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `check_updates` | Check For Updates | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `clear_aa_cache` | Delete Cache | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `clear_aa_cache` | Delete Cache | `space` | [Storage and Maintenance](Settings%20Reference/Storage%20and%20Maintenance.md) | [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `_clear_autoeq_known_devices` | Reset the Disabled AutoEq Suggestions | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `codec_sr_hint` | (untitled `codec_sr_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| `commands_history` | Last Processed Commands | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `compensate_dvc_vol` | Compensate DVC Volume | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `composers_split_chars` | Symbols to Split Multiple Composers | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `_counter_hint` | (untitled `_counter_hint`) | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | — |
+| `crossfade_auto_advance` | Auto-advance Fading | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `crossfade_length_ms` | Crossfade Length | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+
+## D
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `direct_no_effect` | (untitled `direct_no_effect`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `direct_unlock` | Direct Unlock | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `dither` | Dither | `audio_resampler` | [Resampler Settings](Settings%20Reference/Resampler%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| `download_aa_wifi_only` | Download Only On Wi-Fi | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 23](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `download_album_art` | Download Album Art | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `download_artist_art` | Download Artist Images | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `download_if_no_tags` | Also Search By Title/Filename | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `dsd_remaster` | DSD Remastering | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `dsd_remaster_allow_48k` | Allow 48 kHz-based DSD | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `dsd_remaster_hint` | (untitled `dsd_remaster_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `dsd_remaster_opts` | (untitled `dsd_remaster_opts`) | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | — |
+| `dsd_remaster_sample_rate` | Target DSD Sample Rate | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `dsd_remaster_sample_rate_static` | (untitled `dsd_remaster_sample_rate_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+| `dsd_remaster_static` | (untitled `dsd_remaster_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+| `dsp_border_gain` | Smooth Equalizer/Tone Gains | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `dvc_bt_msg` | Disable Bluetooth Absolute Volume | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `dvc_devices` | (untitled `dvc_devices`) | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | — |
+| `dvc_enabled` | Enable Direct Volume Control | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+
+## E
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `edit_player_screen_buttons` | Edit Player Screen Buttons | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `enable_deletion` | Delete Action | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `enable_headset_controls` | Respond To Buttons | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `enable_vis` | Visualization On Player Screen | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `eq_labels` | Equalizer Values | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `eq_preset` | (untitled `eq_preset`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equ_bands_num` | Number of Bands | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equ_custom_bands` | Enable Custom Bands | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equ_custom_bands_first_fr` | First Frequency | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equ_custom_bands_last_fr` | Last Frequency | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equ_custom_bands_num` | Custom Number of Bands | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `equalizer_for_spot_ytm_etc` | Equalizer for Spotify and YouTube Music | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `erase_and_rescan` | Full Rescan | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `erase_and_rescan` | Full Rescan | `space` | [Storage and Maintenance](Settings%20Reference/Storage%20and%20Maintenance.md) | [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## F
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `fade` | Crossfade, Fade, and Gapless | `audio` | [Audio Settings](Settings%20Reference/Audio%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `fade_manual_advance` | Manual Track Change Fading | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `fade_play_pause` | Fade Play/Pause/Stop | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `fade_seek` | Fade on Seek | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `fade_seek_ms` | Seek Fade Length | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `fade_short_ms` | Play/Pause/Stop Fade Length | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `fade_short_xfade_ms` | Short Manual Crossfade Length | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `faq` | FAQ | `support` | [Support](Settings%20Reference/Support.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `feature_packages` | Feature Packages | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `feature_packages` | Feature Packages | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `file_access_legacy` | File Access Legacy Mode | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `float` | Float32 Sample Format | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| `folders_library` | Library | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `follow_night_mode` | Follow Day/Night Mode | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `follow_pl_exact` | Strict Resume/Pause/Stop | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `follow_sr_hint1` | (untitled `follow_sr_hint1`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `follow_sr_hint2` | (untitled `follow_sr_hint2`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `follow_sr_opts` | (untitled `follow_sr_opts`) | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | — |
+| `force_audio_on_focus` | Force Audio On Audio Focus Change | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `force_no_speaker` | Force Speaker Off (for Hi-Res Output) | `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `force_usb_full_speed` | Force USB 1.1 | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `fp1` | (untitled `fp1`) | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `fp1` | (untitled `fp1`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | — |
+
+## G
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `gapless_preload_ms` | Preload Gapless Tracks | `fade` | [Crossfade and Gapless Settings](Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| `general` | About | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `genres_split_chars` | Symbols to Split Multiple Genres | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `get_support` | Purchase FAQ | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `get_support` | Purchase FAQ | `buy_methods` | [Purchase Methods](Settings%20Reference/Purchase%20Methods.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `get_support` | Get Support | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `global_dsd_remaster` | DSD Remastering | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+| `global_follow_sr` | Follow Track Sample Rate | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `global_perfect_bit_perfect` | Perfect Bit Perfect | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| `global_pipeline64` | 64-bit Audio Pipeline | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md) |
+
+## H
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `headers_meta` | Headers With Meta | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `headset` | Headset/Bluetooth | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `headset_beep` | Beep | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `headset_buttons` | Buttons | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | — |
+| `headset_controls` | Wired Headset | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `headset_vibrate` | Vibrate | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `hide_menu` | Menu Button | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `hide_status_bar` | Hide Status Bar | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `hide_unknown_album` | Hide Unknown Album | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `hide_unknown_artist` | Hide Unknown Artist | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `hier_files_zoom` | Hierarchy Files Zoom Level | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `hier_flat_shf` | Shuffle All Songs In Folder Hierarchy | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `hier_no_advance` | No "Play All Categories" For Hier Folders | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `hint_5stars` | (untitled `hint_5stars`) | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `huawei` | Huawei AppGallery | `already_purchased` | [Purchase Restoration](Settings%20Reference/Purchase%20Restoration.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## I
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `icon_list` | Icons | `ui_icon` | [Application Icon](Settings%20Reference/Application%20Icon.md) | — |
+| `ics_ls_aa` | Album Art | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `ics_ls_cat` | Android Lock Screen | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | — |
+| `ignore_bt_sec` | Ignore Bluetooth Commands | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `_import_autoeq` | Import AutoEq Presets | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `initial_scan` | Initial Scan | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `isPriceReduced` | (untitled `isPriceReduced`) | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## J
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `join_albums` | Join Albums | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+
+## K
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `keep_notification` | Keep Notification | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `keep_screen_on` | Keep Screen On | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `keep_service` | Keep Service | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## L
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `lang` | Language | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `_legacy_access_warning` | (untitled `_legacy_access_warning`) | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_list_opts` | Library List Options | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `library_lists` | Lists | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_playlists` | Playlists | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_queue` | Queue | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_scanner` | Scanner | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_search` | Search | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `library_shuffle` | Shuffle | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | — |
+| `line2_click` | Line2 Press | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `line2_long_click` | Line2 Long Press | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `list` | Presets | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | — |
+| `list_3rdparty` | 3rd Party Presets | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `list_aa_blur_enabled` | List Background | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `list_action_resets` | Click Restarts Track | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `list_bottom_toolbar` | Bottom Buttons | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `list_header_buttons` | Header Buttons | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `list_item_action` | List Item Action | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `list_opts` | Search Categories | `library_search` | [Search Settings](Settings%20Reference/Search%20Settings.md) | [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `list_zoom_lyrics` | Lyrics Size | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `load_user_so` | Load custom .so library | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `localized_az` | Localized A-Z Scroll | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `lockscreen` | Lock Screen | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `long_skip_rewind` | -10/+10s Rewind Pro Buttons | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `long_skip_rewind` | -10/+10s Rewind Pro Buttons | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `long_volume_controls` | Change Tracks By Long Volume Keys Press | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `long_volume_press` | (untitled `long_volume_press`) | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | — |
+| `lrc_scan` | Scan LRC Files | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `lrc_utf8` | Always Use UTF-8 | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `ls_aa_blur` | Blur | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `ls_app_settings` | Open App Settings | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `ls_default_aa` | Show Default Image | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `ls_enable` | Show On Lock Screen | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `ls_enable_land` | Landscape Layout | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `ls_force_timeout` | Shorter Timeout | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| `lyrics_aa_blur_enabled` | Lyrics Background | `aa_bg` | [Background Appearance Settings](Settings%20Reference/Background%20Appearance%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `lyrics_custom_url` | Custom URL | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `lyrics_in_menu` | Lyrics Item In The Track Menu | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `lyrics_keep_screen` | Keep Screen On | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `lyrics_offset` | Lyrics Time Offset | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `lyrics_plugin` | Preferred Lyrics App | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+
+## M
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `m3u_utf8` | Always Use UTF-8 for .m3u | `library_scanner` | [Music Scanner](Settings%20Reference/Music%20Scanner.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| `main_lyrics_button` | Lyrics Button | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `main_lyrics_button` | Lyrics Button | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `main_lyrics_swipe` | Lyrics Swipe Up | `ui_lyrics` | [Lyrics Settings](Settings%20Reference/Lyrics%20Settings.md) | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `manage_app_warn` | (untitled `manage_app_warn`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `mb_a_aa_cats` | Images for Categories | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `mb_a_aa_tracks` | Album Art for Tracks | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `mb_a_grid` | Grid View for Categories | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `menu_button_long_press` | Menu Button Long Press | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `menu_nav_to_folders` | Navigate to the Folders | `ui_player` | [Player Screen](Settings%20Reference/Player%20Screen.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 26](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md) |
+| `migrate_data_29` | Migrate Data to Android 10 | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `milk_30_fps` | Force 30 FPS | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `milk_crop_aspect` | Crop Aspect | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `milk_hd` | HD | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `milk_hide_unliked` | Hide Unliked Presets | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `milk_strict` | Strict | `vis` | [Visualization Settings](Settings%20Reference/Visualization%20Settings.md) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| `misc` | Misc | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| `mod_gain_mb` | Tracker Decoder Extra Gain | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) |
+| `mod_separation` | Tracker Decoder Stereo Separation | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) |
+| `move_fp1_to_about` | (untitled `move_fp1_to_about`) | `feature_packages` | [Feature Packages](Settings%20Reference/Feature%20Packages.md) | [Chapter 36](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `msg` | (untitled `msg`) | `library_search` | [Search Settings](Settings%20Reference/Search%20Settings.md) | [Chapter 22](../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `music_folders_button` | Music Folders | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+
+## N
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `navbar_seekbar` | Seekbar in Navbar | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `no_af` | Ignore Audio Focus | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `no_android_long_press` | Disable Default Long Press | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `no_duck` | No Duck | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `no_dvc` | No DVC | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `no_dvc_bt_absvol` | No DVC for Bluetooth Absolute Volume | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| `no_dvc_bt_absvol_hint` | (untitled `no_dvc_bt_absvol_hint`) | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `no_dvc_bt_absvol_hint_15` | (untitled `no_dvc_bt_absvol_hint_15`) | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `no_dvc_gain_mb` | No DVC - Preamp Reduction | `audio_dvc` | [Direct Volume Control](Settings%20Reference/Direct%20Volume%20Control.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `no_dvc_static` | (untitled `no_dvc_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | — |
+| `no_equ` | No Equ/Tone | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `no_headroom` | No Headroom Gain Reduction | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `no_keep_notif_on_dscn` | Remove Notification on Disconnection | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `no_reshuffle` | No Reshuffle | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `no_reshuffle_for_large_lists` | No Reshuffle For Large Lists | `library_shuffle` | [Shuffle Settings](Settings%20Reference/Shuffle%20Settings.md) | [Chapter 21](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `no_sort_field` | Don't Ignore Articles For Sort | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| `notification_colors` | Notification Colors | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notification_keeping` | Notification Keeping | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | — |
+| `notification_type` | Notification Type | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action1` | Button 1 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action2` | Button 2 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action3` | Button 3 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action4` | Button 4 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action5` | Button 5 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_action6` | Button 6 | `ui_mediaactions` | [Media Buttons and Actions](Settings%20Reference/Media%20Buttons%20and%20Actions.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_colorize` | Colorize Notification | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_prefer_nav` | Show Previous Track Action (<<) | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_prio` | Notification Priority | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `notify_resume` | Keep Inactive Media Notification | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `_notify_resume_hint` | (untitled `_notify_resume_hint`) | `ui_notify` | [Notification Settings](Settings%20Reference/Notification%20Settings.md) | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `num_settings_tags` | Settings Shortcuts in Main Menu | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `_number_of_bands_msg` | (untitled `_number_of_bands_msg`) | `peq_equ_bands` | [Equalizer Band Settings](Settings%20Reference/Equalizer%20Band%20Settings.md) | — |
+
+## O
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `op_framerate` | Apply OP High Framerate | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `orientation` | Screen Orientation | `ui` | [Look and Feel](Settings%20Reference/Look%20and%20Feel.md) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `oss` | Open Source Licenses | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `other` | Other | `general` | [About Poweramp](Settings%20Reference/About%20Poweramp.md) | — |
+| `other` | Other | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | — |
+| `output_api` | Output Driver | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_bt` | Bluetooth | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_chromecast` | Chromecast | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_headset` | Wired Headset/AUX | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_hint` | (untitled `output_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_info` | (untitled `output_info`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_other` | Other Output Devices | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_speaker` | Speaker | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `output_usb` | USB DAC | `audio_outputs2` | [Audio Output Selection](Settings%20Reference/Audio%20Output%20Selection.md) | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `override_region` | Override Region | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## P
+
+| Key | Setting | Screen | Reference | Chapters |
+|---|---|---|---|---|
+| `pause_in_call` | Pause In Call | `audio_focus` | [Audio Focus](Settings%20Reference/Audio%20Focus.md) | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `pause_on_headset` | Pause On Headset Disconnect | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `pause_on_screen_off` | Pause on Screen Off | `misc` | [Miscellaneous Settings](Settings%20Reference/Miscellaneous%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `pause_on_usb_connection` | Pause On USB DAC connection | `headset` | [Headset and Bluetooth Settings](Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 17](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) |
+| `pause_on_volume` | Pause/Resume on Volume | `audio_tweaks` | [Audio Advanced Tweaks](Settings%20Reference/Audio%20Advanced%20Tweaks.md) | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| `pause_usb_release` | Release USB DAC while paused | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `pcm_dsd_extra_warmup` | USB DAC PCM/DSD Warmups | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| `peq_equ_bands` | Graphic Equalizer Bands | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | — |
+| `peq_equ_tone` | Tone | `audio_equ` | [Equalizer Settings](Settings%20Reference/Equalizer%20Settings.md) | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `perfect_bit_perfect` | Perfect Bit Perfect | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| `perfect_bit_perfect_opts` | (untitled `perfect_bit_perfect_opts`) | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| `perfect_bit_perfect_static` | (untitled `perfect_bit_perfect_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| `perm_warn` | (untitled `perm_warn`) | `singlepane` | [Main Settings Menu](Settings%20Reference/Main%20Settings%20Menu.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `pipeline64` | 64-bit Audio Pipeline | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md) |
+| `pipeline64_opts` | (untitled `pipeline64_opts`) | `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md) |
+| `pipeline64_static` | (untitled `pipeline64_static`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md) |
+| `pl_auto_resolve` | Resolve Playlist Entries | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `pl_del_entry_w_track` | Remove Playlist Entries On Track Deletion | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `pl_import_ratings` | Import Ratings | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `pl_no_dups` | Don't Add Duplicates | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `play_next_insert_pos` | Play Next Insert Position | `library_queue` | [Playback Queue](Settings%20Reference/Playback%20Queue.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `play_silence_in_background` | Play silence in background | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `played_dur` | Count As Played | `library` | [Music Library Settings](Settings%20Reference/Music%20Library%20Settings.md) | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `playlist_insert_pos` | Playlist Insert Position | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `playlists_export` | Export Poweramp Playlists | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `playlists_import` | Import System Library Playlists | `library_playlists` | [Playlist Settings](Settings%20Reference/Playlist%20Settings.md) | [Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md) |
+| `poweramp_forum` | Forum | `support` | [Support](Settings%20Reference/Support.md) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `pref_aa_downloading` | Download | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | — |
+| `pref_look_and_feel` | Look and Feel | `library_lists` | [Library Lists](Settings%20Reference/Library%20Lists.md) | — |
+| `pref_poweramp_ls` | Poweramp Lock Screen | `lockscreen` | [Lock Screen Settings](Settings%20Reference/Lock%20Screen%20Settings.md) | — |
+| `pref_sr_format_effects_override_hint` | (untitled `pref_sr_format_effects_override_hint`) | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `prefer_base_rate` | Base-Rate Synchronous Scaling | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md) |
+| `prefer_downloaded_aa` | Prefer Downloaded Album Art | `aa` | [Album Art Settings](Settings%20Reference/Album%20Art%20Settings.md) | [Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) |
+| `prefer_dsd_raw` | Prefer DSD Raw | `audio_output_device_opts` | [Individual Audio Output Settings](Settings%20Reference/Individual%20Audio%20Output%20Settings.md) | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |

@@ -1,0 +1,1666 @@
+- **Network Stream Buffer** ranges 0.50 MB to 4.00 MB, step 10 KiB (`10240` bytes), default 1.00 MB. Here “MB” is a binary megabyte (MiB): the declared default `1048576` bytes is exactly 1 MiB. **Unresolved evidence point:** the raw minimum and maximum are not preserved in this publication, and if the minimum is 0.5 MiB the default is not a whole number of 10 KiB steps above it ((1048576 − 524288) ÷ 10240 = 51.2). The exact slider positions are **RUNTIME VERIFICATION REQUIRED**. A larger buffer absorbs longer interruptions. **GENERAL PRINCIPLE:** it also delays the start of playback and uses more memory.
+- **User Agent:** “User Agent header value to use for the streaming”. Leave it empty unless a stream server rejects Poweramp's default identification. Some servers deliver different formats or refuse unknown clients depending on the User-Agent.
+
+All three are on **Settings › Misc** under Tweaks.
+
+## Titles and artwork
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Stream Name In Title | `stream_name_in_title` | Switch | Not declared | — | — |
+| Prefer Track Cover for Streams | `aa_per_stream_track` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+
+
+- **Stream Name In Title:** the next stream may display both the stream name and current track title.
+- **Prefer Track Cover for Streams:** “Show album art based on stream track title/artist instead of the stream name”, which “Increases traffic usage”. With it off, artwork is chosen by the stream name.
+- **Download Album Art** is Off by default ([Chapter 27 — Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)). **RUNTIME VERIFICATION REQUIRED:** whether stream artwork depends on it. **Download Only On Wi-Fi** is On by default, so when downloading is enabled, covers are not fetched over mobile data.
+
+## Recommended settings by situation
+
+| Situation | Timeout | Buffer | Notes |
+|---|---|---|---|
+| Stable Wi-Fi | 30 s (default) | 1 MB (default) | — |
+| Mobile data while travelling | 60–120 s | 2–4 MB | rides out coverage gaps; slower start |
+| High-bitrate lossless streams | default | 2–4 MB | at a high bitrate a given buffer holds fewer seconds of audio, so a larger buffer helps (**GENERAL PRINCIPLE**; whether the buffer holds compressed or decoded data is not declared) |
+| A server rejects the client | — | — | try a browser-like User Agent string |
+
+These are reasoned suggestions based on general networking behaviour, not measured results.
+
+## Outside the extracted evidence
+
+The settings XML does not document how streams are opened (URL entry, playlist files, or links from other apps), the supported protocols and container formats, ICY/HLS metadata handling, or whether stream playback uses the gapless and ReplayGain paths.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, timeout positions and stored values, buffer range and step, default values, and quoted texts.
+- **GENERAL PRINCIPLE:** timeout and buffer trade-offs; User-Agent behaviour.
+- **RUNTIME VERIFICATION REQUIRED:** everything in the section above, and the default of Stream Name In Title (not declared).
+
+## Related
+
+- [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) · [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md) · [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md)
+- [Chapter 27 — Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) · [Chapter 34 — Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+---
+
+← [Chapter 22 — Search](22%20Search.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 24 — Tracker Module Playback](24%20Tracker%20Module%20Playback.md) →
+
+
+=== Part 4 - Library and Playback/24 Tracker Module Playback.md ===
+
+---
+title: "Tracker Module Playback"
+chapter: 24
+part: "4 — Library and Playback"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_tweaks"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 4 — Library and Playback › Chapter 24
+
+# 24. Tracker Module Playback
+
+Tracker modules (MOD, XM, IT and related formats) are not recordings. They are compositions: sample data plus pattern instructions that the player renders in real time. Poweramp includes a tracker decoder with two dedicated controls, on **Settings › Audio › Advanced Tweaks** (screen `audio_tweaks`).
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Tracker Decoder Extra Gain | `mod_gain_mb` | Knob | Not declared | −10.0 dB to 10.0 dB, step 1.0 dB | — |
+| Tracker Decoder Stereo Separation | `mod_separation` | Knob | Not declared | 0% to 200%, step 10% | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
+
+
+### Tracker Decoder Extra Gain
+
+“Extra gain applied to tracker formats, such as .mod, *.s3c, *.xm, *.it”. The range is −10.0 dB to 10.0 dB, step 1.0 dB, with no declared default.
+
+The extension list is quoted exactly as declared, including “*.s3c”. **RESEARCH SUPPORTED** (editorial inference, not verified): this is probably a typo for `.s3m` (ScreamTracker 3). The XML does not confirm it, and the list may not be exhaustive.
+
+**GENERAL PRINCIPLE.** Modules are often rendered quieter than mastered recordings, because a tracker mixes many channels and leaves headroom against clipping. Extra gain brings them closer to the level of the rest of the library. Positive gain can clip loud modules, so raise it in small steps. **RUNTIME VERIFICATION REQUIRED:** whether the ReplayGain preamp for untagged files ([Chapter 05 — ReplayGain and Loudness Normalization](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)) also applies to modules when ReplayGain is enabled.
+
+### Tracker Decoder Stereo Separation
+
+The range is 0% to 200%, step 10%, with no declared default. The XML is inconsistent here: the value format is a percentage (`%.0f%%`) but the knob label format reads `%.1fdB`. The percentage matches the 0–200 range, so this handbook treats the control as a percentage. **APK VERIFIED** inconsistency; display behaviour is **RUNTIME VERIFICATION REQUIRED**.
+
+**GENERAL PRINCIPLE.** Classic Amiga MOD files hard-pan channels fully left and right, which sounds extreme on headphones. Reducing separation narrows the image. In the usual convention 0 % is mono and 100 % is the module's own panning, with higher values widening the image further; Poweramp's own scale is **RUNTIME VERIFICATION REQUIRED**. A partial reduction is a common choice for Amiga-era modules on headphones; set it by ear.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, ranges, steps, the declared extension text and the format inconsistency.
+- **RESEARCH SUPPORTED:** “.s3c” as a typo for `.s3m`.
+- **GENERAL PRINCIPLE:** tracker rendering, Amiga panning, the usual separation convention.
+- **RUNTIME VERIFICATION REQUIRED:** defaults, the full list of supported module formats, interpolation and resampling used by the decoder, and how 100 % is defined.
+
+## Related
+
+- [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md)
+- [Chapter 05 — ReplayGain and Loudness Normalization](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) · [Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+---
+
+← [Chapter 23 — Network Streams](23%20Network%20Streams.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 25 — Look and Feel](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) →
+
+
+=== Part 5 - Interface and Visuals/25 Look and Feel.md ===
+
+---
+title: "Look and Feel"
+chapter: 25
+part: "5 — Interface and Visuals"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "misc"
+  - "translations"
+  - "ui"
+  - "ui_theme"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 5 — Interface and Visuals › Chapter 25
+
+# 25. Look and Feel
+
+Look and Feel (screen `ui`, **Settings › Look and Feel**) is the hub for Poweramp's appearance: the skin, day/night behaviour, the look of the Settings screens themselves, language, launcher icon, orientation, animations and a few screen behaviours. This chapter explains those settings and maps the appearance options that live on other screens. The settings reference page of the same name is a separate document that lists the declarations. This chapter is the explanation.
+
+## Skin and theme
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Skin | `ui_theme` | Link | — | — | — |
+| Follow Day/Night Mode | `follow_night_mode` | Switch | Off | — | — |
+| Built-in Skins | `theme_list` | Skin list | — | — | — |
+| 3rd Party Skins | `theme_list_3rdparty` | Skin list | — | — | — |
+| Always Reload Skin | `check_for_skin_reload` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md), [Theme Settings](../Appendices/Settings%20Reference/Theme%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Skin:** “Change Poweramp visual theme. Set per-skin options like extra Pro Buttons, Static Seekbar”. The skin screen (`ui_theme`) lists **Built-in Skins** and **3rd Party Skins**. Both lists are filled at runtime, and per-skin options (such as the extra **Pro Buttons** and **Static Seekbar** named in the summary) are not part of the inventoried XML. **RUNTIME VERIFICATION REQUIRED** for skin names and options.
+- **Follow Day/Night Mode:** “Follow system Day/Night Mode if selected skin supports light/dark themes”.
+- **Always Reload Skin** (Misc › Tweaks) is for skin developers: “For skin developers. Always check skin for a change when app activity goes background”.
+
+**GENERAL PRINCIPLE:** third-party Poweramp skins are distributed as separate Android apps that Poweramp detects. Which skins appear depends on what is installed.
+
+## The Settings screens' own appearance
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Settings Theme | `settings_theme` | List | `0` → Default† | Default; Light; Dark; Follow Day/Night Mode (positional†) | — |
+| Settings Font | `settings_font` | List | `2` → Bold† | Default; Alternative font; Bold; Bold+ (positional†) | — |
+| Settings Shortcuts in Main Menu | `num_settings_tags` | Slider | Not declared | 0 to 10, step not declared (minimum position labelled “Disabled”; labels “Disabled” … “Max”) | — |
+
+*Source: APK build 1031 settings XML — reference: [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**Settings Theme** and **Settings Font** style only the Settings screens. **Settings Shortcuts in Main Menu** adds up to ten shortcut entries to the main menu (0 to 10, step not declared). No default is declared.
+
+## Language and icon
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Language | `lang` | List | Auto (``) | 31 options (see appendix) | — |
+| Icon | `ui_icon` | Link | — | — | — |
+| Poweramp Crowdin Project | `visit_crowdin` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md), [Translations](../Appendices/Settings%20Reference/Translations.md).*
+
+
+- **Language** offers Auto (follow the system) plus 30 languages: Arabic, Bengali, Indonesian, Czech, Chinese (Simplified and Traditional), Danish, German, English, Spanish, Persian, French, Greek, Hebrew, Hindi, Italian, Romanian, Hungarian, Dutch, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Slovak, Serbian, Thai, Vietnamese, Turkish and Ukrainian. Translations are community work; **Poweramp Crowdin Project** (“Visit/join Poweramp translation project at Crowdin.net”) is on About › Translations.
+- **Icon** (“Set launcher icon”) opens a list of launcher icons populated at runtime.
+
+## Screen behaviour
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Screen Orientation | `orientation` | List | `0` → Default† | Default; Portrait (Vertical); Landscape (Horizontal) (positional†) | — |
+| Animations <sup>Feature Pack</sup> | `anim_speed` | List | `false` (does not match any declared value) | Disabled = `0`; Fast = `2`; Default = `1` | — |
+| Start at Library | `start_at_lib` | Switch | Off | — | — |
+| Hide Status Bar | `hide_status_bar` | Switch | Off | — | — |
+| Keep Screen On | `keep_screen_on` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Screen Orientation:** Default, Portrait or Landscape. The declared default `0` is Default under the inferred † mapping. What “Default” does (for example whether it follows the system rotation lock) is **RUNTIME VERIFICATION REQUIRED**.
+- **Animations:** “Disable/enable or change UI animation speed where possible”. Options are Disabled (`0`), Fast (`2`) and Default (`1`). It is marked as a Feature Pack option. **APK anomaly:** the declared default is `false`, which matches none of the stored values. Check the effective setting on your device (**RUNTIME VERIFICATION REQUIRED**).
+- **Start at Library:** “Changes startup screen. Back action returns from the Player Screen to the current list”.
+- **Hide Status Bar** and **Keep Screen On** (“Always keep screen on in the app”) are app-wide. Lyrics and the Poweramp lock screen have their own screen-on and timeout options ([Chapter 28 — Lyrics](28%20Lyrics.md), [Chapter 31 — Lock Screen](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)).
+
+## Where other appearance settings live
+
+| To change… | Go to | Chapter |
+|---|---|---|
+| Player Screen buttons, labels, ratings and animations | Look and Feel › Player Screen | [Chapter 26](26%20The%20Player%20Screen.md) |
+| Blurred backgrounds, gradients | Settings › Background | [Chapter 27](27%20Album%20Art%20and%20Backgrounds.md) |
+| Album art quality and aspect ratio | Settings › Album Art | [Chapter 27](27%20Album%20Art%20and%20Backgrounds.md) |
+| Lyrics size and background | Look and Feel › Lyrics; Background | [Chapter 28](28%20Lyrics.md) |
+| Visualization and the Equalizer spectrum | Settings › Visualization | [Chapter 29](29%20Visualization.md) |
+| List headers, navbar, A–Z scroll, track numbers | Library › Lists | [Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md) |
+| Notification style and colours | Look and Feel › Notifications | [Chapter 30](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| Poweramp lock screen layout | Settings › Lock Screen | [Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) |
+| High display refresh rate on some devices | Misc › Apply OP High Framerate (*Experiment*) | [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, options, defaults and quoted texts; the `anim_speed` default anomaly; the language list.
+- **GENERAL PRINCIPLE:** skins installed as separate apps.
+- **RUNTIME VERIFICATION REQUIRED:** skin lists and per-skin options, available icons, the effective Animations default, and Feature Pack gating.
+
+## Related
+
+- [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md) (the declaration reference for this screen) · [Theme Settings](../Appendices/Settings%20Reference/Theme%20Settings.md) · [Application Icon](../Appendices/Settings%20Reference/Application%20Icon.md) · [Translations](../Appendices/Settings%20Reference/Translations.md)
+- [Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md) · [Chapter 27 — Album Art and Backgrounds](27%20Album%20Art%20and%20Backgrounds.md)
+
+---
+
+← [Chapter 24 — Tracker Module Playback](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md) →
+
+
+=== Part 5 - Interface and Visuals/26 The Player Screen.md ===
+
+---
+title: "The Player Screen"
+chapter: 26
+part: "5 — Interface and Visuals"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "ui_player"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 5 — Interface and Visuals › Chapter 26
+
+# 26. The Player Screen
+
+The Player Screen is Poweramp's main “now playing” view: cover, track labels, transport controls, seek bar, and a row of configurable buttons. **Settings › Look and Feel › Player Screen** (screen `ui_player`) controls its animations, button layout, ratings, menu and lyrics buttons, what tapping the second text line does, and how the previous-track button behaves. This chapter covers the configurable entries of this screen; the full declaration list is in the [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md) reference.
+
+## Animation
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Album Art Animation | `aa_anim` | Switch | On | — | — |
+| Animate Long Labels | `anim_long_labels` | Switch | On | — | — |
+| Animate Long Labels Everywhere | `anim_long_labels_in_lists` | Switch | On | — | Animate Long Labels (`anim_long_labels`) |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+
+
+**Album Art Animation:** “Animate on track advance. Also applies to bottom bar”. Long titles scroll by default. **Animate Long Labels Everywhere** extends scrolling to lists and the mini-player.
+
+## Player Screen buttons
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Edit Player Screen Buttons <sup>Feature Pack</sup> | `edit_player_screen_buttons` | Link | — | — | — |
+| Prefer No Gap <sup>Feature Pack</sup> | `sub_aa_buttons_no_gap` | Switch | Not declared | — | — |
+| Do Not Edit On Long Press <sup>Feature Pack</sup> | `sub_aa_buttons_no_lp_edit` | Switch | Not declared | — | — |
+| Track Counter | `show_counter` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+
+
+All three button-layout options are marked as Feature Pack options ([Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)).
+
+- **Edit Player Screen Buttons** opens the button editor.
+- **Prefer No Gap:** “Minimize gaps between buttons for the centered layout”.
+- **Do Not Edit On Long Press:** “Prevents accidental long press started button editing”. This implies that a long press on a button starts editing unless this option is on.
+- **Track Counter:** “Show track number/total tracks counter (if supported by skin)”. A hint adds: “Track Counter is available via Player Screen Buttons customization”.
+
+## Other buttons
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Chromecast Button | `cc_button` | List | Player Screen (`1`) | Disabled = `0`; Player Screen = `1`; Player Screen Button = `4`; Main Menu = `2`; Player Screen and Main Menu = `3` | — |
+| Rating Type | `rating_type` | List | `1` → Like/unlike thumbs† | Disabled; Like/unlike thumbs; 5 stars; 5 stars (menu/lists only) (positional†) | — |
+| Menu Button | `hide_menu` | List | Not declared | Disabled = `1`; Enabled = `0` | — |
+| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Chromecast Button:** placement of the Cast button ([Chapter 15 — Chromecast Output](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)).
+- **Rating Type:** Disabled, Like/unlike thumbs, 5 stars, or 5 stars (menu/lists only). The declared default `1` maps by position to **Like/unlike thumbs**. For 5-star ratings the screen explains the gestures: rating gestures include swiping over stars, tapping empty star positions and long-pressing to toggle five versus zero.
+- **Menu Button:** “Menu can be opened by long pressing the cover”. The control is stored inverted: Disabled = `1`, Enabled = `0`. When it is Disabled (`1`), **Menu Button Long Press** is unavailable.
+- **Menu Button Long Press** (Feature Pack) assigns a long-press action to the track-menu button. The choices are Disabled, Delete, Add to Playlist, Info/Tags, Album Art, Artist, Album, Folder, Genre, Share, Like and Unlike.
+- **Lyrics Button:** Disabled, When local lyrics available, or Always ([Chapter 28 — Lyrics](28%20Lyrics.md)).
+
+## Second-line actions
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Line2 Press <sup>Feature Pack</sup> | `line2_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+| Line2 Long Press <sup>Feature Pack</sup> | `line2_long_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+
+
+The second text line normally shows artist and album. A tap or long press on it can jump to the track's Artist, Album, Folder or Genre. Both options are Feature Pack items.
+
+## Transport and navigation behaviour
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| << Button Resets Current Track | `previous_resets` | Switch | Off | — | — |
+| -10/+10s Rewind Pro Buttons | `long_skip_rewind` | Switch | On | — | — |
+| Navigate to the Folders | `menu_nav_to_folders` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md).*
+
+
+- **<< Button Resets Current Track:** a first press can restart the current track and a second press can skip back; this also applies to headset and notification controls. With the default (Off), << always goes to the previous track.
+- **-10/+10s Rewind Pro Buttons** (on by default): the extra category controls become ±10-second seek buttons for long tracks, including long-category playback “Requires Pro Buttons skin option enabled”. It requires the skin's Pro Buttons option, which links to the skin settings (`settings/ui_theme#more_buttons`). The track-length threshold is set on the Library screen ([Chapter 18 — Music Folders, Scanning and Tags](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)).
+- **Navigate to the Folders:** “Track menu ➔ Folders button navigates to the Folders category instead of the Folders Hierarchy”.
+
+## Related options on other screens
+
+- Visualization on the Player Screen: [Chapter 29 — Visualization](29%20Visualization.md).
+- Lyrics swipe on the cover: [Chapter 28 — Lyrics](28%20Lyrics.md).
+- Start at Library instead of the Player Screen: [Chapter 25 — Look and Feel](25%20Look%20and%20Feel.md).
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** every entry on the screen, with its options, values, defaults and texts.
+- **RUNTIME VERIFICATION REQUIRED:** Feature Pack gating, defaults of the entries that declare none (button layout options, menu, lyrics button, second-line actions), and which skins support the track counter and Pro Buttons.
+
+## Related
+
+- [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md)
+- [Chapter 25 — Look and Feel](25%20Look%20and%20Feel.md) · [Chapter 28 — Lyrics](28%20Lyrics.md) · [Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+---
+
+← [Chapter 25 — Look and Feel](25%20Look%20and%20Feel.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 27 — Album Art and Backgrounds](27%20Album%20Art%20and%20Backgrounds.md) →
+
+
+=== Part 5 - Interface and Visuals/27 Album Art and Backgrounds.md ===
+
+---
+title: "Album Art and Backgrounds"
+chapter: 27
+part: "5 — Interface and Visuals"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa"
+  - "aa_bg"
+  - "misc"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 5 — Interface and Visuals › Chapter 27
+
+# 27. Album Art and Backgrounds
+
+Album art appears throughout Poweramp: on the Player Screen, in lists, as blurred backgrounds, on the lock screen and in notifications, on Android Auto and smartwatches, and on Chromecast receivers. Two settings screens manage it. **Album Art** (screen `aa`) covers sources, downloading, cache and image quality. **Background** (screen `aa_bg`) covers the blurred and gradient backgrounds built from the art.
+
+## Where images come from
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Prefer Downloaded Album Art | `prefer_downloaded_aa` | Switch | Off | — | — |
+| Download Album Art | `download_album_art` | Switch | Off | — | — |
+| Download Artist Images | `download_artist_art` | Switch | Off | — | — |
+| High Resolution | `aa_download_hd` | Switch | Off | — | — |
+| Download Only On Wi-Fi | `download_aa_wifi_only` | Switch | On | — | — |
+| Also Search By Title/Filename | `download_if_no_tags` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+
+
+**GENERAL PRINCIPLE.** A player usually looks for art in three places: images embedded in the file's tags, image files in the album folder (`cover.jpg`, `folder.jpg` and similar), and online lookups. **APK VERIFIED:** Poweramp reads in-folder images. The text of **Prefer Downloaded Album Art** names “in-folder Cover.jpg/AlbumArt.jpg, etc”.
+
+- Downloading is **off by default** for both album art and artist images. When enabled, it is limited to Wi-Fi by default.
+- **Download Artist Images:** “Includes Album Artists and Composers. If disabled, track album art is used”.
+- **High Resolution:** “Higher downloaded album art resolution, increases storage/connection bandwidth usage”.
+- **Also Search By Title/Filename** (on by default): “Search for album art even if no tags are found in the track”.
+
+## Cache and failed lookups
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Reset Negative Status <sup>non-persistent</sup> | `reset_negative_aa_status` | Action | — | — | — |
+| Delete Cache <sup>non-persistent</sup> | `clear_aa_cache` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).*
+
+
+- **Reset Negative Status:** “Clear stored "not-found" status for album/artist images”. Use it after you add art or fix tags, so that previously failed lookups are tried again.
+- **Delete Cache:** “Poweramp images cache will be deleted”. The same action is on the storage maintenance screen ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+
+## Image quality and memory
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Use 24-bit RGB | `aa_8888` | Switch | Off | — | — |
+| Increase Resolution <sup>Experiment</sup> | `aa_higher_res` | Switch | Off | — | — |
+| Aspect Ratio | `aa_aspect` | List | `0` → Default† | Default; Keep Aspect Ratio; Square (positional†) | — |
+| Force Default Image | `aa_force_default` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Use 24-bit RGB:** “Higher color resolution for album art. Requires 2x more memory per image”. **RESEARCH SUPPORTED** (inferred from the key name `aa_8888` and the “2x more memory” text): with it off, images presumably use a 16-bit format (RGB 565), which can show banding in gradients; with it on, a 32-bit format (ARGB 8888, 24-bit colour plus alpha).
+- **Increase Resolution** (*Experiment*): “Increase image quality for high resolution embedded/in-folder images” “Consumes more RAM. Poweramp may crash due to insufficient memory on the devices with not enough RAM”.
+- **Aspect Ratio:**
+
+- **Default**: Keep landscape and square album art / images ratio
+- **Keep Aspect Ratio**: Keep album art / images aspect ratio as is. Tall images won't fit fully some UI elements
+- **Square**: Album art / images are always square
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+- **Force Default Image:** “Always show default image instead of any album art”.
+
+## Art sent to other apps and devices
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Send High Resolution Album Art | `aa_hi_res_for_apis` | Switch | Off | — | — |
+| Always Send Album Art | `aa_always` | Switch | Off | — | — |
+| API Compatibility <sup>Experiment</sup> | `aa_no_ashmem` | Switch | Off | — | — |
+| Send Album Art for old API | `send_old_api_aa` | Switch | Off | — | — |
+| Prefer Track Cover for Streams | `aa_per_stream_track` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Send High Resolution Album Art:** high-resolution artwork is sent to lock-screen, widget and media clients, although lock-screen blur can override it.
+- **Always Send Album Art:** “For smartwatches/other devices which should always receive album art, even when screen is off”.
+- **API Compatibility** (*Experiment*): “Change if album art is not visible in Android Auto/3rd party apps”. **RESEARCH SUPPORTED** (from the key name only, not verified): `aa_no_ashmem` suggests Android shared memory (ashmem), so the option may change how images are passed to other processes. **GENERAL PRINCIPLE:** large images passed between apps can hit inter-process size limits, which is one reason covers sometimes fail to appear in other apps.
+- **Send Album Art for old API** (Misc): the older version-2 API artwork option supports clients not yet using the newer, higher-resolution API ([Chapter 33 — Scrobbling and App Integration](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)).
+- **Prefer Track Cover for Streams:** [Chapter 23 — Network Streams](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md).
+
+The lock-screen options (album art, blur, default image) are in [Chapter 31 — Lock Screen](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md). Android Auto image options are in [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md). Chromecast art is in [Chapter 15 — Chromecast Output](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md).
+
+## Backgrounds
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Enable Blurred Backgrounds | `aa_blur_enabled` | Switch | Not declared | — | — |
+| List Background | `list_aa_blur_enabled` | Switch | Not declared | — | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Lyrics Background | `lyrics_aa_blur_enabled` | Switch | Not declared | — | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Background Blur | `aa_blur` | Slider | `5` | 0 to 15, step not declared (labels “Less” … “More”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Background Details | `aa_blur_scale` | Slider | `5` | 0 to 10, step not declared (labels “Solid Color” … “Detailed”) | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Background Intensity | `aa_blur_intensity` | Slider | 100% (`100`) | 0% to 250%, step not declared | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Background Saturation | `aa_blur_saturation` | Slider | 150% (`150`) | 0% to 300%, step 10% | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+| Background Gradient | `aa_bg_gradient` | Slider | Not declared | 0 to 10, step not declared (labels “None” … “Max”) | — |
+| Background Gradient Color | `aa_bg_gradient_color` | Color | Not declared | — | — |
+| Background Gradient For Lists | `aa_bg_gradient_for_list` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md).*
+
+
+- **Enable Blurred Backgrounds** is the master switch. The list and lyrics variants depend on it. None of the three declares a default.
+- **Background Blur** (0–15, default 5) sets the blur strength. **Background Details** runs from “Solid Color” to “Detailed” (0–10, default 5).
+- **Background Intensity** (0–250 %, default 100 %) and **Background Saturation** (0–300 % in 10 % steps, default 150 %) set brightness and colourfulness.
+- **Background Gradient** (0–10, “None” … “Max”) adds a gradient in **Background Gradient Color**. **Background Gradient For Lists** extends it to list backgrounds.
+
+**GENERAL PRINCIPLE:** strong blur, high saturation and gradients cost GPU time. On low-end devices, reduce them if scrolling stutters.
+
+## Common problems
+
+| Symptom | Check |
+|---|---|
+| No covers for some albums | add an in-folder image (the APK names “Cover.jpg/AlbumArt.jpg, etc”) or embed art; enable downloading; **Reset Negative Status** |
+| Covers missing in Android Auto or other apps | **API Compatibility**; **Album Art** on the lock screen ([Chapter 31](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)); **Images for Categories** ([Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)) |
+| Smartwatch shows no art with the screen off | **Always Send Album Art** |
+| Banding in covers | **Use 24-bit RGB** |
+| Crashes with large images | turn off **Increase Resolution** |
+| Tall covers cropped | **Aspect Ratio** → Keep Aspect Ratio |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** all keys, options, ranges, defaults and quoted texts.
+- **RESEARCH SUPPORTED** (from key names only, not verified): the ashmem and 24-bit RGB interpretations.
+- **GENERAL PRINCIPLE:** art sources, colour formats, GPU cost.
+- **RUNTIME VERIFICATION REQUIRED:** the online art provider, embedded-art priority, the exact folder image names searched, and the defaults of the background switches and gradient settings.
+
+## Related
+
+- [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md) · [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md)
+- [Chapter 31 — Lock Screen](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md) · [Chapter 32 — Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) · [Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+---
+
+← [Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 28 — Lyrics](28%20Lyrics.md) →
+
+
+=== Part 5 - Interface and Visuals/28 Lyrics.md ===
+
+---
+title: "Lyrics"
+chapter: 28
+part: "5 — Interface and Visuals"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa_bg"
+  - "audio_output_device_opts"
+  - "ui_lyrics"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 5 — Interface and Visuals › Chapter 28
+
+# 28. Lyrics
+
+Poweramp shows lyrics from tags inside the audio files and from `.lrc` files, synchronized where timing information exists. For tracks without local lyrics it can hand off to an external lyrics app or a web search. The settings are on **Settings › Look and Feel › Lyrics** (screen `ui_lyrics`), with timing and background options on other screens.
+
+## Opening lyrics
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Lyrics Swipe Up | `main_lyrics_swipe` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+| Lyrics Button | `main_lyrics_button` | List | Not declared | Disabled = `0`; When local lyrics available = `1`; Always = `2` | — |
+| Lyrics Item In The Track Menu | `lyrics_in_menu` | List | Not declared | Open lyrics UI = `0`; Open 3rd party app = `1` | — |
+
+*Source: APK build 1031 settings XML — reference: [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
+
+
+Both the swipe and the button offer Disabled, When local lyrics available, or Always. **Lyrics Item In The Track Menu** chooses between “Open lyrics UI” and “Open 3rd party app”. The same **Lyrics Button** setting also appears on the Player Screen settings ([Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md)).
+
+## Display
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Lyrics Size | `list_zoom_lyrics` | List | Not declared | Small Font = `-1`; Default = `0`; Large Font = `1` | — |
+| Keep Screen On | `lyrics_keep_screen` | Switch | Not declared | — | — |
+| Lyrics Background | `lyrics_aa_blur_enabled` | Switch | Not declared | — | Enable Blurred Backgrounds (`aa_blur_enabled`) |
+
+*Source: APK build 1031 settings XML — reference: [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md), [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md).*
+
+
+**Lyrics Size** offers Small Font, Default or Large Font. The screen notes that pinch-to-zoom works too. **Keep Screen On** applies only while lyrics are shown. **Lyrics Background** (Background settings) uses the blurred album-art background behind lyrics ([Chapter 27 — Album Art and Backgrounds](27%20Album%20Art%20and%20Backgrounds.md)).
+
+## Timing
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Lyrics Time Offset | `lyrics_offset` | Slider | Not declared | −5000 ms to 5000 ms, step 50 ms (labels “-5000” … “0” … “5000”) | — |
+| Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+There are two separate corrections:
+
+1. **Lyrics Time Offset:** “Applied to synced lyrics in addition to the offset tag” “%d ms”, adjustable −5000 ms to 5000 ms, step 50 ms. Use it when lyrics are consistently early or late for *all* tracks.
+2. **Visualization/Lyrics Delay** on each output's options screen compensates for the output's own latency (0 ms to 2500 ms, step not declared, default 0 ms). Bluetooth typically needs the most ([Chapter 14 — Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)).
+
+**GENERAL PRINCIPLE:** fix output latency per output first, then use the global offset for any remaining error that is the same everywhere. A per-file offset tag, where the lyrics file provides one, corrects a single track.
+
+## Scanning local lyrics
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Rescan Lyrics Tags <sup>non-persistent</sup> | `rescan_lyrics_tags` | Action | — | — | — |
+| Scan LRC Files | `lrc_scan` | Switch | Not declared | — | — |
+| Always Use UTF-8 | `lrc_utf8` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
+
+
+- **Rescan Lyrics Tags:** “Force rescan tracks which may contain lyrics tags, including SYLT”. **GENERAL PRINCIPLE:** SYLT is the ID3v2 frame for synchronized lyrics. Unsynchronized lyrics use USLT (ID3) or LYRICS-type comments.
+- **Scan LRC Files:** the app searches for matching LRC files using their tags, filenames and folder locations.
+- **Always Use UTF-8:** “If disabled, Tag Encoding setting is used for non-Unicode files”.
+
+## External lyrics apps
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Preferred Lyrics App | `lyrics_plugin` | List | Not declared | None = `-1`; Browser via custom URL = `6`; Google = `2`; Google (Web) = `3`; MusiXmatch = `0`; Genius = `1`; QuickLyric = `4`; Walkman Lyrics Extension = `5` | — |
+| Custom URL | `lyrics_custom_url` | Text field | Not declared | Free text | — |
+
+*Source: APK build 1031 settings XML — reference: [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md).*
+
+
+**Preferred Lyrics App:** “3rd party app to search lyrics when no lyrics found (if installed): %s”. The options are None, Browser via custom URL, Google, Google (Web), MusiXmatch, Genius, QuickLyric and Walkman Lyrics Extension. **Custom URL** is “For the Browser via custom URL”. The URL's placeholder syntax is not declared. **RUNTIME VERIFICATION REQUIRED.**
+
+## Common problems
+
+| Symptom | Check |
+|---|---|
+| Lyrics exist in the files but don't show | **Rescan Lyrics Tags**; the Lyrics Button setting “When local lyrics available” vs “Always” |
+| `.lrc` files are ignored | **Scan LRC Files**; file names and tags must match the track |
+| Garbled lyrics text | If your LRC files are saved in a legacy code page, turn the LRC **Always Use UTF-8** option off and set **Tag Encoding** to that code page ([Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)). If they are UTF-8, leave the option on; turning it off can cause garbling |
+| Lyrics drift on Bluetooth only | per-output **Visualization/Lyrics Delay** |
+| Lyrics early or late on every output | **Lyrics Time Offset** |
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, options, stored values, ranges and quoted texts.
+- **GENERAL PRINCIPLE:** SYLT/USLT and the order of latency correction.
+- **RUNTIME VERIFICATION REQUIRED:** defaults (none declared on this screen), LRC matching rules, custom URL syntax, and the external app integrations.
+
+## Related
+
+- [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md)
+- [Chapter 14 — Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) · [Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md) · [Chapter 29 — Visualization](29%20Visualization.md)
+
+---
+
+← [Chapter 27 — Album Art and Backgrounds](27%20Album%20Art%20and%20Backgrounds.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 29 — Visualization](29%20Visualization.md) →
+
+
+=== Part 5 - Interface and Visuals/29 Visualization.md ===
+
+---
+title: "Visualization"
+chapter: 29
+part: "5 — Interface and Visuals"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "vis"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 5 — Interface and Visuals › Chapter 29
+
+# 29. Visualization
+
+Poweramp can render music visualizations on the Player Screen and in the library, and it shows a spectrum on the Equalizer screen. The visualization settings cover two kinds of visualization: bar (spectrum) visualizations, and preset-based visualizations that use the MilkDrop `.milk` preset format, from the built-in set and from installed third-party packs. The settings are on **Settings › Visualization** (screen `vis`).
+
+## Turning visualization on
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Visualization On Player Screen <sup>non-persistent</sup> | `enable_vis` | Switch | Not declared | — | — |
+| Visualization in Library | `vis_in_lib` | Switch | Off | — | — |
+| Equalizer Screen Spectrum | `vis_frs_type` | List | `2` → Rounded† | Disabled; Classic; Rounded (positional†) | — |
+
+*Source: APK build 1031 settings XML — reference: [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Visualization On Player Screen:** “Visualization can be switched on with Player Screen button” “Visualization is shown when music is playing”.
+- **Visualization in Library:** library visualization requires Player Screen visualization and can obscure controls with some presets.
+- **Equalizer Screen Spectrum:** Disabled, Classic or Rounded. The declared default `2` is Rounded under the inferred † mapping (unverified).
+
+## Presets
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Preset Duration | `vis_preset_change_sec` | Slider | 15 s (`15`) | 3 s to 120 s, step not declared | — |
+| Hide Unliked Presets | `milk_hide_unliked` | Switch | Off | — | — |
+| Rescan Presets <sup>non-persistent</sup> | `vis_rescan` | Action | — | — | — |
+| Full Presets Rescan <sup>non-persistent</sup> | `vis_full_rescan` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).*
+
+
+- **Preset Duration:** “For By Duration and Shuffle modes” “Change each: %d s”, from 3 to 120 seconds (default 15).
+- **Hide Unliked Presets:** “Unliked presets are completely hidden. Preset list is reloaded when closed”.
+- **Rescan Presets** finds new presets. **Full Presets Rescan:** “Clear scanned presets info and do the full presets rescan”. The full rescan also appears on the storage maintenance screen ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+- The **Presets** and **3rd Party Presets** categories are filled at runtime.
+
+## Faded controls and the UI during visualization
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Faded Controls Opacity | `vis_controls_faded_alpha` | Slider | 50% (`50`) | 0% to 100%, step not declared | — |
+| Top Visualization Panel Opacity | `vis_panel_faded_alpha` | Slider | 60% (`60`) | 0% to 100%, step not declared | — |
+| Track Opacity | `vis_list_faded_alpha` | Slider | 25% (`25`) | 0% to 100%, step not declared | — |
+| UI Timeout | `vis_temp_ui_ms` | Slider | 1500 ms (`1500`) | 500 ms to 15000 ms, step 100 ms | — |
+| Ignore Touch | `vis_ignore_touch_faded` | Switch | Not declared | — | — |
+| Visible Album Art | `vis_aa_visible` | Switch | On | — | — |
+| Scaled Bars For Faded Controls | `vis_use_compact_bars` | Switch | On | — | — |
+| Hide System Bars For Full Screen <sup>Feature Pack</sup> | `vis_fs_hide_bars` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).*
+
+
+- **Faded Controls Opacity** (default 50 %), **Top Visualization Panel Opacity** (60 %) and **Track Opacity** (25 %; “Track labels, rating, menu, and album art (if visible) opacity”) set how visible the UI stays over the visualization.
+- **UI Timeout:** “Time to show UI during active visualization” “%d ms”. The range is 0.5–15 s and the default is 1.5 s.
+- **Ignore Touch:** “Ignore first touch in Fade Controls mode”. The first tap then only reveals the controls.
+- **Visible Album Art** (on by default) keeps the cover visible during visualization.
+- **Scaled Bars For Faded Controls:** this scales bars to the album-art area when fading controls are used, instead of filling the display.
+- **Hide System Bars For Full Screen** (Feature Pack): “Hide status bar and navigation completely when in Full Screen mode”.
+
+## Rendering quality and performance
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| HD | `milk_hd` | Switch | Off | — | — |
+| Crop Aspect | `milk_crop_aspect` | Switch | Off | — | — |
+| Force 30 FPS | `milk_30_fps` | Switch | Off | — | — |
+| Strict | `milk_strict` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).*
+
+
+| Option | APK text | Trade-off |
+|---|---|---|
+| HD | “Increased visualization resolution, reduces performance” | sharper; more GPU load and heat |
+| Crop Aspect | “Crop visualization instead of scaling it, reduces performance for a better visual match” | fills the screen; costs performance |
+| Force 30 FPS | “Reduce frame rate to 30 frames per second” | caps rendering at 30 frames per second, which reduces GPU load compared with higher frame rates (**GENERAL PRINCIPLE**) |
+| Strict | “Slower .milk presets rendering for a bit better visual match” | closer to the original MilkDrop look; slower |
+
+All four are off by default. On a phone that heats up or stutters, keep HD and Strict off and turn **Force 30 FPS** on.
+
+## Synchronization
+
+**Visualization Delay**: “Extra delay for better audio/visualization/lyrics match is set per each Output/Device type”. The delay is the per-output **Visualization/Lyrics Delay** ([Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 14 — Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)).
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, ranges, defaults, options and quoted texts.
+- **GENERAL PRINCIPLE:** MilkDrop preset format, GPU cost.
+- **RUNTIME VERIFICATION REQUIRED:** preset modes (the APK mentions “By Duration and Shuffle modes”, but no mode selector appears in the XML), the defaults of Visualization On Player Screen and Ignore Touch, the third-party preset sources, and Feature Pack gating.
+
+## Related
+
+- [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md)
+- [Chapter 26 — The Player Screen](26%20The%20Player%20Screen.md) · [Chapter 28 — Lyrics](28%20Lyrics.md) · [Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+---
+
+← [Chapter 28 — Lyrics](28%20Lyrics.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 30 — Notifications and Media Buttons](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) →
+
+
+=== Part 6 - Android Integration/30 Notifications and Media Buttons.md ===
+
+---
+title: "Notifications and Media Buttons"
+chapter: 30
+part: "6 — Android Integration"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "ui_mediaactions"
+  - "ui_notify"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 6 — Android Integration › Chapter 30
+
+# 30. Notifications and Media Buttons
+
+Poweramp's media notification is the main control surface outside the app. It drives the notification shade, the Android media controls, and (through the same media session) many connected devices. **Settings › Look and Feel › Notifications** (screen `ui_notify`) sets its style, colours, priority and persistence. **Buttons** (screen `ui_mediaactions`, also reached from Lock Screen and Misc) assigns up to six extra media actions.
+
+## Style and colours
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Notification Type | `notification_type` | List | `0` → Auto† | Auto; Media / Colorized; Media with the custom cover; Legacy (positional†) | — |
+| Notification Colors | `notification_colors` | List | `0` → Auto† | Auto; Black; White (positional†) | — |
+| Colorize Notification | `notify_colorize` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**Notification Type:**
+
+- **Auto**
+- **Media / Colorized**
+- **Media with the custom cover**
+- **Legacy**
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+The declared default `0` is **Auto** under the inferred † mapping (unverified). **GENERAL PRINCIPLE:** since about Android 11, media notifications are shown in a standard system media player built from the app's media session, and Android 13 and later build its controls from the session's playback state. On those versions the custom and legacy styles, **Notification Colors** and **Colorize Notification** may have little or no visible effect. **RUNTIME VERIFICATION REQUIRED** per Android version and device.
+
+- **Notification Colors:** “Adjust if notification text/icons are not visible due to the non-standard colors”. The options are Auto, Black and White.
+- **Colorize Notification** (on by default): “Match notification colors and background to the track album art image”.
+
+## Behaviour
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Navigate to the List | `status_lib` | Switch | Off | — | — |
+| Show Previous Track Action (<<) | `notify_prefer_nav` | Switch | Off | — | — |
+| Notification Priority | `notify_prio` | List | Not declared | Max = `2`; High = `1`; Default = `0`; Low = `-1`; Min = `-2` | — |
+
+*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
+
+
+- **Navigate to the List:** “Notification navigates to the current list on touch”.
+- **Show Previous Track Action (<<):** “<< is shown instead of close action (x) in the small notification”.
+- **Notification Priority:** “Defines Poweramp notification position”. Options run from Max (`2`) through High, Default and Low to Min (`-2`). No default is declared. **GENERAL PRINCIPLE:** since Android 8, notification ordering is largely governed by notification channels and, for media, by the system media controls, so this option's effect is version-dependent (**RUNTIME VERIFICATION REQUIRED**).
+
+## Keeping the notification and service
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Keep Notification | `keep_notification` | Switch | Not declared | — | — |
+| Keep Inactive Media Notification | `notify_resume` | Switch | Not declared | — | — |
+| Keep Service | `keep_service` | Switch | Not declared | — | — |
+| Remove Notification on Disconnection | `no_keep_notif_on_dscn` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md).*
+
+
+- **Keep Notification:** “Notification stays even if Poweramp paused in its UI, when playback auto-ends, etc”.
+- **Keep Inactive Media Notification:** a firmware-dependent media suggestion may permit resuming the player while it is inactive. Its hint: “Media Notification for an inactive player has only the play button” an inactive notification may persist after pausing, and changing the setting may require a restart.
+- **Keep Service:** “Poweramp player service won't be unloaded when in idle” “On Android 8+ this option works reliable only with the active notification”.
+- **Remove Notification on Disconnection:** “Notification is removed on Headset/BT disconnection if player is paused” “This option may temporarily keep Poweramp idle service if required”.
+
+These options trade convenience against clutter and battery. Their background-operation role is discussed in [Chapter 34 — Background Operation and Compatibility](34%20Background%20Operation%20and%20Compatibility.md).
+
+## Media action buttons
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Button 1 | `notify_action1` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 2 | `notify_action2` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 3 | `notify_action3` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 4 | `notify_action4` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 5 | `notify_action5` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+| Button 6 | `notify_action6` | List | Not declared | None = `0`; Repeat = `1`; Shuffle = `2`; Close = `3`; Like = `4`; Unlike = `5`; Rating = `6`; -10 = `8`; +10 = `7`; Prev. category = `10`; Next category = `9` | — |
+
+*Source: APK build 1031 settings XML — reference: [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md).*
+
+
+Each button can be set to one of these actions. Stored values are listed because they are **not** in label order:
+
+- **None** — stored value `0`
+- **Repeat** — stored value `1`
+- **Shuffle** — stored value `2`
+- **Close** — stored value `3`: Pause player and remove the notification
+- **Like** — stored value `4`
+- **Unlike** — stored value `5`
+- **Rating** — stored value `6`: Rating is switched between Like/Unlike/None
+- **-10** — stored value `8`
+- **+10** — stored value `7`
+- **Prev. category** — stored value `10`
+- **Next category** — stored value `9`
+
+Buttons 1–2 are grouped under “Notification/Android Auto”, and Buttons 3–6 under “Android Auto/Other”. **RESEARCH SUPPORTED:** the first two appear in the phone notification, and all six are offered to Android Auto and other media controllers that show more actions. No button declares a default.
+
+**GENERAL PRINCIPLE:** in a media notification the play/pause, previous and next controls are standard. Extra actions appear as additional buttons, and how many fit depends on the Android version and on whether the notification is expanded or compact.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, options, stored values, summaries and texts; the button grouping.
+- **RESEARCH SUPPORTED:** which surfaces show Buttons 3–6.
+- **GENERAL PRINCIPLE:** Android media notification and media-control behaviour.
+- **RUNTIME VERIFICATION REQUIRED:** the rendering of each notification type on current Android versions, the defaults of priority and keep options, and the number of buttons shown per surface.
+
+## Related
+
+- [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md) · [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md)
+- [Chapter 31 — Lock Screen](31%20Lock%20Screen.md) · [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md) · [Chapter 34 — Background Operation and Compatibility](34%20Background%20Operation%20and%20Compatibility.md)
+
+---
+
+← [Chapter 29 — Visualization](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 31 — Lock Screen](31%20Lock%20Screen.md) →
+
+
+=== Part 6 - Android Integration/31 Lock Screen.md ===
+
+---
+title: "Lock Screen"
+chapter: 31
+part: "6 — Android Integration"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa"
+  - "lockscreen"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 6 — Android Integration › Chapter 31
+
+# 31. Lock Screen
+
+There are two different lock-screen experiences. The **Android lock screen** shows media controls and album art supplied by Poweramp through Android's media APIs. **GENERAL PRINCIPLE:** on stock Android 11 and later the lock screen shows art inside the media controls rather than as a full-screen background, and device makers differ, so some lock-screen art options may have little visible effect (**RUNTIME VERIFICATION REQUIRED**). The **Poweramp lock screen** is an optional full Poweramp interface shown over the system lock screen. **Settings › Lock Screen** (screen `lockscreen`) configures both.
+
+## Android lock screen
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Album Art | `ics_ls_aa` | Switch | On | — | — |
+| Blur | `ls_aa_blur` | Switch | Off | — | Album Art (`ics_ls_aa`) |
+| Show Default Image | `ls_default_aa` | Switch | Off | — | — |
+| Buttons | `buttons` | Link | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+
+
+- **Album Art** (on by default): album art may appear on the Android lock screen and affect Android Auto, depending on firmware.
+- **Blur** (off by default; depends on Album Art): lock-screen artwork can be blurred; some devices hide the background, and watches or other media apps may be affected.
+- **Show Default Image:** a skin-defined placeholder may be sent to watches or Android media clients when a track has no artwork.
+- **Buttons** opens the media action buttons ([Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md)).
+
+Related, on the Album Art screen: **Send High Resolution Album Art** sends high-resolution art to the lock screen, widgets and other media consumers, and “Lock Screen ➔ Blur has priority over this option” ([Chapter 27 — Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)).
+
+## Poweramp lock screen
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Show On Lock Screen | `ls_enable` | Switch | Off | — | — |
+| Shorter Timeout | `ls_force_timeout` | Switch | On | — | Show On Lock Screen (`ls_enable`) |
+| Landscape Layout | `ls_enable_land` | Switch | Off | — | Show On Lock Screen (`ls_enable`) |
+| Direct Unlock | `direct_unlock` | Switch | Off | — | Show On Lock Screen (`ls_enable`) |
+| Open App Settings <sup>non-persistent</sup> | `ls_app_settings` | Action | — | — | Show On Lock Screen (`ls_enable`) |
+
+*Source: APK build 1031 settings XML — reference: [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+
+
+- **Show On Lock Screen** (off by default): the player can overlay the system lock screen during playback, but sensitive actions invoke the device lock screen.
+- **Shorter Timeout** (on by default): “Apply shorter screen timeout when Poweramp is on lock screen”.
+- **Landscape Layout:** “Enable rotation to landscape layout”.
+- **Direct Unlock:** “Unlock directly to home screen (if possible) instead of Android lockscreen”.
+- **Open App Settings** opens Android's settings page for Poweramp. **RESEARCH SUPPORTED** (not verified): this is presumably for granting the permissions an over-lock-screen display needs on some devices.
+
+**GENERAL PRINCIPLE:** recent Android versions restrict apps that start activities from the background, and several device makers add their own lock-screen or overlay permissions. **RUNTIME VERIFICATION REQUIRED** for your device. If the Poweramp lock screen doesn't appear, check the app's permissions (Open App Settings) and any vendor lock-screen restrictions.
+
+## Choosing
+
+| Goal | Settings |
+|---|---|
+| Standard system media controls with cover | Album Art on; Poweramp lock screen off |
+| Privacy (no cover on the lock screen) | Album Art off, or Blur on |
+| Smartwatch or other device always gets a cover | Album Art on, Blur off, Show Default Image on, and **Always Send Album Art** ([Chapter 27](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)) |
+| Full player over the lock screen, e.g. in a car dock | Show On Lock Screen on; Landscape Layout as needed |
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, defaults, dependencies and quoted texts, including the priority note.
+- **GENERAL PRINCIPLE:** lock-screen display permissions.
+- **RUNTIME VERIFICATION REQUIRED:** system lock-screen rendering per Android version and vendor, permissions required for the Poweramp lock screen, and Direct Unlock behaviour with secure lock methods.
+
+## Related
+
+- [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md)
+- [Chapter 27 — Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md) · [Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md) · [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md)
+
+---
+
+← [Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md) →
+
+
+=== Part 6 - Android Integration/32 Android Auto and Connected Apps.md ===
+
+---
+title: "Android Auto and Connected Apps"
+chapter: 32
+part: "6 — Android Integration"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa"
+  - "headset"
+  - "lockscreen"
+  - "misc"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 6 — Android Integration › Chapter 32
+
+# 32. Android Auto and Connected Apps
+
+Poweramp publishes its playback state, artwork and library to other devices and apps through Android's media session and media-browser interfaces. Android Auto, smartwatches (Wear OS), car head units over Bluetooth, and media-control apps all use them. This chapter collects the settings that shape that integration. They are spread over the Misc, Album Art, Lock Screen, Buttons and Headset screens.
+
+## Android Auto browsing
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Grid View for Categories | `mb_a_grid` | Switch | Not declared | — | — |
+| Images for Categories | `mb_a_aa_cats` | Switch | On | — | — |
+| Album Art for Tracks | `mb_a_aa_tracks` | Switch | On | — | — |
+| Buttons | `buttons` | Link | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Grid View for Categories:** Android Auto categories can use grids, and an already open category may need reopening.
+- **Images for Categories** (on by default): “If enabled, album art and other relevant images are shown for categories”.
+- **Album Art for Tracks** (on by default): “If enabled, album art is shown for track entries”.
+- **Buttons** opens the media action buttons. Buttons 3–6 are grouped “Android Auto/Other” ([Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md)).
+
+## Now Playing list for connected devices
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Now Playing List For Connected Devices/Apps | `send_mediasession_q` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+connected media clients can request a Now Playing list or queue, which Poweramp may enable automatically. Poweramp turns this on by itself when a device or app requests the list. Turning it off may hide the queue view on a watch or in Android Auto until the next request.
+
+## Artwork for cars, watches and other apps
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| API Compatibility <sup>Experiment</sup> | `aa_no_ashmem` | Switch | Off | — | — |
+| Album Art | `ics_ls_aa` | Switch | On | — | — |
+| Always Send Album Art | `aa_always` | Switch | Off | — | — |
+| Show Default Image | `ls_default_aa` | Switch | Off | — | — |
+| Send High Resolution Album Art | `aa_hi_res_for_apis` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md), [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md).*
+
+
+| Problem | Setting | APK text |
+|---|---|---|
+| No covers in Android Auto or third-party apps | API Compatibility (*Experiment*) | “Change if album art is not visible in Android Auto/3rd party apps” |
+| Android Auto covers missing | Lock screen **Album Art** | “This option may also affect Android Auto covers” |
+| Watch loses cover when the phone screen is off | Always Send Album Art | “For smartwatches/other devices which should always receive album art, even when screen is off” |
+| Watch shows nothing for tracks without art | Show Default Image | a skin-defined placeholder may be sent to watches or Android media clients when a track has no artwork |
+| Low-resolution covers on the lock screen, widgets and other media consumers | Send High Resolution Album Art | “Lock Screen ➔ Blur has priority over this option” |
+
+## Car head units over Bluetooth
+
+Head units vary widely in the commands they send. These options, covered in [Chapter 17 — Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), exist mainly for cars:
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Strict Resume/Pause/Stop | `follow_pl_exact` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| Ignore Bluetooth Commands | `ignore_bt_sec` | Slider | Not declared | 0 sec to 20 sec, step not declared (labels “0” … “20”) | — |
+| Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md).*
+
+
+Use **Last Processed Commands** (Headset/Bluetooth) to see what the car sends before you change anything. That screen is outside the extracted evidence, so its exact content is **RUNTIME VERIFICATION REQUIRED**.
+
+## What happens in Android Auto itself
+
+**GENERAL PRINCIPLE.** Android Auto renders its own interface from the media browser tree and the media session. Layout, how many items fit, and driver-distraction limits are set by Android Auto, not by Poweramp. Poweramp's options decide what it *offers*: grid or list presentation, images, the queue, and custom actions.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, defaults and quoted texts, including the Android Auto references in the lock-screen and album-art texts.
+- **GENERAL PRINCIPLE:** media browser and session architecture.
+- **RUNTIME VERIFICATION REQUIRED:** how the Android Auto category tree is structured, which custom actions Android Auto shows, the default of Grid View and of the Now Playing list, and Wear OS behaviour.
+
+## Related
+
+- [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) · [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md) · [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md) · [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md)
+- [Chapter 17 — Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md) · [Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md) · [Chapter 31 — Lock Screen](31%20Lock%20Screen.md)
+
+---
+
+← [Chapter 31 — Lock Screen](31%20Lock%20Screen.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 33 — Scrobbling and App Integration](33%20Scrobbling%20and%20App%20Integration.md) →
+
+
+=== Part 6 - Android Integration/33 Scrobbling and App Integration.md ===
+
+---
+title: "Scrobbling and App Integration"
+chapter: 33
+part: "6 — Android Integration"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_equ"
+  - "general"
+  - "library"
+  - "library_scanner"
+  - "misc"
+  - "singlepane"
+  - "ui_lyrics"
+  - "ui_theme"
+  - "vis"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 6 — Android Integration › Chapter 33
+
+# 33. Scrobbling and App Integration
+
+Poweramp exchanges information with other apps in several ways: it scrobbles plays to listening-history services, broadcasts track changes, provides artwork and state through its API, accepts a configurable shutdown broadcast, loads third-party skins and visualization presets, scans third-party track providers, hands lyrics searches to other apps, and exports presets to Poweramp Equalizer. This chapter brings together the integration points declared in build 1031; media buttons and the Now Playing list are covered in Chapters 30 and 32.
+
+## Scrobbling
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Scrobble via Official Last.fm app | `scrobble_to_last_fm` | Switch | Off | — | — |
+| Scrobble via Simple Scrobbler | `scrobble_to_simple_last_fm` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Scrobble via Official Last.fm app:** “Scrobble via Last.fm app”.
+- **Scrobble via Simple Scrobbler:** “Scrobble to Last.fm/Libre.fm via Simple Scrobbler (previously Simple Last.fm)”.
+
+Both are off by default, and each needs the named app to be installed and signed in. **GENERAL PRINCIPLE:** many other scrobbling apps work without these switches, through one of two mechanisms. Apps that read the Android media session need notification-listener (notification access) permission. Apps that listen for the “metachanged” broadcast need **Metachanged Intent** (below) to be on, and on Android 8 and later they must register for it while running. Check which mechanism your scrobbler uses.
+
+**Count As Played** (Library) sets when a track counts as played in Poweramp's own statistics ([Chapter 18 — Music Folders, Scanning and Tags](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)). The scrobbling apps apply their own thresholds.
+
+## Broadcasts and API
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Metachanged Intent | `send_metachanged` | Switch | On | — | — |
+| Send Album Art for old API | `send_old_api_aa` | Switch | Off | — | — |
+| Shutdown Intent | `shutdown_intent` | Text field | Empty (declared) | Free text | — |
+
+*Source: APK build 1031 settings XML — reference: [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Metachanged Intent** (on by default): “For external apps”. **GENERAL PRINCIPLE:** “metachanged” broadcasts are a de facto convention that dates back to the old AOSP Music app. They are not a formal platform API. Scrobblers and automation tools use them to learn the current track.
+- **Send Album Art for old API:** the older version-2 API artwork option supports clients not yet using the newer, higher-resolution API. The text confirms that a Poweramp API exists in an old (v2) and an updated form.
+- **Shutdown Intent:** “Listen to this shutdown intent and pauses itself/stores state when the intent is received”. Enter the action name of a broadcast that another app or device sends before power-off. **RUNTIME VERIFICATION REQUIRED:** which head units or tools send such a broadcast. It only helps if the broadcast arrives before power is lost; an abrupt power cut sends nothing.
+
+## Extensions that Poweramp loads
+
+| Integration | Setting or entry | Chapter |
+|---|---|---|
+| Third-party skins | 3rd Party Skins list (`theme_list_3rdparty`) | [Chapter 25](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| Third-party visualization presets | 3rd Party Presets category (`list_3rdparty`) | [Chapter 29](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md) |
+| Third-party track providers | **Scan Providers**: “Automatically scan 3rd party track provider plugins on startup” | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| Lyrics apps | **Preferred Lyrics App**, **Lyrics Item In The Track Menu** | [Chapter 28](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| Custom decoder library | **Load custom .so library** (*Experiment*) | [Chapter 34](34%20Background%20Operation%20and%20Compatibility.md) |
+| Addons | the **Addons** category on About (`addons`), declared empty and filled at runtime | [Chapter 37](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+
+## Poweramp Equalizer
+
+- **Export Presets to the Poweramp Equalizer app**: “Export all equalizer presets directly to the Poweramp Equalizer app” ([Chapter 04 — Equalizer and Tone Controls](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)).
+- **Equalizer for Spotify and YouTube Music** opens the Poweramp Equalizer app's store page.
+
+The two apps are configured separately. How the export behaves (copy or synchronization, conflict handling) is **RUNTIME VERIFICATION REQUIRED**.
+
+## Media session clients
+
+Android Auto, smartwatches and media-control apps use the media session and media browser. Their options are in [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md).
+
+## Evidence and limitations
+
+- **APK VERIFIED:** every key and quoted text, including the API v2 reference and the empty Addons category.
+- **GENERAL PRINCIPLE:** the metachanged convention, shutdown broadcasts, scrobbler behaviour.
+- **RUNTIME VERIFICATION REQUIRED:** the broadcast action names and extras, the API surface, which provider plugins exist, Addons contents, and scrobble timing.
+
+## Related
+
+- [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) · [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md)
+- [Chapter 28 — Lyrics](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) · [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md) · [Chapter 34 — Background Operation and Compatibility](34%20Background%20Operation%20and%20Compatibility.md)
+
+---
+
+← [Chapter 32 — Android Auto and Connected Apps](32%20Android%20Auto%20and%20Connected%20Apps.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 34 — Background Operation and Compatibility](34%20Background%20Operation%20and%20Compatibility.md) →
+
+
+=== Part 6 - Android Integration/34 Background Operation and Compatibility.md ===
+
+---
+title: "Background Operation and Compatibility"
+chapter: 34
+part: "6 — Android Integration"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_dvc"
+  - "audio_output_device_opts"
+  - "audio_outputs_tweaks"
+  - "audio_tweaks"
+  - "library"
+  - "misc"
+  - "singlepane"
+  - "ui_notify"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 6 — Android Integration › Chapter 34
+
+# 34. Background Operation and Compatibility
+
+Android aggressively limits background apps to save battery, and device makers often go further. A music player has to keep playing with the screen off, survive memory pressure, and come back reliably. Build 1031 contains several settings that help with this, plus a set of experimental and compatibility switches for particular devices and Android versions. This chapter puts them in a sensible order: system settings first, Poweramp workarounds second.
+
+## Step 1: let Android run Poweramp in the background
+
+**GENERAL PRINCIPLE.** Before you use any workaround, allow background activity for Poweramp in Android's battery settings (named “Unrestricted” or “Don't optimise” on many devices) and exempt it from any vendor battery manager. Poweramp's own APK text recommends exactly this, preferring it over the silence workaround below.
+
+The main Settings menu can show two runtime warnings, `manage_app_warn` and `perm_warn`, whose text is generated by the app. **RESEARCH SUPPORTED:** these presumably flag background-management and permission problems respectively.
+
+## Step 2: keep-alive options
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Keep Service | `keep_service` | Switch | Not declared | — | — |
+| Keep Notification | `keep_notification` | Switch | Not declared | — | — |
+| Keep Inactive Media Notification | `notify_resume` | Switch | Not declared | — | — |
+| Use Wakelock | `use_wakelock` | Switch | Not declared | — | — |
+| Play silence in background <sup>non-persistent</sup> | `play_silence_in_background` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Keep Service:** “Poweramp player service won't be unloaded when in idle” “On Android 8+ this option works reliable only with the active notification”.
+- **Keep Notification:** “Notification stays even if Poweramp paused in its UI, when playback auto-ends, etc”.
+- **Keep Inactive Media Notification:** a firmware-dependent media suggestion may permit resuming the player while it is inactive ([Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md)).
+- **Use Wakelock:** “Check this if audio stops when screen is off”.
+- **Play silence in background** (per output): “Helps keeping player uninterrupted in the background. Increases battery usage” Android's background permissions are preferable to continuous silent playback for keeping the player active.
+
+Apply them in that order and stop when the problem is solved. Each later step costs more battery.
+
+## Audio that stops for other reasons
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Force Audio On Audio Focus Change | `force_audio_on_focus` | Switch | Not declared | — | — |
+| Emulate Media Stream (for Hi-Res output) | `use_stream3_player` | Switch | Off | — | — |
+| Pause on Screen Off <sup>Experiment</sup> | `pause_on_screen_off` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md), [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+- **Force Audio On Audio Focus Change:** “Enable this if audio stops after notifications” ([Chapter 16 — Calls, Notifications and Interruptions](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)).
+- **Emulate Media Stream (for Hi-Res output):** “Enable this if volume or other media actions don't work for the lock screen or when screen is off”.
+- **Pause on Screen Off** (*Experiment*, off by default) does the opposite of keeping playback alive. It has no description in the XML. **RUNTIME VERIFICATION REQUIRED.**
+
+## Version- and device-specific switches
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Compensate DVC Volume | `compensate_dvc_vol` | Switch | Off | — | — |
+| File Access Legacy Mode | `file_access_legacy` | Switch | Off | — | — |
+| Migrate Data to Android 10 <sup>non-persistent</sup> | `migrate_data_29` | Information | — | — | — |
+| Apply OP High Framerate <sup>Experiment</sup> | `op_framerate` | Switch | Not declared | — | — |
+| Override Region | `override_region` | Switch | Off | — | — |
+| Load custom .so library <sup>Experiment, non-persistent</sup> | `load_user_so` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md), [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md), [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md).*
+
+
+| Setting | What the APK says | Notes |
+|---|---|---|
+| Compensate DVC Volume | Android 15+ low DVC volume, applied only when detected | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| File Access Legacy Mode | direct file access; “not supported on Android 13+ for the Play app edition” | [Chapter 18](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md) |
+| Migrate Data to Android 10 | title only; runtime action row | relates to the Android 10 storage changes; **RUNTIME VERIFICATION REQUIRED** |
+| Apply OP High Framerate (*Experiment*) | “Force higher display framerate via non-standard APIs. May be required for some devices/firmwares” | “OP” is not expanded in the XML |
+| Override Region | title only, default Off | purpose not declared |
+| Load custom .so library (*Experiment*) | “Try to load custom ffmpeg_neon.so from the path:” | presumably substitutes a user-supplied FFmpeg-based decoder library for the bundled one (inference). **Security:** a native `.so` library runs with Poweramp's permissions; load only a library you built yourself or fully trust |
+
+> [!WARNING]
+> **Experimental and undocumented switches**
+> **Load custom .so library**, **Override Region**, **Apply OP High Framerate** and **Pause on Screen Off** either carry the APK's “Experiment” marker or have no description. Change them only with a specific reason, one at a time, and note the original values first. **Load custom .so library** loads native code into Poweramp: never point it at a library from an untrusted source.
+
+## Shutdown handling
+
+**Shutdown Intent** lets Poweramp pause and save its state when a named broadcast arrives ([Chapter 33 — Scrobbling and App Integration](33%20Scrobbling%20and%20App%20Integration.md)). It helps only where a device or app sends that broadcast before power is lost; an abrupt power cut sends no broadcast.
+
+## Crash reports
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Send Errors To Developer | `send_errors` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+
+
+**Send Errors To Developer** (on by default) means Poweramp offers to email a crash log after a crash ([Chapter 37 — About, Updates and Support](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)).
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, defaults, markers and quoted texts, including the Android version references.
+- **RESEARCH SUPPORTED:** the meaning of the two main-menu warnings.
+- **GENERAL PRINCIPLE:** Android background limits and battery settings.
+- **RUNTIME VERIFICATION REQUIRED:** the defaults of the keep-alive options, the purpose of Override Region and Migrate Data, the OP framerate API, and the custom library path.
+
+## Related
+
+- [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) · [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md) · [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md)
+- [Chapter 16 — Calls, Notifications and Interruptions](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) · [Chapter 30 — Notifications and Media Buttons](30%20Notifications%20and%20Media%20Buttons.md) · [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 33 — Scrobbling and App Integration](33%20Scrobbling%20and%20App%20Integration.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) →
+
+
+=== Part 7 - Maintenance and Support/35 Backup, Restore and Maintenance.md ===
+
+---
+title: "Backup, Restore and Maintenance"
+chapter: 35
+part: "7 — Maintenance and Support"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "aa"
+  - "audio_equ"
+  - "audio_tweaks"
+  - "library"
+  - "library_lists"
+  - "library_playlists"
+  - "singlepane"
+  - "space"
+  - "ui_lyrics"
+  - "vis"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 7 — Maintenance and Support › Chapter 35
+
+# 35. Backup, Restore and Maintenance
+
+“Restore” means four different things in Poweramp, and mixing them up is the most common way to lose a working configuration. This chapter separates them: **backing up and restoring your configuration**, **Restore Defaults (reset scope unverified)**, **dedicated resets and destructive maintenance actions**, and **restoring purchases**. The last is a licensing matter and is covered in [Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md). The chapter ends with a maintenance routine and a safe-change protocol.
+
+## Four kinds of “restore”
+
+| Operation | What it affects | Where | Reversible? |
+|---|---|---|---|
+| **Export / Import Settings/Data** | your configuration (scope not verified, see below) | Settings › Other | only for whatever the export actually contains; Import may overwrite current settings |
+| **Restore Defaults** | reset scope unverified (RV-002) | the bottom of 31 individual screens (APK-verified placement) | only through a prior export that covers those settings, or your own notes |
+| **Dedicated resets and rescans** | specific data: presets, statistics, caches, the tag database | various screens | mostly no |
+| **Restore purchases** | your licence or entitlement with a storefront | Already Purchased? and Feature Packages | does not touch settings or data |
+
+## Backing up: Export and Import
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Export Settings/Data <sup>non-persistent</sup> | `settings_export` | Action | — | — | — |
+| Import Settings/Data <sup>non-persistent</sup> | `settings_import` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md).*
+
+
+These two actions on the main Settings menu provide settings export and import in build 1031; whole-configuration coverage is unverified. **RUNTIME VERIFICATION REQUIRED:** the XML declares no description, so the file format, the location, and whether the export includes equalizer presets, the library database, playlists, ratings, play statistics or per-output settings are not established by the evidence. Treat the export as a settings backup until you have confirmed more on your device.
+
+> [!WARNING]
+> **Import may overwrite your current settings.**
+> Whether Import Settings/Data replaces or merges the current configuration, and whether it restores per-output settings, still need device testing (**RUNTIME VERIFICATION REQUIRED:** RV-056). Before importing, export the *current* state to a separate file so you can go back. An export made on a different build may not restore every setting.
+
+Recommended practice:
+
+1. Export **before** any significant change: a new output setup, a large equalizer rework, or an Android upgrade.
+2. Copy the exported file off the device.
+3. Export playlists separately with **Export Poweramp Playlists** ([Chapter 20 — Playlists and the Queue](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)).
+4. After importing, check a few key settings (output driver, DVC, ReplayGain) before you trust the result.
+
+## Restore Defaults
+
+Thirty-one screens have a **Restore Defaults** action, always the last entry. **APK VERIFIED:** placement on those screens. **RUNTIME VERIFICATION REQUIRED:** the actual reset scope, including whether each action resets only its own screen (RV-002).
+
+| Area | Screens with Restore Defaults |
+|---|---|
+| Audio | [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md) · [ReplayGain Settings](../Appendices/Settings%20Reference/ReplayGain%20Settings.md) · [Audio Focus](../Appendices/Settings%20Reference/Audio%20Focus.md) · [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md) · [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md) · [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) · [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md) |
+| Outputs | [Audio Output Selection](../Appendices/Settings%20Reference/Audio%20Output%20Selection.md) · [Audio Output Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Output%20Advanced%20Tweaks.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) (per output) |
+| Equalizer | [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md) · [Equalizer Band Settings](../Appendices/Settings%20Reference/Equalizer%20Band%20Settings.md) · [Bass and Treble Tone Settings](../Appendices/Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md) |
+| Library | [Music Library Settings](../Appendices/Settings%20Reference/Music%20Library%20Settings.md) · [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md) · [Playlist Settings](../Appendices/Settings%20Reference/Playlist%20Settings.md) · [Playback Queue](../Appendices/Settings%20Reference/Playback%20Queue.md) · [Music Scanner](../Appendices/Settings%20Reference/Music%20Scanner.md) · [Search Settings](../Appendices/Settings%20Reference/Search%20Settings.md) · [Shuffle Settings](../Appendices/Settings%20Reference/Shuffle%20Settings.md) |
+| Interface | [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md) · [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md) · [Lyrics Settings](../Appendices/Settings%20Reference/Lyrics%20Settings.md) · [Notification Settings](../Appendices/Settings%20Reference/Notification%20Settings.md) · [Media Buttons and Actions](../Appendices/Settings%20Reference/Media%20Buttons%20and%20Actions.md) · [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md) · [Album Art Settings](../Appendices/Settings%20Reference/Album%20Art%20Settings.md) · [Background Appearance Settings](../Appendices/Settings%20Reference/Background%20Appearance%20Settings.md) |
+| Other | [Headset and Bluetooth Settings](../Appendices/Settings%20Reference/Headset%20and%20Bluetooth%20Settings.md) · [Lock Screen Settings](../Appendices/Settings%20Reference/Lock%20Screen%20Settings.md) · [Miscellaneous Settings](../Appendices/Settings%20Reference/Miscellaneous%20Settings.md) |
+
+If you consider Restore Defaults when one area is misbehaving, remember that its placement on a screen does not establish its reset scope (RV-002). Record working settings before any reset, including any working per-output driver, rate and quirk settings.
+
+## Dedicated resets and destructive actions
+
+| Action | Key | Effect (APK text) | Risk |
+|---|---|---|---|
+| **Restore Equalizer Presets** | `reset_eq_presets` (two screens) | “Built-in and AutoEq equalizer presets will be restored to defaults” | **high:** customised presets lost |
+| **Restore Reverb Presets** | `reset_reverb_presets` | “Built-in reverb presets will be restored/set to defaults” | medium |
+| **Reset stats** | `reset_stats` | “Reset tracks played times, last played, and related stats” | **high:** history lost |
+| **Full Rescan** | `erase_and_rescan` (two screens) | the action clears the tag-information database and rebuilds library and folder records after storage or system changes | **high until verified:** long rescan; the effect on ratings, play counts, progress and playlist links is not verified (RV-040). Export settings and playlists first; try a normal Rescan first |
+| **Delete Cache** | `clear_aa_cache` (two screens) | “Poweramp images cache will be deleted” | low: images regenerated or re-downloaded |
+| **Full Presets Rescan** | `vis_full_rescan` (two screens) | “Clear scanned presets info and do the full presets rescan” | low |
+| **Reset Negative Status** | `reset_negative_aa_status` | “Clear stored "not-found" status for album/artist images” | none |
+| **Reset the Disabled AutoEq Suggestions** | `_clear_autoeq_known_devices` | “AutoEq preset suggestions will reappear for all devices” | none |
+| **Rescan Lyrics Tags** | `rescan_lyrics_tags` | “Force rescan tracks which may contain lyrics tags, including SYLT” | none |
+| **Delete** (track menu) | `enable_deletion` | “deletes song files (after confirmation)” | **irreversible:** files removed |
+
+Related: **Remove Playlist Entries On Track Deletion** decides whether deleting a track also removes it from playlists ([Chapter 20 — Playlists and the Queue](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)).
+
+## The storage maintenance screen
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Delete Cache <sup>non-persistent</sup> | `clear_aa_cache` | Action | — | — | — |
+| Full Rescan <sup>non-persistent</sup> | `erase_and_rescan` | Action | — | — | — |
+| Full Presets Rescan <sup>non-persistent</sup> | `vis_full_rescan` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Storage and Maintenance](../Appendices/Settings%20Reference/Storage%20and%20Maintenance.md).*
+
+
+The `space` screen groups three space-related actions that also exist on their home screens. No inventoried screen links to it, so how it is opened is not declared. **RUNTIME VERIFICATION REQUIRED.**
+
+## Maintenance routine
+
+| When | Do |
+|---|---|
+| Before changing outputs or EQ, and before Android updates | Export Settings/Data |
+| After adding or reorganising music | Rescan (automatic if Auto-scan is on) |
+| After changing split characters or tag encoding | Rescan; Full Rescan only if lists still look stale, after a backup |
+| After an SD card swap, moving folders, or a major ROM update | Export settings and playlists, then Full Rescan, as the APK advises |
+| Covers missing after you added art | Reset Negative Status, then rescan |
+| Storage tight | Delete Cache (images regenerate on demand) |
+| New visualization presets not showing | Rescan Presets; Full Presets Rescan if needed |
+
+## Safe-change protocol
+
+1. **Baseline:** note the current behaviour, open Audio Info, and export settings ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)).
+2. **One change:** alter one setting only.
+3. **Test:** use the same track, the same output and a safe volume.
+4. **Keep or revert:** revert immediately if the change didn't help. Don't stack unproven changes.
+5. **Escalate gradually:** individual setting → consider Restore Defaults (placement verified on 31 screens; reset scope unverified, RV-002; record working settings first) → Import a known-good export (after exporting the current state to a separate file, because Import may overwrite it; replacement versus merge and per-output restoration remain unverified, RV-056).
+
+## Evidence and limitations
+
+- **APK VERIFIED:** the 31 Restore Defaults locations, all action texts, and the duplicate placements.
+- **RUNTIME VERIFICATION REQUIRED:** the export scope and format, the scope of each Restore Defaults, what Full Rescan preserves, and the entry point of the storage screen.
+
+## Related
+
+- [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md) · [Storage and Maintenance](../Appendices/Settings%20Reference/Storage%20and%20Maintenance.md)
+- [Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md) · [Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md) · [Chapter 38 — Troubleshooting Guide](38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 34 — Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 36 — Purchases and Feature Packages](36%20Purchases%20and%20Feature%20Packages.md) →
+
+
+=== Part 7 - Maintenance and Support/36 Purchases and Feature Packages.md ===
+
+---
+title: "Purchases and Feature Packages"
+chapter: 36
+part: "7 — Maintenance and Support"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "already_purchased"
+  - "buy_methods"
+  - "feature_packages"
+  - "library_lists"
+  - "singlepane"
+  - "support"
+  - "ui"
+  - "ui_player"
+  - "vis"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 7 — Maintenance and Support › Chapter 36
+
+# 36. Purchases and Feature Packages
+
+Poweramp Player is sold through several storefronts. On top of the Full Version it offers optional **Feature Packages** and **Uberpatron badges**. Build 1031 declares purchase buttons, restore options for each storefront, a Feature Packages screen, and three entry points to a Purchase FAQ. This chapter explains them and lists the settings associated with Feature Packages. Prices, trial terms and storefront policies are not part of the settings XML and are not covered.
+
+## Where purchases are offered
+
+| Storefront | Purchase entry | Restore entry |
+|---|---|---|
+| Google Play (in-app purchase) | `buy_play_fv` (main menu and purchase methods) | **In-App Purchases on Google Play** (`restore_purchase`): Full Version in-app purchase, Feature Packages, Uberpatron badges |
+| Google Play (legacy Unlocker app) | — | **Unlocker Purchase on Google Play** (`restore_unlocker`): “only applicable if you previously purchased Poweramp Unlocker app” |
+| RuStore | `buy_rustore_fv` | **RuStore** (`rustore`): Full Version, Uberpatron badges |
+| Huawei AppGallery | `buy_huawei_fv` (main menu) | **Huawei AppGallery** (`huawei`): Full Version, Uberpatron badges |
+| Website | `buy_from_website` (purchase methods) | **Website** (`website`): “only applicable for prior purchase on website” |
+
+**APK VERIFIED:** all rows and their texts. The main-menu purchase entries are marked `removeAsNeeded`. **RUNTIME VERIFICATION REQUIRED:** which rows a given installation shows. That depends on the edition and the purchase state.
+
+## Purchase methods screen
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| (untitled `buy_play_fv`) | `buy_play_fv` | Purchase | — | — | — |
+| (untitled `buy_rustore_fv`) | `buy_rustore_fv` | Purchase | — | — | — |
+| (untitled `buy_from_website`) | `buy_from_website` | Purchase | — | — | — |
+| Already Purchased? | `already_purchased` | Link | — | — | — |
+| Purchase FAQ <sup>non-persistent</sup> | `get_support` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Purchase Methods](../Appendices/Settings%20Reference/Purchase%20Methods.md).*
+
+
+## Restoring a purchase
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| In-App Purchases on Google Play | `restore_purchase` | Purchase restore | — | — | — |
+| Unlocker Purchase on Google Play | `restore_unlocker` | Purchase restore | — | — | — |
+| RuStore | `rustore` | Purchase restore | — | — | — |
+| Huawei AppGallery | `huawei` | Purchase restore | — | — | — |
+| Website | `website` | Purchase restore | — | — | — |
+| Purchase FAQ <sup>non-persistent</sup> | `get_support` | Information | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Purchase Restoration](../Appendices/Settings%20Reference/Purchase%20Restoration.md).*
+
+
+How to choose the right row:
+
+1. **Bought inside Poweramp from Google Play** (Full Version, a Feature Package, or badges) → **In-App Purchases on Google Play**. Use the same Google account as for the purchase.
+2. **Bought the separate “Poweramp Unlocker” app** years ago → **Unlocker Purchase on Google Play**.
+3. **Bought on RuStore or Huawei AppGallery** → the matching row, signed in to that store.
+4. **Bought on the website** → **Website**.
+
+Restoring a purchase re-validates a licence. It does not restore settings, presets or the library. For those, see [Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md).
+
+## Feature Packages
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| (untitled `fp1`) | `fp1` | Purchase | — | — | — |
+| (untitled `isPriceReduced`) | `isPriceReduced` | Information | — | — | — |
+| (untitled `move_fp1_to_about`) | `move_fp1_to_about` | Switch | Off | — | — |
+| Buy Uberpatron Badges | `buy_uber_badges` | Purchase | — | — | — |
+| (untitled `uber_level`) | `uber_level` | Status | — | — | — |
+| Restore Purchases | `restore_purchase` | Purchase restore | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Feature Packages](../Appendices/Settings%20Reference/Feature%20Packages.md).*
+
+
+- `fp1` is the single Feature Package purchase control declared in build 1031. What it contains, and its price, are storefront data.
+- A price note reads: “a discounted, minimal price, if you recently purchased Full Version”.
+- **Hide Feature Packages from the Settings top** (`move_fp1_to_about`, off by default) hides the Feature Packages entry at the top of Settings. **RESEARCH SUPPORTED:** the key name says it moves the entry to About, and the About screen does declare its own Feature Packages entry ([Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md)).
+- **Buy Uberpatron Badges** and the Uberpatron level row (`uber_level`, also shown on About) concern supporter badges. No setting in the XML depends on them.
+
+### Settings marked as Feature Pack options
+
+Nine settings carry `app:featurePack="1"`:
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Hide Unknown Artist <sup>Feature Pack</sup> | `hide_unknown_artist` | Switch | Off | — | Hide Unknown Album (`hide_unknown_album`) |
+| Animations <sup>Feature Pack</sup> | `anim_speed` | List | `false` (does not match any declared value) | Disabled = `0`; Fast = `2`; Default = `1` | — |
+| Edit Player Screen Buttons <sup>Feature Pack</sup> | `edit_player_screen_buttons` | Link | — | — | — |
+| Prefer No Gap <sup>Feature Pack</sup> | `sub_aa_buttons_no_gap` | Switch | Not declared | — | — |
+| Do Not Edit On Long Press <sup>Feature Pack</sup> | `sub_aa_buttons_no_lp_edit` | Switch | Not declared | — | — |
+| Menu Button Long Press <sup>Feature Pack</sup> | `menu_button_long_press` | List | Not declared | Disabled; Delete; Add to Playlist; Info/Tags; Album Art; Artist; Album; Folder; Genre; Share; Like; Unlike (positional†) | Menu Button (`hide_menu`) |
+| Line2 Press <sup>Feature Pack</sup> | `line2_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+| Line2 Long Press <sup>Feature Pack</sup> | `line2_long_click` | List | Not declared | Disabled = `0`; Artist = `1`; Album = `2`; Folder = `3`; Genre = `4` | — |
+| Hide System Bars For Full Screen <sup>Feature Pack</sup> | `vis_fs_hide_bars` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Library Lists](../Appendices/Settings%20Reference/Library%20Lists.md), [Look and Feel](../Appendices/Settings%20Reference/Look%20and%20Feel.md), [Player Screen](../Appendices/Settings%20Reference/Player%20Screen.md), [Visualization Settings](../Appendices/Settings%20Reference/Visualization%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**RUNTIME VERIFICATION REQUIRED:** whether these settings are locked, hidden or merely badged without the pack. The attribute marks the association. It does not show the enforcement.
+
+## The Purchase FAQ appears three times
+
+The Purchase FAQ is declared three times, but it appears to be one destination reachable from three places:
+
+| Entry | Screen | Key |
+|---|---|---|
+| Purchase FAQ | purchase methods (`buy_methods`), category “Get Support” | `get_support` |
+| Purchase FAQ | Already Purchased? (`already_purchased`) | `get_support` |
+| Purchase FAQ | Get Support (`support`) | `purchase_faq` |
+
+**RESEARCH SUPPORTED:** all three lead to the same FAQ. The title is identical, but the targets are not declared in the XML.
+
+## Common purchase problems
+
+| Symptom | Check |
+|---|---|
+| Full Version not recognised after reinstalling | Restore on the row for the store you bought from, signed in to the same account |
+| Bought the old Unlocker app | Use the Unlocker row, not In-App Purchases |
+| Feature Pack options still unavailable | Feature Packages › Restore Purchases |
+| Purchase made on the website | Website row |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** every purchase and restore entry, its line texts, the Feature Pack markers, and the three Purchase FAQ declarations.
+- **RESEARCH SUPPORTED:** that the three FAQ entries share one destination.
+- **RUNTIME VERIFICATION REQUIRED:** visibility per edition, Feature Pack contents and enforcement, prices and trial terms.
+
+## Related
+
+- [Purchase Methods](../Appendices/Settings%20Reference/Purchase%20Methods.md) · [Purchase Restoration](../Appendices/Settings%20Reference/Purchase%20Restoration.md) · [Feature Packages](../Appendices/Settings%20Reference/Feature%20Packages.md)
+- [Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md) · [Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md)
+
+---
+
+← [Chapter 35 — Backup, Restore and Maintenance](35%20Backup,%20Restore%20and%20Maintenance.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 37 — About, Updates and Support](37%20About,%20Updates%20and%20Support.md) →
+
+
+=== Part 7 - Maintenance and Support/37 About, Updates and Support.md ===
+
+---
+title: "About, Updates and Support"
+chapter: 37
+part: "7 — Maintenance and Support"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "general"
+  - "singlepane"
+  - "support"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 7 — Maintenance and Support › Chapter 37
+
+# 37. About, Updates and Support
+
+This chapter covers the **About** screen (version, updates, links, translations, licences), the **Get Support** screen, crash reporting, and the diagnostic tools to use before you ask for help. It also explains what to include in a support request so that it can be acted on.
+
+## About
+
+**Settings › About** (screen `general`).
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Version/Changelog | `about_version` | Action | — | — | — |
+| (untitled `uber_level`) | `uber_level` | Status | — | — | — |
+| Feature Packages | `feature_packages` | Link | — | — | — |
+| Visit Website | `visit_site_about` | Link | — | — | — |
+| Translations | `translations` | Link | — | — | — |
+| Open Source Licenses | `oss` | Action | — | — | — |
+| Privacy Policy | `privacy` | Link | — | — | — |
+| Addons | `addons` | Category | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [About Poweramp](../Appendices/Settings%20Reference/About%20Poweramp.md).*
+
+
+- **Version/Changelog** shows the installed version and its change history. Note the version shown there whenever you report a problem; this handbook describes build 1031.

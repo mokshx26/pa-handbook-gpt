@@ -1,0 +1,1509 @@
+
+
+=== 00 Front Matter/00 Cover.md ===
+
+---
+title: "Poweramp Player Technical Handbook"
+document: "Cover"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+version: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+# Poweramp Player Technical Handbook
+
+## v0.1.0-alpha.1 · Documentation baseline: APK build 1031 · Unofficial community alpha
+
+> [!WARNING]
+> **Unofficial community alpha — technical verification ongoing.**
+> This handbook is independently created. It is not affiliated with, endorsed, reviewed or verified by the developer of Poweramp. It documents build 1031 only; newer builds may differ. Settings descriptions derived from the APK do not prove how the app behaves on a given device, and many behaviours have not yet been tested at runtime. Export your settings before you change anything, and lower the volume before you test audio changes.
+
+A technical handbook for Poweramp Player covering audio processing, outputs and devices, the music library, the interface, Android integration, and maintenance. It is written for music enthusiasts, audio engineers, power users and Android enthusiasts.
+
+| Publication data | |
+|---|---|
+| Application | Poweramp Player (Android) |
+| Application build documented | **1031** |
+| Version | v0.1.0-alpha.1 |
+| Status | Unofficial community alpha — technical verification ongoing |
+| Affiliation | None. Not affiliated with or endorsed by the Poweramp developer |
+| Content build date | 21 October 2026 (prepared for alpha release 4 November 2026) |
+| Previous internal versions | 1.0.0 and 1.0.1 publication candidates (not released) |
+| Structure | 7 parts · 38 chapters · 42 settings-reference pages plus index · glossary · key index |
+| Evidence basis | Settings resources extracted from the build 1031 APK: 500 screen/key declarations on 42 screens (452 distinct keys), with string resources resolved during the research phase |
+| Runtime status | Static evidence. Behaviour that depends on the device, Android version or connected hardware is labelled **RUNTIME VERIFICATION REQUIRED** throughout |
+
+## Scope
+
+**Covered.** Every settings screen declared in the Poweramp Player build 1031 resources that the research extracted, explained in chapters and listed exhaustively in the settings reference. This includes audio processing (volume and DVC, equalizer, ReplayGain, transitions, resampling, formats and dither, 64-bit processing, DSD, bit-perfect output), output devices (wired, speaker, USB DAC, Bluetooth, Chromecast), library and playback, interface and visuals, Android integration, purchases and support.
+
+**Not covered.** The separate **Poweramp Equalizer** app, except where Player refers to it. Screens and controls that live outside the settings XML, such as the main Equalizer screen and the Music Folders dialog. Measurements and listening tests. Prices and storefront terms. Behaviour of other Poweramp builds.
+
+**Independence.** This is independent documentation. It is not affiliated with or endorsed by the developer of Poweramp. “Poweramp” is a name and trademark of its owner and is used here only to identify the application being described.
+
+**Third-party text.** This handbook quotes text from the Poweramp Player application. Setting titles, option labels, summaries and hint texts are reproduced verbatim in quotation marks, and the settings-reference appendices contain several hundred such quotations (marked **APK text**). That quoted material belongs to its owner and is not the handbook authors' original work. The application binary and its resource files are not included. The redistribution treatment of these quotations is an open release-review item.
+
+**Scope.** The separate **Poweramp Equalizer** app is outside this handbook's primary scope.
+
+## Start here
+
+- [Quick Start](03%20Quick%20Start.md): a short, safe path through the handbook for new readers.
+- [Master Table of Contents](01%20Master%20Table%20of%20Contents.md)
+- [About This Edition](02%20About%20This%20Edition.md): evidence labels, conventions, and how to read the settings tables.
+- [Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md): the settings map.
+- [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md): symptom-based troubleshooting.
+- [Settings Reference Index](../Appendices/Settings%20Reference/Index.md): the complete declaration reference.
+
+---
+
+[Contents](01%20Master%20Table%20of%20Contents.md) →
+
+
+=== 00 Front Matter/01 Master Table of Contents.md ===
+
+---
+title: "Master Table of Contents"
+document: "Contents"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+[Cover](00%20Cover.md) › Contents
+
+# Master Table of Contents
+
+**Poweramp Player Technical Handbook · v0.1.0-alpha.1 · documentation baseline APK build 1031 · unofficial community alpha**
+
+> [!WARNING]
+> **Unofficial community alpha.**
+> Not affiliated with or endorsed by the Poweramp developer. Documents build 1031 only. Runtime verification is incomplete; see the [Runtime Verification Register](../RUNTIME-VERIFICATION-REGISTER.md).
+
+## Front matter
+
+- [Cover](00%20Cover.md)
+- [About This Edition](02%20About%20This%20Edition.md)
+- [Quick Start](03%20Quick%20Start.md)
+
+## Chapters
+
+### Part 1 — Getting Oriented
+
+1. [How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md)
+2. [The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)
+
+### Part 2 — Sound and Audio Processing
+
+3. [Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+4. [Equalizer and Tone Controls](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+5. [ReplayGain and Loudness Normalization](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md)
+6. [Track Transitions and Gapless Playback](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+7. [Sample Rates and Resampling](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+8. [Bit Depth, Sample Format and Dither](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)
+9. [64-bit Floating-Point Processing](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)
+10. [DSD Playback and Remastering](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+11. [Bit-Perfect Output](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)
+
+### Part 3 — Outputs and Devices
+
+12. [Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+13. [USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+14. [Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+15. [Chromecast Output](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)
+16. [Calls, Notifications and Interruptions](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+17. [Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+
+### Part 4 — Library and Playback
+
+18. [Music Folders, Scanning and Tags](../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md)
+19. [Browsing the Library](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)
+20. [Playlists and the Queue](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)
+21. [Shuffle](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+22. [Search](../Part%204%20-%20Library%20and%20Playback/22%20Search.md)
+23. [Network Streams](../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md)
+24. [Tracker Module Playback](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md)
+
+### Part 5 — Interface and Visuals
+
+25. [Look and Feel](../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md)
+26. [The Player Screen](../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md)
+27. [Album Art and Backgrounds](../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md)
+28. [Lyrics](../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+29. [Visualization](../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md)
+
+### Part 6 — Android Integration
+
+30. [Notifications and Media Buttons](../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md)
+31. [Lock Screen](../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md)
+32. [Android Auto and Connected Apps](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+33. [Scrobbling and App Integration](../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+34. [Background Operation and Compatibility](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+
+### Part 7 — Maintenance and Support
+
+35. [Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+36. [Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+37. [About, Updates and Support](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)
+38. [Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md)
+
+
+## Appendices
+
+- [Settings Reference Index](../Appendices/Settings%20Reference/Index.md): 42 screen reference pages, listed by screen with location and chapters.
+- [Glossary](../Appendices/Glossary.md)
+- [Preference Key Index](../Appendices/Preference%20Key%20Index.md): all 452 keys, A–Z.
+
+## Release documents
+
+- [Release Notes — v0.1.0-alpha.1](../RELEASE-NOTES-v0.1.0-alpha.1.md): known limitations, verification status, how to report errors.
+
+## Verification and change records
+
+- [Runtime Verification Register](../RUNTIME-VERIFICATION-REGISTER.md): open questions that need testing on a device.
+- [Editorial Changelog](../EDITORIAL-CHANGELOG.md): changes in this alpha and, as history, in the 1.0.x candidates, chapter by chapter.
+- [Publication Manifest](../PUBLICATION-MANIFEST.json): every file with size and SHA-256.
+
+The 1.0.x technical validation and publication QA reports are kept in the project's internal records and are not part of this preview.
+
+---
+
+← [Cover](00%20Cover.md) · [About This Edition](02%20About%20This%20Edition.md) →
+
+
+=== 00 Front Matter/02 About This Edition.md ===
+
+---
+title: "About This Edition"
+document: "Front matter"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+[Contents](01%20Master%20Table%20of%20Contents.md) › Front matter
+
+# About This Edition
+
+## Purpose and audience
+
+This handbook explains what each Poweramp Player setting does, why and when it matters, and how the settings interact. It assumes a reader who is comfortable with Android and wants technical depth. Background is given before implementation detail, so newcomers to audio terminology can follow along. The [Glossary](../Appendices/Glossary.md) defines the terms used.
+
+## Evidence hierarchy
+
+Statements in this edition rest on the following sources, in descending order of authority:
+
+1. **APK-extracted resources.** The settings XML of Poweramp Player build 1031: keys, control classes, titles, descriptions, defaults, dependencies, ranges, option lists and link targets, plus string resources resolved during the research.
+2. **Original research analysis** of those resources.
+3. **QA records** from the research project.
+4. **The candidate publication drafts**, used for structure only.
+5. **General technical knowledge**, used to *interpret* the evidence. It is never used to invent application-specific facts.
+
+Where sources disagreed, the directly extracted evidence was preferred. Those corrections were recorded in the project's internal technical validation report, which is not part of this preview; the main ones are summarised in the [Editorial Changelog](../EDITORIAL-CHANGELOG.md).
+
+## Evidence labels
+
+| Label | Meaning |
+|---|---|
+| **APK VERIFIED** | Directly established by the extracted application resources. All settings tables are of this kind. |
+| **RESEARCH SUPPORTED** | An inference drawn from the evidence that goes beyond the literal declaration. Examples: mapping a list's default by option position (marked †), interpreting a key name. Not verified. Qualifiers in parentheses (for example “from the key name only”) say what the inference rests on. |
+| **RUNTIME VERIFICATION REQUIRED** | Depends on the device, Android version, hardware, installed components or user configuration, or is simply not determined by the evidence. |
+| **GENERAL PRINCIPLE** | Background engineering or platform knowledge used to explain a setting. It describes how such things generally work, not a verified Poweramp behaviour. |
+
+Unlabelled sentences that quote or paraphrase an APK description carry the **APK VERIFIED** status of the quoted text.
+
+> [!IMPORTANT]
+> **What “APK VERIFIED” does and does not mean in this alpha.**
+> It means the statement matches the settings resources extracted from build 1031 during the research phase. Those extracted files, the research notes and the APK itself are **not included** in this publication, so readers cannot re-check the label from the published material alone. It also says nothing about runtime behaviour: a declared setting, default or description does not prove what the app does on a particular device. Agreement between the chapters and the generated appendices is internal consistency, not independent verification.
+
+## Reading the settings tables
+
+Every chapter includes generated tables with these columns:
+
+| Column | Meaning |
+|---|---|
+| **Setting** | The in-app title. Untitled entries appear as *(untitled `key`)*. Superscript markers: *Experiment*, *Feature Pack*, *non-persistent*. |
+| **Key** | The internal preference key: the stable identifier, and the way to find an entry in the appendices. |
+| **Type** | Switch, List, Multi-select list, Slider, Knob, Text field, Tag list, Color, Action, Link, Information, Category, and purchase controls. |
+| **Declared default** | The `android:defaultValue` from the XML. *Not declared* means the XML is silent, **not** “Off”. A declared default describes a fresh configuration, not your device's current state. |
+| **Values / range** | Options with their stored values, or a numeric range converted with the declared scale and format. Raw values are kept in back-ticks. |
+| **Depends on** | The parent setting named by the XML `dependency` attribute. |
+
+A dagger (†) marks a list whose stored values are not declared. Its values are inferred from option position (first = `0`). Treat every † value, and every default derived from it, as an **unverified inference**. Build 1031 itself contains lists whose declared values do not follow that pattern: `queue_start` uses `1`/`2`/`3`, `queue_insert_pos` uses `0`/`2`, `cc_button` uses `0`/`1`/`4`/`2`/`3`, and `anim_speed` uses `0`/`2`/`1`. A † default can therefore point at the wrong option. Check the setting on your device before relying on it.
+
+Each table is followed by a link to the matching settings-reference page. That page is generated directly from the extracted catalog and is the authoritative lookup.
+
+## Conventions
+
+- In-app paths are written **Settings › Audio › Audio Outputs**.
+- Setting names are **bold** and keys are `monospaced`.
+- Quotation marks “…” enclose APK text quoted verbatim, including its original spelling and capitalisation.
+- Callouts mark safety notes and working models. In Obsidian they render as coloured boxes; elsewhere they appear as block quotes.
+- Links are relative Markdown links. They work in Obsidian and in standard Markdown viewers. Links target files, not headings, so they remain valid in every viewer.
+
+## What this edition is and is not
+
+- **Is:** a complete, technically grounded reference for the settings declared in build 1031, with practical guidance where the evidence supports it.
+- **Is not:** a record of measurements or listening tests (none were performed), a guide to Poweramp Equalizer, or a description of other builds. Settings in other builds may differ in name, default or presence. Newer Poweramp builds exist; a statement about build 1031 is not automatically wrong for them, but it is not verified for them either.
+- **Is not:** official documentation. It is not affiliated with, endorsed, reviewed or verified by the Poweramp developer.
+
+> [!CAUTION]
+> **Preserve your configuration.** Before you follow any procedure in this handbook, use **Export Settings/Data** and copy the exported file off the device ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)). The export's exact scope is not verified, so also note any per-output settings you rely on. Lower the volume before testing audio changes.
+
+## Provenance
+
+- Source collection: `Poweramp Technical Handbook - STAGING` archive, SHA-256 `293c0c792c8cd1ba90aa270c3ab308983b3278d5c5f1438b1adffdba0f5c1ea8`.
+- The file hashes recorded in the Phase 8J inventory were re-checked against the archive before work began. All 105 recorded files (38 chapters, 24 research files, 43 appendix files) matched.
+- Settings data: `poweramp-player-1031-settings-v2.csv`. It contains 500 declarations in `xml/` and 426 corresponding declarations in `xml-v22/`. Seventy-four declarations are present only in `xml/`. Among the shared declarations, 43 differ only in the `android:singleLineTitle` attribute. Labels come from `poweramp-player-1031-catalog-v3-CANDIDATE.json` and `Phase 3 Resource Resolution.json`.
+- The original archive was not modified. This edition is a new, independent publication.
+- The source archive, the research files and the settings data named above are **not distributed** with this handbook. The hashes are recorded for provenance only.
+
+## Version history
+
+| Version | Date | Notes |
+|---|---|---|
+| 1.0.0 | 2026-10-21 | First full build of the publication candidate from the staging archive. Retained unmodified as a separate archive. |
+| 1.0.1 | 2026-10-21 | Corrected candidate: Bluetooth sample-rate guidance (Ch. 38, with the same claim corrected in Ch. 14); premature publication-date metadata replaced with build and approval-status metadata. Not released. |
+| v0.1.0-alpha.1 | 2026-11-04 (prepared) | First public-alpha preparation of the 1.0.1 content: release identity, data-preservation cautions, evidence-label corrections and technical qualifications from an independent audit. See the [Release Notes](../RELEASE-NOTES-v0.1.0-alpha.1.md). |
+
+The 1.0.x numbers were internal candidate versions. The public version series restarts at `v0.1.0-alpha.1` to reflect alpha maturity.
+
+**Status:** unofficial community alpha — technical verification ongoing. Not affiliated with or endorsed by the Poweramp developer.
+
+---
+
+← [Contents](01%20Master%20Table%20of%20Contents.md) · [Quick Start](03%20Quick%20Start.md) · [Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) →
+
+
+=== 00 Front Matter/03 Quick Start.md ===
+
+---
+title: "Quick Start"
+document: "Front matter"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+[Contents](01%20Master%20Table%20of%20Contents.md) › Front matter
+
+# Quick Start
+
+This page is a short, safe path into the handbook. It does not replace the chapters. Every step links to the chapter that explains it in full, with its evidence labels and limitations.
+
+> [!WARNING]
+> **Unofficial alpha for Poweramp Player build 1031.**
+> Not affiliated with or endorsed by the Poweramp developer. Newer builds may differ. Settings descriptions come from the app's resources and do not prove how your device behaves.
+
+## 1. Before you change anything
+
+1. **Export your settings.** Settings › **Export Settings/Data**, then copy the file off the device. The export's exact scope is not verified, so also write down any per-output settings you rely on ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+2. **Export your playlists** with **Export Poweramp Playlists** ([Chapter 20](../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md)).
+3. **Record a baseline.** Play a known track and open **Audio Info** (Settings › Audio, or long-press the small meta info on the player screen). Note the output, driver, rate and format ([Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)).
+
+> [!CAUTION]
+> **Protect your hearing and your equipment.**
+> Lower the volume of the phone, DAC or amplifier, and take headphones off, before you test volume type, hardware-volume sync, DVC, Bluetooth Absolute Volume, USB DAC or bit-perfect changes. Several of these can jump to full level.
+
+## 2. Find your way
+
+| You want to… | Go to |
+|---|---|
+| Understand how settings are organised (global vs per output) | [Chapter 01](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) |
+| See where each setting acts on the sound | [Chapter 02](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| Understand volume, DVC and headroom | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) |
+| Set up the equalizer sensibly | [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| Use a USB DAC | [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Use Bluetooth headphones or a car | [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 32](../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| Stop playback from being interrupted or killed in the background | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 34](../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| Fix a specific symptom | [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) |
+| Look up one setting | [Settings Reference Index](../Appendices/Settings%20Reference/Index.md) or [Preference Key Index](../Appendices/Preference%20Key%20Index.md) |
+| Look up a term | [Glossary](../Appendices/Glossary.md) |
+
+## 3. Read the labels
+
+Statements carry an evidence label. **APK VERIFIED** means the statement matches the settings resources of build 1031, not that the behaviour was tested. **RESEARCH SUPPORTED** is an interpretation. **GENERAL PRINCIPLE** is background knowledge. **RUNTIME VERIFICATION REQUIRED** means it depends on your device or is not established. A dagger (†) marks a value inferred from option order, which may be wrong. Details: [About This Edition](02%20About%20This%20Edition.md).
+
+## 4. Change one thing at a time
+
+Change one setting, replay the same passage at a safe level, and compare Audio Info. Keep the change only if it helped. If you consider **Restore Defaults** after many changes, its placement on 31 screens is APK verified, but its reset scope is unverified (RV-002); record working settings first. **Import Settings/Data may overwrite existing settings**, so export the current state to a separate file first ([Chapter 35](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+
+## 5. Actions to treat with care
+
+| Action | Why |
+|---|---|
+| **Full Rescan** | Clears the tag database. Its effect on ratings, play counts and progress is not verified. Back up first; try a normal Rescan first |
+| **Import Settings/Data** | May overwrite existing settings; export the current state to a separate file first |
+| **Restore Defaults** | Reset scope is unverified (RV-002); record working settings first |
+| **Import Ratings** (playlists) | Can overwrite current ratings from old playlist files |
+| **Restore Equalizer Presets** | Restores built-in and AutoEq presets to defaults |
+| **Reset stats** | Clears play history |
+| **Load custom .so library** | Loads native code; use only a library you trust completely |
+
+---
+
+← [About This Edition](02%20About%20This%20Edition.md) · [Contents](01%20Master%20Table%20of%20Contents.md) · [Chapter 01 — How Poweramp's Settings Are Organized](../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md) →
+
+
+=== Part 1 - Getting Oriented/01 How Poweramp's Settings Are Organized.md ===
+
+---
+title: "How Poweramp's Settings Are Organized"
+chapter: 1
+part: "1 — Getting Oriented"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_dvc"
+  - "audio_equ"
+  - "audio_focus"
+  - "audio_output_device_opts"
+  - "audio_outputs_tweaks"
+  - "general"
+  - "headset"
+  - "library_lists"
+  - "singlepane"
+  - "support"
+  - "ui"
+  - "vis"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 1 — Getting Oriented › Chapter 01
+
+# 01. How Poweramp's Settings Are Organized
+
+Poweramp Player's configuration is spread over a tree of settings screens. In build 1031 the extracted resources declare **42 screens** holding **500 screen/key declarations** that use **452 distinct preference keys**. Not all of them are settings in the everyday sense. Many are categories, links, actions, or information rows. This chapter maps the tree, explains the two levels at which audio behaviour is configured, and shows how to read the settings entries quoted throughout this handbook.
+
+## The settings tree
+
+The top-level **Settings** menu (screen `singlepane`) opens the major areas. Each entry's in-app summary is quoted from the APK.
+
+| Menu entry | Screen | In-app summary |
+|---|---|---|
+| Look and Feel | `ui` | “Skin, player interface, language, notifications” |
+| Audio | `audio` | “Crossfade, replay gain, volume, output” |
+| Visualization | `vis` | “Faded controls opacity, preset duration” |
+| Background | `aa_bg` | “Blur, details, intensity, saturation” |
+| Album Art | `aa` | “Download, quality, cache cleanup” |
+| Library | `library` | “Rescan, music folders, list, queue options” |
+| Headset/Bluetooth | `headset` | “Pause/resume on connection, headset buttons” |
+| Lock Screen | `lockscreen` | “Poweramp lock screen options” |
+| Misc | `misc` | “Scrobbling, Android Auto, other tweaks” |
+| About | `general` | “Version/changelog, translations info” |
+
+Below these, an **Other** category holds the link to the separate Poweramp Equalizer app (**Equalizer for Spotify and YouTube Music**), **Get Support**, **Export Settings/Data**, **Import Settings/Data** and **Send Errors To Developer**. Purchase-related entries (Full Version purchase buttons, **Feature Packages**, **Already Purchased?**) are declared with a `removeAsNeeded` attribute. **APK VERIFIED:** the attribute is present. **RUNTIME VERIFICATION REQUIRED:** the conditions under which each entry is hidden (for example after a purchase) are not declared.
+
+The full navigation tree, reconstructed from the declared link targets:
+
+- **Settings** (`singlepane`)
+  - **Look and Feel** (`ui`)
+    - Skin (`ui_theme`) · Player Screen (`ui_player`) · Lyrics (`ui_lyrics`) · Icon (`ui_icon`)
+    - Notifications (`ui_notify`) → Buttons (`ui_mediaactions`)
+  - **Audio** (`audio`)
+    - Audio Info (runtime diagnostic page)
+    - Crossfade, Fade, and Gapless (`fade`) · Replay Gain (`rg`) · Audio Focus (`audio_focus`) · Resampler (`audio_resampler`) · Direct Volume Control (`audio_dvc`) · Bit Perfect (`audio_bit_perfect`) · Advanced Tweaks (`audio_tweaks`)
+    - Audio Outputs (`audio_outputs2`)
+      - one button per output category → the per-output options screen (`audio_output_device_opts`)
+      - Advanced Tweaks (`audio_outputs_tweaks`) → Audio Outputs Detection Log
+  - **Visualization** (`vis`) · **Background** (`aa_bg`) · **Album Art** (`aa`)
+  - **Library** (`library`) → Lists · Search · Queue · Playlists · Shuffle · Scanner
+  - **Headset/Bluetooth** (`headset`) → Last Processed Commands; a link to Misc › Volume Keys Long Press
+  - **Lock Screen** (`lockscreen`) → Buttons (`ui_mediaactions`)
+  - **Misc** (`misc`) → Buttons (`ui_mediaactions`, for Android Auto)
+  - **About** (`general`) → Translations; Feature Packages
+  - **Get Support** (`support`) · **Feature Packages** · **Already Purchased?**
+
+Three screens have **no entry point declared** in the settings XML: the Equalizer settings screen (`audio_equ`, with its sub-screens Graphic Equalizer Bands and Tone), the storage maintenance screen (`space`), and the purchase-methods screen (`buy_methods`). They are reached from other parts of the user interface. The equalizer settings are most likely opened from the Equalizer screen itself, but that is **RUNTIME VERIFICATION REQUIRED**. Four link targets point outside the 42 inventoried screens, so their contents are not documented here: `commands_history` (Last Processed Commands), `audio_platform_log` (Audio Outputs Detection Log), a Block Size setting at `settings/peq_equ#peq_blocksize` referenced from the equalizer band settings, and the skin Pro Buttons option at `settings/ui_theme#more_buttons`.
+
+## Global settings and per-output settings
+
+Audio behaviour is configured at two levels, and the distinction explains many "the setting didn't do anything" reports.
+
+1. **Global settings** apply to playback in general. Examples are the switches on the Bit Perfect screen, **Enable Direct Volume Control**, the Audio Focus options, and the Resampler.
+2. **Per-output settings** live on the options screen opened from each category on **Audio Outputs** (Wired Headset/AUX, Speaker, Bluetooth, USB DAC, Chromecast, Other Output Devices). The same 57-entry screen definition serves every category. It holds the output driver, sample rate and format, three-state (Auto/Enable/Disable) versions of the Bit Perfect switches, volume type, USB and Chromecast options, and per-output overrides such as **No DVC**, **No Equ/Tone**, **No Duck** and **Ignore Audio Focus**.
+
+Some APK descriptions state the relationship outright. **Duck Volume** says during brief audio-focus interruptions, playback may be lowered unless an output setting overrides ducking. On the Visualization screen, **Visualization Delay** says “Extra delay for better audio/visualization/lyrics match is set per each Output/Device type”. **RESEARCH SUPPORTED:** a per-output “Auto” value presumably defers to the global switch, and a per-output “Enable/Disable” overrides it. The labels and the parallel structure support this reading, but the XML does not state it. Confirm it with **Audio Info** on the device ([Chapter 02 — The Poweramp Audio Path](02%20The%20Poweramp%20Audio%20Path.md)).
+
+## Kinds of entries
+
+| Entry kind | Count | What it is |
+|---|---:|---|
+| Switch | 184 | On/off preference |
+| List | 61 | Single choice from a list (one is a multi-select list) |
+| Action | 62 | Performs an operation (rescan, export, reset, restore defaults) |
+| Link | 51 | Opens another screen, page or app |
+| Information | 50 | Static or runtime-generated text; many show device status |
+| Slider | 29 | Numeric value on a seek bar |
+| Knob | 10 | Numeric value on a rotary control (gains, cutoff, tone) |
+| Category | 18 | Heading that groups entries |
+| Purchase and restore controls | 15 | Storefront purchase and restore rows |
+| Other | 20 | Buttons, tag lists, text fields, colour picker, skin lists, status rows, warnings |
+
+Only **287 entries** are switches or adjustable values. Of those, **168 declare a default** in the XML. The remaining 119 adjustable entries take their initial value from application code or from the device.
+
+## Reading a settings entry
+
+Every settings table in this handbook, and every appendix entry, uses the same fields.
+
+- **Setting and key.** The title is the in-app label taken from the APK resources. The key is the internal preference name. Keys are stable identifiers and the reliable way to cross-reference a setting.
+- **Declared default.** This is the `android:defaultValue` attribute. *Not declared* means the XML is silent. It does **not** mean Off. Even a declared default only describes a fresh configuration; it says nothing about the value on a device that has been used, restored from backup, or adjusted by the app.
+- **Values and range.** List options are shown with their stored values. Numeric ranges are converted with the declared scale and display format: `no_dvc_gain_mb` stores `-600` and displays “%.1fdB” with scale 100, so its default is −6.0 dB.
+- **Positional values (†).** Some lists declare labels but no values. This handbook then assumes the first label is `0`, the second `1`, and so on. **RESEARCH SUPPORTED** inference; it is marked † wherever it is used.
+- **Depends on.** The Android `dependency` attribute. **GENERAL PRINCIPLE:** in standard Android preferences, a dependent entry is disabled (greyed out) while its parent switch is off. Poweramp uses custom preference classes, so the exact presentation is **RUNTIME VERIFICATION REQUIRED**.
+- **Markers.** *Experiment* (six entries carry an “Experiment” badge), *Feature Pack* (nine entries associated with a paid Feature Package, see [Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)), and *non-persistent* (73 entries declared `android:persistent="false"`, which mostly act on data such as presets rather than storing a simple preference).
+
+## Restore Defaults
+
+Thirty-one screens contain a **Restore Defaults** action. **APK VERIFIED:** placement on those screens. **RUNTIME VERIFICATION REQUIRED:** the actual reset scope, including whether each action resets only the settings on its own screen (RV-002). Three other things are often confused with it, and all three are covered in [Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md):
+
+- **Export/Import Settings/Data** — settings backup and restore; export and restore coverage is unverified, including whether it covers the whole configuration. Import may overwrite current settings (RV-056).
+- **Dedicated resets** — equalizer presets, reverb presets, play statistics, the album-art “not found” status, AutoEq suggestions.
+- **Purchase restoration** — re-validates a licence with a storefront and never touches settings ([Chapter 36 — Purchases and Feature Packages](../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)).
+
+## Settings search and shortcuts
+
+Fifty-one entries carry an `app:skipSearch` attribute and five carry an `app:searchSummary` text. Together these imply a settings search index: the first excludes entries from search results, the second supplies text for them. The research's source-discovery list also names `settings_search` drawable and `merge_settings_search` layout resources. **RESEARCH SUPPORTED** inference from attribute and resource names. A few `skipSearch` values name app editions rather than `true`/`false`: `play,huawei` on **Visit Website**, `play` on **Forum**, and `peq` on **Compensate DVC Volume**. The `peq` token suggests the preference framework is shared with the separate Poweramp Equalizer app. This handbook documents only the declarations extracted from Poweramp Player.
+
+**Settings Shortcuts in Main Menu** on Look and Feel puts up to ten settings shortcuts into the main menu (0 to 10, step not declared). **Library List Options** notes that list options are “also available from Library header menu”.
+
+## Poweramp Player is not Poweramp Equalizer
+
+Poweramp Equalizer is a separate application that applies Poweramp's sound processing to other players. Player build 1031 refers to it twice: the **Equalizer for Spotify and YouTube Music** link, which opens its Google Play page, and **Export Presets to the Poweramp Equalizer app**, which exports Player presets to it. The Player APK evidence does not show how the two apps share settings, DVC state or presets beyond the one-way export action; treat any assumption about that as **RUNTIME VERIFICATION REQUIRED**. Every setting in this handbook belongs to Poweramp Player unless stated otherwise. Poweramp Equalizer is outside this handbook's primary scope.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** screen IDs, keys, titles, descriptions, link targets, declared defaults, dependencies, markers, counts.
+- **RESEARCH SUPPORTED:** the per-output “Auto” relationship, positional list values, the settings-search interpretation, the meaning of the `peq` edition token.
+- **RUNTIME VERIFICATION REQUIRED:** entry points of `audio_equ`, `space` and `buy_methods`; visibility rules for `removeAsNeeded` entries; the scope of each Restore Defaults; the presentation of dependent entries.
+
+## Related
+
+- [Main Settings Menu](../Appendices/Settings%20Reference/Main%20Settings%20Menu.md) — the top-level menu reference.
+- [Settings Reference Index](../Appendices/Settings%20Reference/Index.md) — every screen with its location and chapters.
+- [Chapter 02 — The Poweramp Audio Path](02%20The%20Poweramp%20Audio%20Path.md) — how the audio settings map onto the signal path.
+
+---
+
+← [About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 02 — The Poweramp Audio Path](02%20The%20Poweramp%20Audio%20Path.md) →
+
+
+=== Part 1 - Getting Oriented/02 The Poweramp Audio Path.md ===
+
+---
+title: "The Poweramp Audio Path"
+chapter: 2
+part: "1 — Getting Oriented"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio"
+  - "audio_bit_perfect"
+  - "audio_output_device_opts"
+  - "audio_resampler"
+  - "audio_tweaks"
+  - "singlepane"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 1 — Getting Oriented › Chapter 02
+
+# 02. The Poweramp Audio Path
+
+This chapter is a map, not a manual. It follows a track from the file to the loudspeaker, names the Poweramp settings that act at each stage, and points to the chapter that covers each one. It also introduces **Audio Info**, the one tool you need to confirm what the player is actually doing.
+
+## The path at a glance
+
+```text
+ File or network stream
+   │  Decoding ........ built-in decoders · tracker decoder (Ch. 24) · optional custom
+   │                    ffmpeg_neon.so (Experiment, Ch. 34)
+   ▼
+ Level ................ ReplayGain and its preamps (Ch. 5)
+   ▼
+ Tone and EQ .......... Equalizer, Bass/Treble, gain smoothing (Ch. 4)
+   ▼
+ Volume ............... DVC (Poweramp-side volume) or system/hardware volume;
+   │                    preamp reduction when DVC is not active (Ch. 3)
+   ▼
+ Transitions .......... crossfade, fades, gapless preload, inserted silence (Ch. 6)
+   ▼
+ Rate and format ...... resampler and dither (Ch. 7–8) · 64-bit pipeline (Ch. 9)
+   │                    · DSD remastering / native DSD (Ch. 10)
+   ▼
+ Output driver ........ chosen per output category (Ch. 12)
+   ▼
+ Android audio system .. mixer, system effects (MusicFX, Dolby), Bluetooth stack
+   ▼                     — or a direct USB DAC path where the driver provides one
+ DAC · Bluetooth codec · Chromecast receiver  →  amplifier  →  headphones or speakers
+```
+
+**GENERAL PRINCIPLE** with **APK VERIFIED** labels. The stage names and the settings attached to them come from the APK. The order of the inner stages, especially where ReplayGain, EQ and transitions sit relative to one another, is a conventional player design and is **not declared** by the settings XML. Two APK descriptions do fix the end points. The 64-bit pipeline is described as running “from decoder to the output”, and Perfect Bit Perfect as a direct decoder-to-output route can send DSD tracks without EQ, other DSP, or software volume.
+
+## The Audio hub
+
+**Settings › Audio** (screen `audio`) links to every audio sub-screen.
+
+| Entry | In-app summary | Covered in |
+|---|---|---|
+| **Audio Info** | the Audio Info view reports processing details and can be opened by holding the small track-information display on the Player or Equalizer screen | this chapter |
+| **Crossfade, Fade, and Gapless** | “Crossfade options, fade type and length, gapless” | [Chapter 06](../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md) |
+| **Replay Gain (RG)** | “Enable RG, set source, preamp values” | [Chapter 05](../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| **Audio Focus** | “Pause/Resume/Duck volume on calls/notifications/start” | [Chapter 16](../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| **Resampler** | “Resampling/dither settings” | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| **Direct Volume Control (DVC)** | “DVC options, DVC for Bluetooth” | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md) |
+| **Audio Outputs** | “Wired Headset, Bluetooth, USB, Chromecast, and other outputs” | [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)–[Chapter 15](../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md) |
+| **Bit Perfect** | “64-bit audio pipeline, Perfect Bit Perfect” | [Chapter 09](../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)–[Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| **Advanced Tweaks** | “Volume levels, MusicFX, equalizer/reverb presets reset” | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 24](../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md) |
+
+The equalizer settings screen is not on this hub. See [Chapter 04 — Equalizer and Tone Controls](../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md).
+
+## Audio Info: verify instead of assuming
+
+**Audio Info** is a runtime page, so its content does not appear in the XML. Its declared summary says it holds detailed information about the audio processing and can also be opened by **long-pressing the small meta info on the Main (Player) and Equalizer screens**. **APK VERIFIED:** existence and access method. **RUNTIME VERIFICATION REQUIRED:** the exact fields shown on a given build and device.
+
+Use it whenever a chapter of this handbook says that behaviour depends on the device. The settings tell you what Poweramp has been *asked* to do. Audio Info is where the app reports what it is *doing*.
+
+## Where the system can change your signal
+
+Several APK texts warn that something outside Poweramp's own settings can override them. These are among the most practically useful declarations in the build:
+
+| Warning (APK text) | Where it appears | Consequence |
+|---|---|---|
+| “On your device, DVC may force standard definition audio (48 kHz/16 bit)” | per-output options | On affected devices DVC and high-resolution output exclude each other. See [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md). |
+| “Global sound effects, like Dolby, may force standard definition audio (48 kHz/16 bit)” | per-output options | System-wide effects can cap the output format whatever Poweramp is set to. |
+| many Android phones use 48-kHz-family Bluetooth rates, so requesting another codec rate can add resampling; this option chiefly targets dedicated audio players codec parameters can arrive too late, cause mid-track reconfiguration, or fail to arrive | per-output options (Bluetooth) | A 44.1 kHz codec setting on a phone can cause extra resampling. See [Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md). |
+| “Disable Direct Volume Control (DVC) for this output/device” “Disabling DVC may be required for Hi-Res and other advanced output options to work” | per-output options | Advanced output modes may need DVC switched off for that output. |
+| “Output driver can override this setting” | Resampler | The chosen dither may not be the dither actually used. |
+
+**Android MusicFX** is the system audio-effects panel. Poweramp can expose a button for it with **MusicFX** (Off by default). MusicFX is a separate effect chain, not Poweramp's equalizer. Keep it in mind whenever you measure or compare.
+
+## Processing modes compared
+
+The settings combine into four broad operating modes. Detail and caveats are in the linked chapters.
+
+| Mode | How it is reached | What changes | Chapter |
+|---|---|---|---|
+| Normal DSP playback | default configuration | EQ, tone, ReplayGain, fades and DVC volume available; output at the driver's configured rate | [Chapter 03](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)–[Chapter 08](../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| Hi-Res output | per-output driver, sample rate and format; DVC possibly disabled for that output | rate and format follow the configuration or the track; DVC may be unavailable on some devices | [Chapter 07](../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 12](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) |
+| Perfect Bit Perfect | global switch or per-output Enable | “No Equalizer, no DSP, no software volume control”; DSD output for DSD tracks | [Chapter 11](../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| DSD Remastering | global switch or per-output Enable | PCM converted to DSD at a target DSD rate; overrides Sample Rate and Allowed Sample Rates | [Chapter 10](../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md) |
+
+## Establishing a baseline before you change anything
+
+Before you troubleshoot or tune, record the current state so every change can be undone and judged against a reference:
+
+1. Note the device, the Android version and Poweramp's version ([Chapter 37 — About, Updates and Support](../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md)).
+2. Play a known track and open **Audio Info**. Record the source format, output category, driver, output sample rate and format, and which processing stages it reports as active.
+3. Record the per-output settings for the output in use (**Settings › Audio › Audio Outputs**, then the category).
+4. Export settings with **Export Settings/Data** ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+5. Change **one** setting, replay the same passage at a safe level, and compare Audio Info again.
+
+> [!CAUTION]
+> **Hearing and equipment safety**
+> Several settings in this part of the handbook can change output level abruptly: hardware-volume synchronization, DVC switching, Bluetooth Absolute Volume probing, and Perfect Bit Perfect (no software volume). Lower the physical volume of the amplifier, DAC or headphones before you test them.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** hub entries and summaries, Audio Info access, all quoted warnings, the MusicFX option and its default.
+- **GENERAL PRINCIPLE:** the generic structure of a digital playback chain.
+- **RUNTIME VERIFICATION REQUIRED:** the internal ordering of Poweramp's DSP stages, the fields Audio Info shows, and when each system-level override applies on a particular device.
+
+## Related
+
+- [Audio Settings](../Appendices/Settings%20Reference/Audio%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) — output categories and the per-output options screen.
+- [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) — symptom-based troubleshooting built on this map.
+
+---
+
+← [Chapter 01 — How Poweramp's Settings Are Organized](01%20How%20Poweramp's%20Settings%20Are%20Organized.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 03 — Volume Control and DVC](../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md) →
+
+
+=== Part 2 - Sound and Audio Processing/03 Volume Control and DVC.md ===
+
+---
+title: "Volume Control and DVC"
+chapter: 3
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_dvc"
+  - "audio_equ"
+  - "audio_output_device_opts"
+  - "audio_tweaks"
+  - "misc"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 03
+
+# 03. Volume Control and DVC
+
+Volume in Poweramp can be set inside the player's own processing chain (Direct Volume Control, DVC) or left to Android and the connected hardware. Which of the two is active decides how much headroom the equalizer has, whether high-resolution output is possible on some devices, and how Bluetooth headsets behave. This chapter covers DVC and every other volume-related setting in build 1031.
+
+## What DVC is
+
+**Enable Direct Volume Control** is a global switch. **APK VERIFIED:** it defaults to On. The APK never defines DVC in a sentence, but the texts around it describe its role consistently:
+
+- The preamp reduction applies the reduction provides headroom for bass or EQ boosts; setting 0 dB may match other apps' loudness but reduces this protection “Applied only when DVC is disabled for any reason”.
+- **No Headroom Gain Reduction**: “Don't reduce output gain when DVC is disabled. May cause distortion for high equ/tone gains”.
+- **Smooth Equalizer/Tone Gains** (on by default): “Automatically reduce Equalizer/Tone band gains near maximum volume to avoid overloading”.
+- Per output, **No DVC**: “Disable Direct Volume Control (DVC) for this output/device” “Disabling DVC may be required for Hi-Res and other advanced output options to work”.
+- On some devices: “On your device, DVC may force standard definition audio (48 kHz/16 bit)”.
+
+> [!NOTE]
+> **Working model (interpretation of the APK texts; not runtime-verified)**
+> With **DVC active**, Poweramp sets the playback level inside its own digital processing, and the Android stream volume for the output stays fixed. Because the level is applied after the equalizer, EQ boosts have headroom wherever the volume is below maximum. Near maximum that headroom runs out, which is why **Smooth Equalizer/Tone Gains** reduces band gains there.
+> With **DVC not active** (switched off globally, disabled for one output, or switched off automatically for Bluetooth Absolute Volume), the level is set *after* Poweramp by Android or the device. Poweramp then cannot count on volume headroom, so it lowers its own output by a fixed **preamp reduction** (default −6 dB) to leave room for EQ and bass boosts.
+> This model explains every related description in the build. The internal gain arithmetic is not declared, so treat it as **RUNTIME VERIFICATION REQUIRED**.
+
+## Global DVC settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Enable Direct Volume Control | `dvc_enabled` | Switch | On | — | — |
+| No DVC for Bluetooth Absolute Volume | `no_dvc_bt_absvol` | Switch | On | — | Enable Direct Volume Control (`dvc_enabled`) |
+| No DVC - Preamp Reduction | `no_dvc_gain_mb` | Knob | −6.0 dB (`-600`) | −10.0 dB to 0.0 dB, step 0.5 dB | — |
+| Compensate DVC Volume | `compensate_dvc_vol` | Switch | Off | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md).*
+
+
+### Bluetooth Absolute Volume
+
+**GENERAL PRINCIPLE:** with Bluetooth Absolute Volume, the phone's volume control adjusts the headset's own volume instead of scaling the digital signal. If a player also scales the signal digitally (as DVC does), the two controls stack, and the result can be a low ceiling or coarse, unpredictable steps.
+
+**No DVC for Bluetooth Absolute Volume** handles this automatically. Its documented effect is: Poweramp disables DVC when Bluetooth Absolute Volume is detected or cannot be determined. The screen carries two alternative hint rows that show what happens on a given phone:
+
+- When detection is possible: Bluetooth connection can briefly change the volume while Absolute Volume is being detected “• volume may be constantly changed and probed on this page”.
+- When it is not: “• it's not possible to detect Absolute Volume on your device” “• on you device this option just disables DVC for Bluetooth by default” “• uncheck if you know that Absolute Volume is disabled for your device”.
+
+A status row (`bt_absvol_status`) and a row titled **Disable Bluetooth Absolute Volume** (`dvc_bt_msg`) complete the Bluetooth section. Their text is generated at runtime. **RUNTIME VERIFICATION REQUIRED:** the second row presumably explains how to turn Absolute Volume off in Android's developer options, but its content is not in the XML.
+
+Practical reading: with the defaults, DVC is **not** used for Bluetooth outputs that have (or may have) Absolute Volume, and volume is handled by the headset. **RESEARCH SUPPORTED:** because the preamp reduction is “applied only when DVC is disabled for any reason”, the −6 dB reduction presumably applies in this case too, so Bluetooth playback may be about 6 dB quieter than in other players. Clear the option only if you know Absolute Volume is off for your device, as the hint itself advises. Bluetooth is covered fully in [Chapter 14 — Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md).
+
+> [!CAUTION]
+> **Volume probing**
+> The APK states that Absolute Volume detection “may temporarily change volume for a few seconds on Bluetooth connection” and that volume “may be constantly changed and probed” while the DVC settings page is open. Keep headphones off your ears or the volume low while you test.
+
+### Preamp reduction when DVC is off
+
+**No DVC - Preamp Reduction** ranges −10.0 dB to 0.0 dB, step 0.5 dB, default −6.0 dB. The APK frames the trade-off directly: the reduction “allows equalization/basses without distortion”, and setting it to 0 dB matches “other players’ volume, though this makes equalization less effective”. It is “applied only when DVC is disabled for any reason”, which includes the automatic Bluetooth case above.
+
+- If you use **no EQ or tone boosts** with DVC off, 0 dB costs nothing and restores the level other players produce.
+- If you use **boosts**, keep a reduction at least as large as your largest combined boost. **GENERAL PRINCIPLE:** overlapping bands can add up to more than any single slider shows. The knob stops at −10 dB, so combined boosts above about 10 dB cannot be fully covered this way; reduce the boosts instead.
+
+**No Headroom Gain Reduction** on the per-output screen removes this reduction for one output entirely, with the APK warning that it “may cause distortion for high equ/tone gains”.
+
+### Android 15+ low-volume compensation
+
+**Compensate DVC Volume**: the setting addresses detected low DVC volume on certain Android 15-or-newer firmware. It is a targeted workaround, off by default, and the APK says it acts only when the issue is detected. It is not a loudness boost.
+
+## Per-output volume settings
+
+These live on the options screen for each output category ([Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)).
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| No DVC <sup>non-persistent</sup> | `no_dvc` | Switch | Not declared | — | — |
+| No Headroom Gain Reduction <sup>non-persistent</sup> | `no_headroom` | Switch | Not declared | — | — |
+| Volume Type <sup>non-persistent</sup> | `volume_type` | List | Not declared | Auto/Hardware = `0`; Software = `1` | — |
+| Synchronize Hardware Volume <sup>non-persistent</sup> | `sync_hw_volume` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+**Volume Type** chooses between:
+
+- **Auto/Hardware** — stored value `0`: Hardware volume is used when supported; otherwise, software volume is used, if possible
+- **Software** — stored value `1`: Enable software volume, even when hardware volume is supported
+
+The hint row adds two facts: many USB DACs have independent level controls that the phone's hardware-volume control may not affect “Software volume is not applied in Perfect Bit Perfect mode”. In other words, on a USB DAC with its own volume knob, “Hardware” volume from the phone may not change the DAC's level at all, and Perfect Bit Perfect output receives no software volume regardless of this setting ([Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)).
+
+**Synchronize Hardware Volume**: the option restores a saved volume; otherwise the device's current hardware level may be used, potentially at maximum. The hint recommends: use synchronization for devices without persistent hardware-volume settings, but not for devices that reliably remember their own level “Applied on the new connection”.
+
+> [!CAUTION]
+> **Unexpected maximum volume**
+> With synchronization off, the APK warns that a device's current hardware volume “typically defaults to MAXIMUM”. Turn the amplifier or DAC down before the first connection after changing this setting.
+
+## Volume steps, the volume panel and volume-key actions
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Volume Levels | `volume_levels` | List | System Default (`0`) | System Default = `0`; 30 = `30`; 50 = `51`; 75 = `76`; 100 = `101` | — |
+| Volume Panel | `volume_popup` | Switch | Not declared | — | — |
+| Pause/Resume on Volume <sup>Experiment</sup> | `pause_on_volume` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
+
+
+**Volume Levels** sets the number of volume steps. The stored values for 50, 75 and 100 are 51, 76 and 101. **RESEARCH SUPPORTED:** these are most likely position counts including zero. More steps give finer control, not better fidelity. **Pause/Resume on Volume** is marked *Experiment* and, per the APK, “works when the Poweramp UI or notification is visible”.
+
+Changing tracks with a long press of the volume keys (**Change Tracks By Long Volume Keys Press**) is described in [Chapter 17 — Headphones and Hardware Buttons](../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md).
+
+## Choosing a configuration
+
+| Situation | Suggested starting point | Why |
+|---|---|---|
+| Phone headphone output or wired adapter, EQ in use | DVC on (default) | EQ boosts get volume headroom; Smooth Gains protects the top of the range |
+| Same, but Audio Info reports 48 kHz/16-bit and you want Hi-Res | test **No DVC** for that output | the APK warns DVC may force standard definition on some devices |
+| Bluetooth headset with Absolute Volume | defaults (DVC off for that output, −6 dB reduction) | avoids stacked digital and headset volume |
+| Bluetooth with Absolute Volume disabled in Android | clear **No DVC for Bluetooth Absolute Volume** | DVC can then manage volume, as the hint text allows |
+| USB DAC with its own volume control | turn the DAC down first; volume set on the DAC; **Synchronize Hardware Volume** off (the phone-side hardware volume then “typically defaults to MAXIMUM”); consider **No DVC** for Hi-Res | the hint says hardware volume does not reach the DAC's own control |
+| USB DAC without volume control | **Synchronize Hardware Volume** on | the hint recommends it for devices that don't retain their level |
+
+These are reasoned starting points from the APK texts, not measured recommendations. Confirm each with Audio Info and by listening at a safe level.
+
+## Poweramp Equalizer
+
+Poweramp Equalizer is a separate app and is outside this handbook's primary scope. The Player APK evidence does not establish whether it has its own DVC setting or how its settings relate to Player's (**RUNTIME VERIFICATION REQUIRED**). If both apps are installed and you hear unexpected level or gain behaviour, check each app's own settings separately.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** all keys, defaults, ranges and quoted texts; the existence of runtime status rows.
+- **RESEARCH SUPPORTED:** the working model of DVC headroom, and the interpretation of the Volume Levels stored values.
+- **RUNTIME VERIFICATION REQUIRED:** whether DVC is active on a given output, the content of the Bluetooth status rows, the effective level change from the preamp reduction, and when the Android 15+ compensation triggers.
+
+## Related
+
+- [Direct Volume Control](../Appendices/Settings%20Reference/Direct%20Volume%20Control.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md) · [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md)
+- [Chapter 04 — Equalizer and Tone Controls](04%20Equalizer%20and%20Tone%20Controls.md) — gain staging with the equalizer.
+- [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) — symptoms: too quiet, distorted, sudden level jumps.
+
+---
+
+← [Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 04 — Equalizer and Tone Controls](04%20Equalizer%20and%20Tone%20Controls.md) →
+
+
+=== Part 2 - Sound and Audio Processing/04 Equalizer and Tone Controls.md ===
+
+---
+title: "Equalizer and Tone Controls"
+chapter: 4
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_equ"
+  - "audio_output_device_opts"
+  - "audio_tweaks"
+  - "peq_equ_bands"
+  - "peq_equ_tone"
+  - "singlepane"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 04
+
+# 04. Equalizer and Tone Controls
+
+Poweramp Player has a multi-band graphic equalizer with separate Bass and Treble tone controls, preset management, AutoEq integration, and a preset export path to the separate Poweramp Equalizer app. The equalizer's main screen (band sliders, preset list) is part of the user interface rather than the settings XML. This chapter therefore documents the **configuration** of the equalizer as declared in build 1031, and states where the extracted evidence stops.
+
+## Where the settings are
+
+The equalizer settings screen (`audio_equ`) is **not linked from Settings › Audio** in the XML, and no inventoried screen links to it. It has two sub-screens: **Graphic Equalizer Bands** and **Tone**. **RUNTIME VERIFICATION REQUIRED:** it is most likely opened from the Equalizer screen. Related settings also sit on the Audio › Advanced Tweaks screen and on each output's options screen.
+
+## Band layout
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Number of Bands | `equ_bands_num` | List | 10 (ISO) (`10`) | 5 = `5`; 10 (ISO) = `10`; 12 = `12`; 15 (ISO) = `15`; 16 = `16`; 24 = `24`; 31 (ISO) = `31`; 32 = `32` | — |
+| Enable Custom Bands | `equ_custom_bands` | Switch | Not declared | — | — |
+| Custom Number of Bands | `equ_custom_bands_num` | Slider | `10` | 5 to 32, step not declared (labels “5” … “32”) | Enable Custom Bands (`equ_custom_bands`) |
+| First Frequency | `equ_custom_bands_first_fr` | Slider | 20 Hz (`20`) | 5 Hz to 200 Hz, step not declared (labels “5” … “200”) | Enable Custom Bands (`equ_custom_bands`) |
+| Last Frequency | `equ_custom_bands_last_fr` | Slider | 16.0 kHz (`16000`) | 14.0 kHz to 20.0 kHz, step 0.5 kHz (labels “14K” … “20K”) | Enable Custom Bands (`equ_custom_bands`) |
+
+*Source: APK build 1031 settings XML — reference: [Equalizer Band Settings](../Appendices/Settings%20Reference/Equalizer%20Band%20Settings.md).*
+
+
+The predefined counts are 5, 10, 12, 15, 16, 24, 31 and 32. Three are marked ISO: 10, 15 and 31. **GENERAL PRINCIPLE:** ISO 266 preferred frequencies give the familiar octave (10-band), two-thirds-octave (15-band) and third-octave (31-band) layouts. The exact centre frequencies Poweramp uses are not declared in the XML.
+
+**Custom bands** let you choose the number of bands and the first and last centre frequencies. All three depend on **Enable Custom Bands**, which declares no default. How the intermediate bands are spaced between the end points is not declared. **GENERAL PRINCIPLE:** logarithmic spacing is the norm.
+
+A note on the bands screen warns: a large number of EQ bands can require a bigger block size for sufficient frequency resolution. It links to `settings/peq_equ#peq_blocksize`, a screen that is not among the inventoried resources. **GENERAL PRINCIPLE:** narrow bands at low frequencies need longer processing blocks (more frequency resolution) in block-based filter designs. This is why a high band count may call for a larger block size. The Block Size setting itself is outside this handbook's evidence.
+
+## Tone controls
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| (untitled `_bassFreq`) <sup>non-persistent</sup> | `_bassFreq` | Knob | Not declared | Not declared | — |
+| (untitled `_bassQ`) <sup>non-persistent</sup> | `_bassQ` | Knob | Not declared | Not declared | — |
+| (untitled `_trebleFreq`) <sup>non-persistent</sup> | `_trebleFreq` | Knob | Not declared | Not declared | — |
+| (untitled `_trebleQ`) <sup>non-persistent</sup> | `_trebleQ` | Knob | Not declared | Not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Bass and Treble Tone Settings](../Appendices/Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md).*
+
+
+The Tone screen's purpose is declared as “Set Bass/Treble frequencies and Q factors”. The four knobs declare **no titles, ranges or defaults** in the XML, and they are non-persistent, so their values belong to the preset or tone state rather than to simple preferences. This handbook gives no numeric values for them.
+
+**GENERAL PRINCIPLE:** bass and treble controls are usually shelving filters. The frequency sets the transition point and Q shapes the transition. A higher Q gives a steeper shelf and, in many designs, some overshoot near the corner. Use the tone controls for broad balance and the bands for local corrections.
+
+## Display, saving and gain protection
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Equalizer Values | `eq_labels` | List | `1` → dB† | Hidden; dB; % (positional†) | — |
+| Tone Values | `tone_labels` | List | `2` → %† | Hidden; dB; % (positional†) | — |
+| Auto Save <sup>non-persistent</sup> | `_autosave` | Switch | Not declared | — | — |
+| Smooth Equalizer/Tone Gains | `dsp_border_gain` | Switch | On | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **Equalizer Values** and **Tone Values** only change how values are labelled (Hidden, dB or %). Equalizer values default to dB and tone values to %. They do not change processing.
+- **Auto Save** (“Auto save current preset”) declares no default and is non-persistent. **RUNTIME VERIFICATION REQUIRED:** its effect when you switch presets.
+- **Smooth Equalizer/Tone Gains** (On by default) does exactly what its text says: “Automatically reduce Equalizer/Tone band gains near maximum volume to avoid overloading”. The applied boost is therefore not constant across the volume range. Keep this in mind when you measure an EQ curve: measure at a fixed, moderate volume, or switch the option off for the measurement and back on afterwards.
+
+## AutoEq presets
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Suggest AutoEq Presets | `suggest_autoeq` | Switch | Not declared | — | — |
+| Reset the Disabled AutoEq Suggestions | `_clear_autoeq_known_devices` | Information | — | — | Suggest AutoEq Presets (`suggest_autoeq`) |
+| Import AutoEq Presets | `_import_autoeq` | Information | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md).*
+
+
+- **Suggest AutoEq Presets:** “Show suggestion to assign AutoEq preset for the connected Bluetooth/USB device”. The suggestion is tied to a *device*, so presets can evidently be associated with specific outputs. See the per-output preset button below.
+- **Reset the Disabled AutoEq Suggestions:** “AutoEq preset suggestions will reappear for all devices”.
+- **Import AutoEq Presets:** “Import presets from a zip file”. The required ZIP layout is not declared.
+
+**GENERAL PRINCIPLE:** AutoEq presets are computed corrections toward a target response, based on published headphone measurements. They are a starting point. Unit variation, fit and seal, and personal preference all limit how exact the correction can be.
+
+## Per-output equalizer controls
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| No Equ/Tone <sup>non-persistent</sup> | `no_equ` | Switch | Not declared | — | — |
+| (untitled `eq_preset`) | `eq_preset` | Button | — | — | — |
+| No Headroom Gain Reduction <sup>non-persistent</sup> | `no_headroom` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **No Equ/Tone** disables the equalizer and tone DSP for one output only. An example is turning it off for a car head unit while keeping it on headphones.
+- `eq_preset` is an untitled, borderless button with a close icon at the top of the per-output screen. **RESEARCH SUPPORTED** (behaviour **RUNTIME VERIFICATION REQUIRED**): the key name and the AutoEq “assign … for the connected device” text suggest it shows a preset assigned to that output and lets you clear the assignment. Its behaviour is not declared.
+- **No Headroom Gain Reduction** is explained in [Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md).
+
+## Presets: export, restore and reverb
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Export Presets to the Poweramp Equalizer app | `_presets_to_peq` | Information | — | — | — |
+| Restore Equalizer Presets | `reset_eq_presets` | Information | — | — | — |
+| Restore Equalizer Presets | `reset_eq_presets` | Action | — | — | — |
+| Restore Reverb Presets | `reset_reverb_presets` | Action | — | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md), [Audio Advanced Tweaks](../Appendices/Settings%20Reference/Audio%20Advanced%20Tweaks.md).*
+
+
+- **Export Presets to the Poweramp Equalizer app:** “Export all equalizer presets directly to the Poweramp Equalizer app”. This is a one-time copy into a separate application, not a live link. The transfer format and how name conflicts are handled are not declared.
+- **Restore Equalizer Presets** appears on two screens with the same text: “Built-in and AutoEq equalizer presets will be restored to defaults”. Treat it as destructive for customised built-in and AutoEq presets. Export your settings first ([Chapter 35 — Backup, Restore and Maintenance](../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)).
+- **Restore Reverb Presets** (“Built-in reverb presets will be restored/set to defaults”) shows that build 1031 includes reverb presets. The reverb controls themselves are not part of the settings XML.
+
+## System effects and the Poweramp Equalizer app
+
+- **MusicFX** (Off by default): “Enable MusicFX Button (Android system audio effects) in Volume tab”. MusicFX is Android's own effect chain, separate from Poweramp's equalizer.
+- **Equalizer for Spotify and YouTube Music** on the main Settings menu links to the Poweramp Equalizer app on Google Play: the separate Poweramp Equalizer app is promoted for streaming services including Spotify and YouTube Music. That app processes the output of other players. Its settings are outside this handbook.
+
+## Gain staging
+
+1. **Start flat.** Enable the equalizer only for a specific correction.
+2. **Prefer cuts to boosts** where the result is equivalent. **GENERAL PRINCIPLE:** cuts add no gain, so they rarely cause clipping, although filter phase shift can still raise some peaks slightly.
+3. **Account for combined boosts.** Adjacent bands and the tone shelves add up.
+4. **Know your volume mode.** With DVC active, headroom comes from the volume setting. Near maximum volume, Smooth Gains reduces the boosts for you. With DVC off, the preamp reduction must cover your largest boost, and it stops at −10 dB ([Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md)).
+5. **Compare at matched loudness.** A boosted curve sounds “better” partly because it is louder.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** every listed key, option, range, default and quoted text; the Block Size link target; the existence of reverb presets.
+- **RESEARCH SUPPORTED:** that presets can be associated per device (from the AutoEq text and the `eq_preset` key).
+- **RUNTIME VERIFICATION REQUIRED:** the entry point of the equalizer settings, centre frequencies, intermediate band spacing, tone-filter ranges and topology, Auto Save behaviour, the AutoEq ZIP format, the export format, and the per-output preset button.
+- **Not in the extracted evidence:** the main Equalizer screen's controls (band gains, preamp, reverb parameters) and the Block Size setting.
+
+## Related
+
+- [Equalizer Settings](../Appendices/Settings%20Reference/Equalizer%20Settings.md) · [Equalizer Band Settings](../Appendices/Settings%20Reference/Equalizer%20Band%20Settings.md) · [Bass and Treble Tone Settings](../Appendices/Settings%20Reference/Bass%20and%20Treble%20Tone%20Settings.md)
+- [Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md) — DVC, headroom and the preamp reduction.
+- [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md) — Perfect Bit Perfect disables the equalizer entirely.
+
+---
+
+← [Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 05 — ReplayGain and Loudness Normalization](05%20ReplayGain%20and%20Loudness%20Normalization.md) →
+
+
+=== Part 2 - Sound and Audio Processing/05 ReplayGain and Loudness Normalization.md ===
+
+---
+title: "ReplayGain and Loudness Normalization"
+chapter: 5
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "rg"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 05
+
+# 05. ReplayGain and Loudness Normalization
+
+ReplayGain evens out loudness differences between tracks and albums by applying a playback gain computed in advance and stored in the file's tags. The audio data in the file is not rewritten. Poweramp Player build 1031 exposes four ReplayGain settings: mode, source, a preamp, and a separate preamp for files that carry no ReplayGain information.
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Replay Gain | `rg_type` | List | `0` → Don't apply† | Don't apply; Apply Gain; Apply Gain/prevent clipping according to Peak (positional†) | — |
+| Source | `rg_source` | List | `0` → Album† | Album; Track (positional†) | — |
+| RG preamp | `rg_preamp_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
+| Preamp for songs without RG info | `rg_default_mb` | Knob | 0.0 dB (`0`) | −16.0 dB to 16.0 dB, step 0.1 dB | — |
+
+*Source: APK build 1031 settings XML — reference: [ReplayGain Settings](../Appendices/Settings%20Reference/ReplayGain%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+**APK VERIFIED:** the option labels, which come from the APK string resources. **RESEARCH SUPPORTED (†), not verified:** the meaning of the declared default `0`. If the stored values follow option position, a fresh configuration has ReplayGain **off** (“Don't apply”) with **Album** as the source. Check both settings on your device before relying on that.
+
+## Modes
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+- **Don't apply.** ReplayGain tags are ignored.
+- **Apply Gain.** The stored gain (plus the preamp) is applied. Positive gains can push peaks past full scale.
+- **Apply Gain/prevent clipping according to Peak.** The label states the intent: the stored peak value is used to prevent clipping. **GENERAL PRINCIPLE:** ReplayGain players do this by limiting the gain so that *peak × gain* stays at or below full scale. **RUNTIME VERIFICATION REQUIRED:** Poweramp's actual mechanism (gain cap or limiter), and how it treats files that have a gain tag but no peak tag.
+
+## Album or Track
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+- **Album** uses one gain for every track of an album. Loudness relationships *within* the album are preserved, so a quiet intro stays quiet. Different albums are brought to a common loudness.
+- **Track** uses each track's own gain. It suits shuffled or mixed playlists, but it flattens deliberate level differences inside an album.
+
+**RUNTIME VERIFICATION REQUIRED:** what Poweramp does when the selected kind of gain is missing, for example Album selected on a file with only track gain. The XML does not declare a fallback.
+
+## Preamps
+
+Both preamps are knobs from −16.0 dB to 16.0 dB, step 0.1 dB, default 0.0 dB.
+
+- **RG preamp** shifts every ReplayGain-adjusted track. **GENERAL PRINCIPLE:** ReplayGain's reference level is fairly low (about 89 dB SPL in the original specification, or −18 LUFS in ReplayGain 2.0). Many listeners add a few dB of preamp to restore subjective loudness. With the peak-protection mode, that extra gain is limited where the peaks require it.
+- **Preamp for songs without RG info** applies to untagged files. **GENERAL PRINCIPLE:** setting it a few dB *below* 0 dB roughly matches untagged material, typically mastered loud, to normalized material. There is no universally correct value: it depends on how your untagged files were mastered.
+
+**RUNTIME VERIFICATION REQUIRED:** whether the untagged-file preamp applies when the mode is “Don't apply”. Its label suggests it only matters while ReplayGain is applied.
+
+## Tags and analysis
+
+ReplayGain needs tags written by a tagging or analysis tool. **GENERAL PRINCIPLE:** common fields are track gain, album gain, track peak and album peak (for example the `REPLAYGAIN_*` Vorbis comments, or their ID3/APE equivalents). Album gain is only meaningful when every track of the album was analysed together. The settings XML does not declare which tag formats Poweramp reads. Nothing in it indicates that Poweramp analyses files itself, so plan to tag your library beforehand.
+
+## Interactions
+
+- **Equalizer and DVC.** ReplayGain sets the starting level. EQ boosts come afterwards in the conventional chain ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)) and need their own headroom ([Chapter 03 — Volume Control and DVC](03%20Volume%20Control%20and%20DVC.md), [Chapter 04 — Equalizer and Tone Controls](04%20Equalizer%20and%20Tone%20Controls.md)). Peak protection covers the ReplayGain step, not later boosts.
+- **Bit-perfect output.** Any non-zero gain changes the samples. Perfect Bit Perfect is described as having “no DSP, no software volume control”. **RUNTIME VERIFICATION REQUIRED:** whether ReplayGain is skipped in that mode. See [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md).
+- **Not a compressor.** ReplayGain applies one static gain per track or album. Dynamics inside the track are unchanged.
+
+## Recommended starting points
+
+| Listening style | Mode | Source | Notes |
+|---|---|---|---|
+| Whole albums | Apply Gain/prevent clipping according to Peak | Album | Preserves album dynamics; peak protection avoids clipping from positive gains |
+| Shuffle and mixed playlists | Apply Gain/prevent clipping according to Peak | Track | Most consistent song-to-song level |
+| Partly tagged library | as above | as above | Set the untagged preamp by ear against a few tagged tracks |
+| Reference or bit-perfect listening | Don't apply | — | No sample modification |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, labels, ranges, steps and declared defaults.
+- **GENERAL PRINCIPLE:** ReplayGain reference levels, tag fields, peak protection.
+- **RUNTIME VERIFICATION REQUIRED:** the peak-handling mechanism, fallback when tags are missing, the scope of the untagged preamp, supported tag formats, and behaviour under Perfect Bit Perfect.
+
+## Related
+
+- [ReplayGain Settings](../Appendices/Settings%20Reference/ReplayGain%20Settings.md)
+- [Chapter 04 — Equalizer and Tone Controls](04%20Equalizer%20and%20Tone%20Controls.md) · [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)
+
+---
+
+← [Chapter 04 — Equalizer and Tone Controls](04%20Equalizer%20and%20Tone%20Controls.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 06 — Track Transitions and Gapless Playback](06%20Track%20Transitions%20and%20Gapless%20Playback.md) →
+
+
+=== Part 2 - Sound and Audio Processing/06 Track Transitions and Gapless Playback.md ===
+
+---
+title: "Track Transitions and Gapless Playback"
+chapter: 6
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_output_device_opts"
+  - "fade"
+  - "library_lists"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 06
+
+# 06. Track Transitions and Gapless Playback
+
+Track transitions are where a player's design shows: a live album should flow without a click, a party playlist may want a blend, and a manual skip shouldn't sound like a cut tape. Poweramp separates automatic transitions, manual changes, play/pause/stop and seeking, and adds gapless preloading and optional inserted silence. All of it lives on **Settings › Audio › Crossfade, Fade, and Gapless** (screen `fade`).
+
+## Concepts
+
+- **Gapless playback** joins consecutive tracks sample-accurately, with no added silence and no overlap. It matters for live recordings, DJ mixes, classical works split into movements, and albums with segues.
+- **Crossfade** overlaps the end of one track with the start of the next while fading one out and the other in.
+- **Short fades** are brief level ramps on play, pause, stop, seek or manual skip. They avoid the click of an abrupt start or stop.
+
+## Automatic track changes
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Auto-advance Fading | `crossfade_auto_advance` | List | `0` → No fading† | No fading; Non-gapless/cue; All songs; Shuffled songs (positional†) | — |
+| Crossfade Length | `crossfade_length_ms` | Slider | 5000 ms (`5000`) | 100 ms to 15000 ms, step 50 ms | — |
+
+*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+- **No fading** (the default, if the inferred † mapping holds): tracks follow each other directly. Gapless material plays gaplessly, provided the decoder and output allow it.
+- **Non-gapless/cue:** crossfade is restricted by gapless status. **RESEARCH SUPPORTED:** the label suggests that transitions recognised as gapless are left intact and only the others are crossfaded. How Poweramp decides what is gapless, and what “/cue” covers (CUE-sheet tracks, presumably), is not declared.
+- **All songs:** every automatic transition is crossfaded, including gapless ones.
+- **Shuffled songs:** crossfade only while shuffle is active, so a shuffled playlist blends while an album played in order stays intact.
+
+**Crossfade Length** runs 100 ms to 15000 ms, step 50 ms, default 5000 ms. The fade curve (linear, equal-power or other) is not declared.
+
+## Manual track changes
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Manual Track Change Fading | `fade_manual_advance` | List | `1` → Short crossfade† | No fading; Short crossfade; Crossfade (positional†) | — |
+| Short Manual Crossfade Length | `fade_short_xfade_ms` | Slider | 400 ms (`400`) | 10 ms to 1000 ms, step 10 ms | — |
+
+*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+The declared default `1` corresponds to **Short crossfade** under the inferred † mapping (unverified), using **Short Manual Crossfade Length** (400 ms, 10 ms to 1000 ms, step 10 ms). The APK notes: “Output driver can override this setting”. Some outputs may therefore cut instead of fading.
+
+## Play, pause, stop and seek
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Fade Play/Pause/Stop | `fade_play_pause` | Switch | On | — | — |
+| Play/Pause/Stop Fade Length | `fade_short_ms` | Slider | 400 ms (`400`) | 10 ms to 1000 ms, step not declared | — |
+| Fade on Seek | `fade_seek` | Switch | On | — | — |
+| Seek Fade Length | `fade_seek_ms` | Slider | 100 ms (`100`) | 10 ms to 500 ms, step not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
+
+
+Both fades are on by default: 400 ms for play/pause/stop and 100 ms for seeks. Neither length declares a step. Turn the seek fade off only if you need instant, click-accurate seeking, for example when checking edit points.
+
+## Gapless preloading and inserted silence
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Preload Gapless Tracks | `gapless_preload_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms (labels “None” … “Normal” … “More”) | — |
+| Silence Between Tracks | `track_end_silence_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms | — |
+
+*Source: APK build 1031 settings XML — reference: [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md).*
+
+
+- **Preload Gapless Tracks:** “Increase (to Normal or more) for slow storages to improve gapless” “%d ms”. The slider is labelled None … Normal … More. The numeric position of “Normal” is not declared. Start at 0 and raise it in steps only if you hear gaps when tracks come from slow storage (SD cards, USB OTG, network-mounted folders).
+- **Silence Between Tracks:** “Applied to all tracks excluding CUE tracks. Elapsed time may go beyond track duration” “%d ms”. It adds deliberate silence. It does not remove silence that is encoded in the files. Keep it at 0 for gapless albums.
+
+## Things outside this screen that affect transitions
+
+| Cause | Source | Effect |
+|---|---|---|
+| Sample-rate changes between tracks | Follow Track Sample Rate hint: “Gapless playback and crossfade may be affected when switching between different sample rates” | Mixed-rate albums or playlists may lose gaplessness or crossfade when the output follows each track's rate ([Chapter 07](07%20Sample%20Rates%20and%20Resampling.md)) |
+| Bluetooth codec parameter changes | **Set BT Codec Parameters** hint: “Introduces a short gap between tracks during codec parameters change” | A gap at each codec reconfiguration ([Chapter 14](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)) |
+| Output reconfiguration delay | **Reconfiguration Delay**: “Increases track change delay” | Longer pauses at format changes on slow-to-reconfigure DACs ([Chapter 13](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)) |
+| DSD/PCM switching on USB DACs | **USB DAC PCM/DSD Warmups** | Warm-ups add time at format changes ([Chapter 10](10%20DSD%20Playback%20and%20Remastering.md)) |
+| Output driver | `fade_manual_advance` note | A driver may override manual fading |
+| Queue restarts and list clicks | **Click Restarts Track** | Whether a list click restarts the current track ([Chapter 19](../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md)) |
+
+## Recipes
+
+| Goal | Auto-advance | Manual | Silence | Preload |
+|---|---|---|---|---|
+| Gapless albums (live, classical, DJ mixes) | No fading | Short crossfade or No fading | 0 ms | 0, raise only if gaps appear |
+| Album fidelity, blended shuffle | Shuffled songs | Short crossfade | 0 ms | as needed |
+| Radio-style blend for mixed playlists | All songs (or Non-gapless/cue to protect segues) | Crossfade | 0 ms | as needed |
+| Spoken word with breathing room | No fading | No fading | e.g. 1000–2000 ms | — |
+
+For gapless playback, also keep the output at a **fixed sample rate**, or make sure an album's tracks share one rate, when Follow Track Sample Rate is enabled.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** all keys, ranges, steps, defaults and quoted notes; option labels (resolved resources).
+- **RESEARCH SUPPORTED:** the interpretation of “Non-gapless/cue”.
+- **RUNTIME VERIFICATION REQUIRED:** fade curves, gapless detection, which drivers override manual fading, the “Normal” preload value, and CUE handling.
+
+## Related
+
+- [Crossfade and Gapless Settings](../Appendices/Settings%20Reference/Crossfade%20and%20Gapless%20Settings.md)
+- [Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md) · [Chapter 21 — Shuffle](../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) · [Chapter 38 — Troubleshooting Guide](../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md)
+
+---
+
+← [Chapter 05 — ReplayGain and Loudness Normalization](05%20ReplayGain%20and%20Loudness%20Normalization.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md) →
+
+
+=== Part 2 - Sound and Audio Processing/07 Sample Rates and Resampling.md ===
+
+---
+title: "Sample Rates and Resampling"
+chapter: 7
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_bit_perfect"
+  - "audio_output_device_opts"
+  - "audio_resampler"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 07
+
+# 07. Sample Rates and Resampling
+
+Digital audio arrives at fixed sample rates: 44.1 kHz for CD-derived material, 48 kHz for video and most streaming masters, and multiples of both for high-resolution files. An output also runs at one rate at a time. When the two differ, something has to resample. In Poweramp the questions are **where** that happens (in Poweramp, in Android, or not at all) and **how well**. Build 1031 has a global resampler configuration plus per-output rate controls.
+
+## Resampler quality
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Resampler Type | `resampler_type` | List | `0` → SW - high quality† | SW - high quality; SoX - very high quality (positional†) | — |
+| Resampler Cutoff Frequency Ratio | `resampler_cutoff` | Knob | 97.0% (`970`) | 80.0% to 99.0%, step not declared | — |
+
+*Source: APK build 1031 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **SW - high quality**
+- **SoX - very high quality**
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+The labels come from the resolved APK strings. **RESEARCH SUPPORTED** (an interpretation of the labels, not declared): “SW” most likely corresponds to FFmpeg's built-in libswresample engine and “SoX” to the SoX resampler (soxr). **GENERAL PRINCIPLE:** Both are mature polyphase designs. SoX is generally the more stringent of the two, at somewhat higher CPU cost. Poweramp's exact filter parameters are not declared.
+
+**Resampler Cutoff Frequency Ratio** (80.0% to 99.0%, step not declared, default 97.0%) sets where the anti-aliasing/anti-imaging filter's passband ends. **GENERAL PRINCIPLE:** it is expressed as a fraction of the Nyquist frequency of the lower of the two rates. At 97 % for a 44.1 kHz target the passband runs to about 21.4 kHz. A higher ratio keeps more top octave but needs a steeper filter. A lower ratio gives a gentler filter with more stop-band margin. Both endpoints are inaudible to most adults, so the default is a sensible choice. Two observations support this reading. FFmpeg's libswresample documents a `cutoff` ratio whose default for its native engine is also 0.97 (its soxr engine defaults to 0.91, so the correspondence is partial). And Poweramp's dither choices ([Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)) match libswresample's dither methods one-for-one. Together they suggest that Poweramp exposes libswresample-style parameters. That remains an inference: the ratio's exact reference is **RUNTIME VERIFICATION REQUIRED**.
+
+## Fixed rate or Follow Track
+
+The per-output options screen ([Chapter 12 — Choosing an Audio Output](../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)) decides the output rate.
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Sample Rate <sup>non-persistent</sup> | `sample_rate` | List | Not declared | Options populated at runtime | — |
+| Follow Track Sample Rate | `global_follow_sr` | Switch | Not declared | — | — |
+| Allowed Sample Rates <sup>non-persistent</sup> | `allowed_srs` | Multi-select list | Not declared | Options populated at runtime (multi-select) | — |
+| Base-Rate Synchronous Scaling <sup>non-persistent</sup> | `prefer_base_rate` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md), [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md).*
+
+
+- **Sample Rate** is “The sample rate Poweramp uses for the output”. Its choices are populated at runtime from what the driver and device support.
+- **Follow Track Sample Rate** (global switch; the XML shows no per-output switch with this name) “enables track sample rate matching for the compatible outputs”. Its hints explain the algorithm:
+  - Follow Track chooses from supported allowed rates and may select the next higher compatible rate the feature targets devices supporting numerous rates, such as USB DACs and dedicated audio players.
+  - “Gapless playback and crossfade may be affected when switching between different sample rates” source rates not allowed or not supported by the output are still resampled “Perfect Bit Perfect mode enables the selection of allowed DSD rates as well”.
+- **Allowed Sample Rates** is a runtime-populated multi-select that limits the rates Follow Track may use.
+- **Base-Rate Synchronous Scaling:** “Prioritize integer multiples of the source frequency (44.1/48 kHz) from the Allowed Sample Rates”.
+
+### Worked illustration
+
+Take a 44.1 kHz track on a DAC whose allowed list is 48, 88.2 and 96 kHz:
+
+- **Follow Track without Base-Rate scaling** → no exact match, so the track is upsampled to the *next higher* allowed rate, **48 kHz**.
+- **Follow Track with Base-Rate scaling** → the integer multiple **88.2 kHz** is preferred.
+- **Fixed 48 kHz output** → always resampled to 48 kHz.
+
+Add 44.1 kHz to the allowed list and the track plays at its native rate.
+
+This illustration follows the APK descriptions word for word. The exact selection order when several candidates qualify is **RUNTIME VERIFICATION REQUIRED**. **GENERAL PRINCIPLE:** integer-ratio conversion is not inherently higher quality with modern resamplers, but it avoids switching rate families. Some DACs relock audibly or slowly when they change families.
+
+## When Android resamples instead
+
+Even with Poweramp configured perfectly, the platform can impose a rate. The APK names three cases:
+
+| Case | APK text |
+|---|---|
+| DVC on some devices | “On your device, DVC may force standard definition audio (48 kHz/16 bit)” |
+| System-wide effects | “Global sound effects, like Dolby, may force standard definition audio (48 kHz/16 bit)” |
+| Bluetooth on phones | many Android phones use 48-kHz-family Bluetooth rates, so requesting another codec rate can add resampling; this option chiefly targets dedicated audio players codec parameters can arrive too late, cause mid-track reconfiguration, or fail to arrive |
+
+In these cases Poweramp may output 48 kHz, or Android may convert after Poweramp. Use **Audio Info** to see what Poweramp sends. **GENERAL PRINCIPLE:** where the platform forces a fixed rate, it is usually better to let Poweramp's resampler (SoX, if you prefer) do the conversion to that rate than to leave it to a generic system resampler.
+
+## DSD Remastering overrides rate selection
+
+If DSD Remastering is active, the hint states: “This option overrides Sample Rate and Allowed Sample Rates selection”. See [Chapter 10 — DSD Playback and Remastering](10%20DSD%20Playback%20and%20Remastering.md).
+
+## Gapless and crossfade side effects
+
+Follow Track changes the output rate when consecutive tracks differ. The APK warns that gapless playback and crossfade “may be affected”. For mixed-rate playlists that rely on gapless joins, prefer a fixed output rate. Only enable Follow Track if the DAC switches cleanly. **Reconfiguration Delay** ([Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)) helps DACs that need more time.
+
+## Choosing
+
+| Output | Starting configuration |
+|---|---|
+| Phone speaker or Bluetooth on a phone | Leave the rate at the driver default (often 48 kHz); SoX resampler |
+| USB DAC with broad rate support, native playback wanted | Follow Track on; allowed list = every rate the DAC handles cleanly; Base-Rate scaling on if the list is incomplete |
+| USB DAC with gapless mixed-rate playlists | Fixed rate (e.g. 96 kHz); SoX resampler |
+| Bit-perfect intent | Follow Track with all source rates allowed, plus Perfect Bit Perfect ([Chapter 11](11%20Bit-Perfect%20Output.md)) |
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** resampler labels, cutoff range and default, all quoted hints, the runtime nature of the rate lists, and the DSD override.
+- **GENERAL PRINCIPLE:** resampler engines, cutoff semantics, and rate-family behaviour of DACs.
+- **RUNTIME VERIFICATION REQUIRED:** the rates offered per driver and device, the exact Follow Track selection order, and whether the cutoff ratio is relative to the output or the input Nyquist frequency.
+
+## Related
+
+- [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md) · [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) · [Chapter 13 — USB DAC Setup and Compatibility](../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md) · [Chapter 14 — Bluetooth Audio](../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+
+---
+
+← [Chapter 06 — Track Transitions and Gapless Playback](06%20Track%20Transitions%20and%20Gapless%20Playback.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) →
+
+
+=== Part 2 - Sound and Audio Processing/08 Bit Depth, Sample Format and Dither.md ===
+
+---
+title: "Bit Depth, Sample Format and Dither"
+chapter: 8
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_output_device_opts"
+  - "audio_resampler"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 08
+
+# 08. Bit Depth, Sample Format and Dither
+
+Sample rate fixes how often the signal is sampled. Sample format and bit depth fix how precisely each sample is represented. Poweramp processes audio at high internal precision and must produce whatever format the output accepts: 16-bit, 24-bit or 32-bit integer, or floating point. When precision is reduced along the way, dither decides what the rounding error sounds like.
+
+## Output format
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Sample Format <sup>non-persistent</sup> | `sample_fmt` | List | Not declared | Options populated at runtime | — |
+| Float32 Sample Format <sup>non-persistent</sup> | `float` | Switch | Not declared | — | — |
+
+*Source: APK build 1031 settings XML — reference: [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- **Sample Format** is “The sample format Poweramp uses for the output”. Like Sample Rate, its choices are filled in at runtime from the driver and device. A companion information row (`sample_bits_static`) shows the format when it cannot be changed.
+- **Float32 Sample Format** is a separate per-output switch with no description in the XML. **RESEARCH SUPPORTED** (inferred from the title only): it presumably asks the output path to accept 32-bit floating-point samples instead of integers, which avoids an integer conversion inside Poweramp when the Android path or device accepts float. It is unrelated to the 64-bit internal pipeline ([Chapter 09 — 64-bit Floating-Point Processing](09%2064-bit%20Floating-Point%20Processing.md)). **RUNTIME VERIFICATION REQUIRED:** how this switch interacts with the Sample Format list.
+
+The system can still cap the format. The APK warns that DVC on some devices, and system-wide effects such as Dolby, “may force standard definition audio (48 kHz/16 bit)” ([Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md)).
+
+## Dither
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| Dither | `dither` | List | `0` → None (fastest)† | None (fastest); Rectangular (fast); Triangular (fast); Triangular with high pass (fast); F-weighted noise shaping (slow); Modified-e-weighted noise shaping (slow); Improved-e-weighted noise shaping (slow); Shibata noise shaping (slow); Low shibata noise shaping (slow) (positional†) | — |
+
+*Source: APK build 1031 settings XML — reference: [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md).* *† Stored value inferred from option position; the XML declares no explicit value list. Unverified: build 1031 also contains lists numbered from `1` or out of order ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+
+- **None (fastest)**
+- **Rectangular (fast)**
+- **Triangular (fast)**
+- **Triangular with high pass (fast)**
+- **F-weighted noise shaping (slow)**
+- **Modified-e-weighted noise shaping (slow)**
+- **Improved-e-weighted noise shaping (slow)**
+- **Shibata noise shaping (slow)**
+- **Low shibata noise shaping (slow)**
+
+*Stored values are not declared for this list. Values and any default shown here assume first option = `0`; this is an unverified inference ([About This Edition](../00%20Front%20Matter/02%20About%20This%20Edition.md)).*
+
+The APK adds: “Output driver can override this setting”. The “(fast)” and “(slow)” tags in the labels refer to CPU cost.
+
+**GENERAL PRINCIPLE: what dither does.** Reducing a high-precision signal to fewer bits leaves a rounding error. Without dither, at low levels this error is correlated with the music and is heard as distortion: a gritty texture on fade-outs and reverb tails. Dither adds a tiny amount of random noise before rounding, which turns the error into a constant, benign noise floor.
+
+| Family | Character | Use |
+|---|---|---|
+| None | no added noise; correlated error at low levels | integer outputs of 24 bits or more, where the error lies below the analogue noise of practically any DAC |
+| Rectangular | uniform noise; less effective at removing noise modulation | rarely preferred |
+| Triangular (TPDF) | the textbook choice; fully decorrelates error and noise level | **default recommendation for 16-bit output** |
+| Triangular with high pass | TPDF with the noise tilted upward in frequency | slightly lower audibility on some systems |
+| Noise shaping: F-, modified-E-, improved-E-weighted, Shibata, low Shibata | pushes noise into frequency regions where hearing is least sensitive; total noise power rises | 16-bit output on quiet, high-quality systems; aggressive curves can be audible on high-gain headphones |
+
+These descriptions are standard engineering properties of the named methods. The names match FFmpeg libswresample's dither methods. Poweramp's implementation details are not declared.
+
+**When dither matters at all.** Dither is only relevant when the output is narrower than the processing. With a 24-bit or 32-bit integer output, or a float output, the choice has no practical effect. With a 16-bit output, for example a phone forced to 48 kHz/16-bit, Triangular is a sound default. Noise shaping is worth trying only if you listen at high gain in a quiet room.
+
+## Bit-perfect and dither
+
+Dither changes sample values. Perfect Bit Perfect (“no DSP”) implies none is applied ([Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)). Choosing a dither type therefore has no effect in that mode, and can be overridden by the driver in others.
+
+## Evidence and limitations
+
+- **RESEARCH SUPPORTED (†), not verified:** list values and defaults marked † assume that the first option is `0`. Build 1031 contains lists numbered differently, so every † value is **RUNTIME VERIFICATION REQUIRED**.
+- **APK VERIFIED:** keys, the nine dither labels, the declared default value `0` (its option is inferred, †) and the driver-override note; the runtime population of format lists.
+- **GENERAL PRINCIPLE:** dither theory, noise shaping, and the libswresample correspondence.
+- **RUNTIME VERIFICATION REQUIRED:** the formats offered per driver and device, the effect of Float32 alongside Sample Format, and which drivers override dither.
+
+## Related
+
+- [Resampler Settings](../Appendices/Settings%20Reference/Resampler%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md) · [Chapter 09 — 64-bit Floating-Point Processing](09%2064-bit%20Floating-Point%20Processing.md) · [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)
+
+---
+
+← [Chapter 07 — Sample Rates and Resampling](07%20Sample%20Rates%20and%20Resampling.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 09 — 64-bit Floating-Point Processing](09%2064-bit%20Floating-Point%20Processing.md) →
+
+
+=== Part 2 - Sound and Audio Processing/09 64-bit Floating-Point Processing.md ===
+
+---
+title: "64-bit Floating-Point Processing"
+chapter: 9
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_bit_perfect"
+  - "audio_output_device_opts"
+---
+
+[Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Part 2 — Sound and Audio Processing › Chapter 09
+
+# 09. 64-bit Floating-Point Processing
+
+Poweramp can run its internal processing in 64-bit floating point. This chapter explains what that changes, what it does not change, and how the global switch relates to the per-output setting.
+
+## The settings
+
+| Setting | Key | Type | Declared default | Values / range | Depends on |
+|---|---|---|---|---|---|
+| 64-bit Audio Pipeline | `global_pipeline64` | Switch | Not declared | — | — |
+| 64-bit Audio Pipeline <sup>non-persistent</sup> | `pipeline64` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+
+*Source: APK build 1031 settings XML — reference: [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md), [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md).*
+
+
+- The **global** switch on **Settings › Audio › Bit Perfect**: “Enables Float 64-bit audio pipeline from decoder to the output”. No default is declared.
+- The **per-output** list on each output's options screen offers Auto, Enable and Disable, with stored values 0, 1 and −1. A runtime information row (`pipeline64_static`) shows the state where it cannot be changed. On the Bit Perfect screen, `pipeline64_opts` is a runtime-filled information row.
+
+**RESEARCH SUPPORTED:** “Auto” presumably follows the global switch, and Enable or Disable overrides it for that output. Confirm with Audio Info ([Chapter 02 — The Poweramp Audio Path](../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md)).
+
+## What 64-bit floating point buys
+
+**GENERAL PRINCIPLE.** A double-precision float carries a 53-bit significand, so each multiply-add in an EQ filter, resampler or volume stage adds a relative rounding error of about 10⁻¹⁶ (roughly −320 dB). Single precision (24-bit significand) gives about −144 dB relative to the signal, comparable to 24-bit fixed point at full scale. Even the single-precision figure lies below the noise floor of practically any recording or DAC. The practical gains of 64-bit processing are:
+
+- **Accumulated error stays negligible** through long chains of processing, such as many narrow EQ bands, strong boosts with compensating attenuation, or resampling with steep filters.
+- **Low-frequency filters behave better.** Narrow, low-frequency biquad filters are numerically sensitive, and double precision avoids coefficient-quantization artefacts.
+- **There is effectively no internal clipping.** Floating point keeps values above full scale until the final conversion. Clipping can still occur at the output if the signal leaves Poweramp above full scale.
+
+What it does **not** do:
+
+- It does not add resolution to the recording. A 16-bit file processed in 64-bit float is still 16-bit information.
+- It does not mean the DAC receives 64-bit samples. Output format is a separate per-output choice ([Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)).
+- It does not make playback bit-perfect. Bit-perfect means *no* processing at all ([Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)).
+
+## Should you enable it?
+
+If your device handles it without dropouts, there is no audible downside, and it is the cleanest choice when you use heavy equalization or resampling. **RUNTIME VERIFICATION REQUIRED:** CPU and battery cost. The XML says nothing about it. On older devices, check for stutter under load (screen off, other apps active) and fall back to Auto or Disable for the affected output if you find any.
+
+## Evidence and limitations
+
+- **APK VERIFIED:** keys, description, per-output values and labels, runtime information rows.
+- **RESEARCH SUPPORTED:** the relationship between Auto and the global switch.
+- **GENERAL PRINCIPLE:** floating-point precision figures and their consequences.
+- **RUNTIME VERIFICATION REQUIRED:** the default state, CPU cost, and which outputs allow it.
+
+## Related
+
+- [Bit-Perfect and Precision Settings](../Appendices/Settings%20Reference/Bit-Perfect%20and%20Precision%20Settings.md) · [Individual Audio Output Settings](../Appendices/Settings%20Reference/Individual%20Audio%20Output%20Settings.md)
+- [Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) · [Chapter 11 — Bit-Perfect Output](11%20Bit-Perfect%20Output.md)
+
+---
+
+← [Chapter 08 — Bit Depth, Sample Format and Dither](08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) · [Contents](../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Chapter 10 — DSD Playback and Remastering](10%20DSD%20Playback%20and%20Remastering.md) →
+
+
+=== Part 2 - Sound and Audio Processing/10 DSD Playback and Remastering.md ===
+
+---
+title: "DSD Playback and Remastering"
+chapter: 10
+part: "2 — Sound and Audio Processing"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+settings_screens:
+  - "audio_bit_perfect"

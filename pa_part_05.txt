@@ -1,0 +1,1749 @@
+| Explained in | [Chapter 06 — Track Transitions and Gapless Playback](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 21 — Shuffle](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Auto-advance Fading | `crossfade_auto_advance` | List | `0` → No fading† | No fading; Non-gapless/cue; All songs; Shuffled songs (positional†) | — |
+| 2 | Manual Track Change Fading | `fade_manual_advance` | List | `1` → Short crossfade† | No fading; Short crossfade; Crossfade (positional†) | — |
+| 3 | Fade Play/Pause/Stop | `fade_play_pause` | Switch | On | — | — |
+| 4 | Fade on Seek | `fade_seek` | Switch | On | — | — |
+| 5 | Preload Gapless Tracks | `gapless_preload_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms (labels “None” … “Normal” … “More”) | — |
+| 6 | Silence Between Tracks | `track_end_silence_ms` | Slider | 0 ms (`0`) | 0 ms to 5000 ms, step 100 ms | — |
+| 7 | Crossfade Length | `crossfade_length_ms` | Slider | 5000 ms (`5000`) | 100 ms to 15000 ms, step 50 ms | — |
+| 8 | Short Manual Crossfade Length | `fade_short_xfade_ms` | Slider | 400 ms (`400`) | 10 ms to 1000 ms, step 10 ms | — |
+| 9 | Play/Pause/Stop Fade Length | `fade_short_ms` | Slider | 400 ms (`400`) | 10 ms to 1000 ms, step not declared | — |
+| 10 | Seek Fade Length | `fade_seek_ms` | Slider | 100 ms (`100`) | 10 ms to 500 ms, step not declared | — |
+| 11 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Auto-advance Fading
+
+- **Key:** `crossfade_auto_advance`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `0` → No fading†
+- **Options:**
+  - No fading
+  - Non-gapless/cue
+  - All songs
+  - Shuffled songs
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 2. Manual Track Change Fading
+
+- **Key:** `fade_manual_advance`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `1` → Short crossfade†
+- **Options:**
+  - No fading
+  - Short crossfade
+  - Crossfade
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 3. Fade Play/Pause/Stop
+
+- **Key:** `fade_play_pause`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 4. Fade on Seek
+
+- **Key:** `fade_seek`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 5. Preload Gapless Tracks
+
+- **Key:** `gapless_preload_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 0 ms (`0`)
+- **Range:** 0 ms to 5000 ms, step 100 ms (labels “None” … “Normal” … “More”)
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 6. Silence Between Tracks
+
+- **Key:** `track_end_silence_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 0 ms (`0`)
+- **Range:** 0 ms to 5000 ms, step 100 ms
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 7. Crossfade Length
+
+- **Key:** `crossfade_length_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 5000 ms (`5000`)
+- **Range:** 100 ms to 15000 ms, step 50 ms
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 8. Short Manual Crossfade Length
+
+- **Key:** `fade_short_xfade_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 400 ms (`400`)
+- **Range:** 10 ms to 1000 ms, step 10 ms
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 9. Play/Pause/Stop Fade Length
+
+- **Key:** `fade_short_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 400 ms (`400`)
+- **Range:** 10 ms to 1000 ms, step not declared
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 10. Seek Fade Length
+
+- **Key:** `fade_seek_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 100 ms (`100`)
+- **Range:** 10 ms to 500 ms, step not declared
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md)
+
+### 11. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/fade.xml`, `xml/fade.xml`
+
+## Screen-level evidence notes
+
+- `fade_short_ms` and `fade_seek_ms` declare no step attribute.
+- `fade_manual_advance` notes that the output driver can override it.
+
+---
+
+← [Purchase Methods](Purchase%20Methods.md) · [Settings Reference Index](Index.md) · [Feature Packages](Feature%20Packages.md) →
+
+
+=== Appendices/Settings Reference/Direct Volume Control.md ===
+
+---
+title: "Direct Volume Control"
+screen_id: "audio_dvc"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 11
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Direct Volume Control
+
+Direct Volume Control (DVC): the global enable switch, Bluetooth Absolute Volume handling, the preamp reduction used whenever DVC is not active, and an Android 15+ low-volume compensation.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_dvc` |
+| In-app location | Settings › Audio › Direct Volume Control (DVC) |
+| Reached from | [Audio Settings](Audio%20Settings.md) → “Direct Volume Control (DVC)” (`audio_dvc`) |
+| Declared entries | 11 — action or navigation 1, adjustable 1, category 1, informational or dynamic 5, toggle 3 |
+| Resource files | `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03 — Volume Control and DVC](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Enable Direct Volume Control | `dvc_enabled` | Switch | On | — | — |
+| 2 | (untitled `dvc_devices`) | `dvc_devices` | Information | — | — | — |
+| 3 | Bluetooth | `bluetooth_headset` | Category | — | — | — |
+| 4 | (untitled `bt_absvol_status`) | `bt_absvol_status` | Information | — | — | — |
+| 5 | No DVC for Bluetooth Absolute Volume | `no_dvc_bt_absvol` | Switch | On | — | Enable Direct Volume Control (`dvc_enabled`) |
+| 6 | (untitled `no_dvc_bt_absvol_hint`) | `no_dvc_bt_absvol_hint` | Information | — | — | — |
+| 7 | (untitled `no_dvc_bt_absvol_hint_15`) | `no_dvc_bt_absvol_hint_15` | Information | — | — | — |
+| 8 | Disable Bluetooth Absolute Volume | `dvc_bt_msg` | Information | — | — | — |
+| 9 | No DVC - Preamp Reduction | `no_dvc_gain_mb` | Knob | −6.0 dB (`-600`) | −10.0 dB to 0.0 dB, step 0.5 dB | — |
+| 10 | Compensate DVC Volume | `compensate_dvc_vol` | Switch | Off | — | — |
+| 11 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Enable Direct Volume Control
+
+- **Key:** `dvc_enabled`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+
+### 2. (untitled dvc_devices)
+
+- **Key:** `dvc_devices`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 3. Bluetooth
+
+- **Key:** `bluetooth_headset`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+
+### 4. (untitled bt_absvol_status)
+
+- **Key:** `bt_absvol_status`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 5. No DVC for Bluetooth Absolute Volume
+
+- **Key:** `no_dvc_bt_absvol`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Depends on:** Enable Direct Volume Control (`dvc_enabled`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+
+### 6. (untitled no_dvc_bt_absvol_hint)
+
+- **Key:** `no_dvc_bt_absvol_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+
+### 7. (untitled no_dvc_bt_absvol_hint_15)
+
+- **Key:** `no_dvc_bt_absvol_hint_15`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+
+### 8. Disable Bluetooth Absolute Volume
+
+- **Key:** `dvc_bt_msg`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 9. No DVC - Preamp Reduction
+
+- **Key:** `no_dvc_gain_mb`
+- **Control:** Knob (`RoundKnobPreference`)
+- **Declared default:** −6.0 dB (`-600`)
+- **Range:** −10.0 dB to 0.0 dB, step 0.5 dB
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+
+### 10. Compensate DVC Volume
+
+- **Key:** `compensate_dvc_vol`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** `app:skipSearch="peq"` names specific app editions; interpretation (hidden from settings search in those editions) is inferred.
+
+### 11. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_dvc.xml`, `xml/audio_dvc.xml`
+
+## Screen-level evidence notes
+
+- `dvc_devices` and `bt_absvol_status` are runtime status rows; their content is not in the XML.
+- Two alternative hint rows exist (`no_dvc_bt_absvol_hint` and `no_dvc_bt_absvol_hint_15`). Their text implies one is shown when Absolute Volume can be probed and the other when it cannot. Which one appears on a given device is a runtime matter.
+
+---
+
+← [Bit-Perfect and Precision Settings](Bit-Perfect%20and%20Precision%20Settings.md) · [Settings Reference Index](Index.md) · [Equalizer Settings](Equalizer%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Equalizer Band Settings.md ===
+
+---
+title: "Equalizer Band Settings"
+screen_id: "peq_equ_bands"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 7
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Equalizer Band Settings
+
+Graphic equalizer band count and custom band layout.
+
+| Property | Value |
+|---|---|
+| Screen ID | `peq_equ_bands` |
+| In-app location | Entry point not declared in the settings XML (see notes) |
+| Reached from | [Equalizer Settings](Equalizer%20Settings.md) → “Graphic Equalizer Bands” (`peq_equ_bands`) |
+| Declared entries | 7 — action or navigation 1, adjustable 4, informational or dynamic 1, toggle 1 |
+| Resource files | `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml` |
+| Explained in | [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Number of Bands | `equ_bands_num` | List | 10 (ISO) (`10`) | 5 = `5`; 10 (ISO) = `10`; 12 = `12`; 15 (ISO) = `15`; 16 = `16`; 24 = `24`; 31 (ISO) = `31`; 32 = `32` | — |
+| 2 | (untitled `_number_of_bands_msg`) | `_number_of_bands_msg` | Information | — | — | — |
+| 7 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Advanced**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 3 | Enable Custom Bands | `equ_custom_bands` | Switch | Not declared | — | — |
+| 4 | Custom Number of Bands | `equ_custom_bands_num` | Slider | `10` | 5 to 32, step not declared (labels “5” … “32”) | Enable Custom Bands (`equ_custom_bands`) |
+| 5 | First Frequency | `equ_custom_bands_first_fr` | Slider | 20 Hz (`20`) | 5 Hz to 200 Hz, step not declared (labels “5” … “200”) | Enable Custom Bands (`equ_custom_bands`) |
+| 6 | Last Frequency | `equ_custom_bands_last_fr` | Slider | 16.0 kHz (`16000`) | 14.0 kHz to 20.0 kHz, step 0.5 kHz (labels “14K” … “20K”) | Enable Custom Bands (`equ_custom_bands`) |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Number of Bands
+
+- **Key:** `equ_bands_num`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** 10 (ISO) (`10`)
+- **Options:**
+  - 5 — `5`
+  - 10 (ISO) — `10`
+  - 12 — `12`
+  - 15 (ISO) — `15`
+  - 16 — `16`
+  - 24 — `24`
+  - 31 (ISO) — `31`
+  - 32 — `32`
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 2. (untitled _number_of_bands_msg)
+
+- **Key:** `_number_of_bands_msg`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+
+### 3. Enable Custom Bands
+
+- **Key:** `equ_custom_bands`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Advanced
+- **Declared default:** Not declared
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Custom Number of Bands
+
+- **Key:** `equ_custom_bands_num`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Advanced
+- **Declared default:** `10`
+- **Range:** 5 to 32, step not declared (labels “5” … “32”)
+- **Depends on:** Enable Custom Bands (`equ_custom_bands`)
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 5. First Frequency
+
+- **Key:** `equ_custom_bands_first_fr`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Advanced
+- **Declared default:** 20 Hz (`20`)
+- **Range:** 5 Hz to 200 Hz, step not declared (labels “5” … “200”)
+- **Depends on:** Enable Custom Bands (`equ_custom_bands`)
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 6. Last Frequency
+
+- **Key:** `equ_custom_bands_last_fr`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Advanced
+- **Declared default:** 16.0 kHz (`16000`)
+- **Range:** 14.0 kHz to 20.0 kHz, step 0.5 kHz (labels “14K” … “20K”)
+- **Depends on:** Enable Custom Bands (`equ_custom_bands`)
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 7. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/peq_equ_bands.xml`, `xml/peq_equ_bands.xml`
+
+## Screen-level evidence notes
+
+- Center-frequency tables for the predefined band counts are not declared in the XML.
+
+---
+
+← [Miscellaneous Settings](Miscellaneous%20Settings.md) · [Settings Reference Index](Index.md) · [Bass and Treble Tone Settings](Bass%20and%20Treble%20Tone%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Equalizer Settings.md ===
+
+---
+title: "Equalizer Settings"
+screen_id: "audio_equ"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 12
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Equalizer Settings
+
+Equalizer configuration: band layout, tone parameters, value display, auto-save, gain smoothing, AutoEq suggestions and import, preset export to the separate Poweramp Equalizer app, and preset restoration.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_equ` |
+| In-app location | Entry point not declared in the settings XML (see notes) |
+| Links to | [Equalizer Band Settings](Equalizer%20Band%20Settings.md) (`peq_equ_bands`); [Bass and Treble Tone Settings](Bass%20and%20Treble%20Tone%20Settings.md) (`peq_equ_tone`) |
+| Declared entries | 12 — action or navigation 1, adjustable 2, informational or dynamic 4, other 2, toggle 3 |
+| Resource files | `xml-v22/audio_equ.xml`, `xml/audio_equ.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03 — Volume Control and DVC](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 33 — Scrobbling and App Integration](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35 — Backup, Restore and Maintenance](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Graphic Equalizer Bands | `peq_equ_bands` | Link | — | — | — |
+| 2 | Tone <sup>non-persistent</sup> | `peq_equ_tone` | Link | — | — | — |
+| 3 | Equalizer Values | `eq_labels` | List | `1` → dB† | Hidden; dB; % (positional†) | — |
+| 4 | Tone Values | `tone_labels` | List | `2` → %† | Hidden; dB; % (positional†) | — |
+| 5 | Auto Save <sup>non-persistent</sup> | `_autosave` | Switch | Not declared | — | — |
+| 6 | Smooth Equalizer/Tone Gains | `dsp_border_gain` | Switch | On | — | — |
+| 7 | Suggest AutoEq Presets | `suggest_autoeq` | Switch | Not declared | — | — |
+| 8 | Reset the Disabled AutoEq Suggestions | `_clear_autoeq_known_devices` | Information | — | — | Suggest AutoEq Presets (`suggest_autoeq`) |
+| 9 | Export Presets to the Poweramp Equalizer app | `_presets_to_peq` | Information | — | — | — |
+| 10 | Import AutoEq Presets | `_import_autoeq` | Information | — | — | — |
+| 11 | Restore Equalizer Presets | `reset_eq_presets` | Information | — | — | — |
+| 12 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Graphic Equalizer Bands
+
+- **Key:** `peq_equ_bands`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Equalizer Band Settings](Equalizer%20Band%20Settings.md) (`peq_equ_bands`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+
+### 2. Tone
+
+- **Key:** `peq_equ_tone`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** [Bass and Treble Tone Settings](Bass%20and%20Treble%20Tone%20Settings.md) (`peq_equ_tone`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. Equalizer Values
+
+- **Key:** `eq_labels`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `1` → dB†
+- **Options:**
+  - Hidden
+  - dB
+  - %
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 4. Tone Values
+
+- **Key:** `tone_labels`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** `2` → %†
+- **Options:**
+  - Hidden
+  - dB
+  - %
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 5. Auto Save
+
+- **Key:** `_autosave`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 6. Smooth Equalizer/Tone Gains
+
+- **Key:** `dsp_border_gain`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** On
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 7. Suggest AutoEq Presets
+
+- **Key:** `suggest_autoeq`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 8. Reset the Disabled AutoEq Suggestions
+
+- **Key:** `_clear_autoeq_known_devices`
+- **Control:** Information (`RawTextPreference`)
+- **Depends on:** Suggest AutoEq Presets (`suggest_autoeq`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 9. Export Presets to the Poweramp Equalizer app
+
+- **Key:** `_presets_to_peq`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md)
+
+### 10. Import AutoEq Presets
+
+- **Key:** `_import_autoeq`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 11. Restore Equalizer Presets
+
+- **Key:** `reset_eq_presets`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md)
+
+### 12. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_equ.xml`, `xml/audio_equ.xml`
+
+## Screen-level evidence notes
+
+- No redirect in the 42 inventoried screens opens this screen; its entry point (presumably from the Equalizer UI) is not declared in the settings XML.
+- `_number_of_bands_msg` (on the bands screen) links to a Block Size setting at `settings/peq_equ#peq_blocksize`, which is not among the inventoried screens.
+- Several keys start with an underscore and are declared non-persistent; they act on presets rather than storing simple preferences.
+
+---
+
+← [Direct Volume Control](Direct%20Volume%20Control.md) · [Settings Reference Index](Index.md) · [Audio Focus](Audio%20Focus.md) →
+
+
+=== Appendices/Settings Reference/Feature Packages.md ===
+
+---
+title: "Feature Packages"
+screen_id: "feature_packages"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 6
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Feature Packages
+
+Feature Package purchase, Uberpatron badges, the option to move Feature Packages out of the top of Settings, and purchase restoration.
+
+| Property | Value |
+|---|---|
+| Screen ID | `feature_packages` |
+| In-app location | Settings › Feature Packages |
+| Reached from | [About Poweramp](About%20Poweramp.md) → “Feature Packages” (`feature_packages`); [Main Settings Menu](Main%20Settings%20Menu.md) → “Feature Packages” (`feature_packages`) |
+| Declared entries | 6 — informational or dynamic 1, other 4, toggle 1 |
+| Resource files | `xml/feature_packages.xml` |
+| Explained in | [Chapter 36 — Purchases and Feature Packages](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `isPriceReduced`) | `isPriceReduced` | Information | — | — | — |
+| 2 | (untitled `fp1`) | `fp1` | Purchase | — | — | — |
+| 3 | (untitled `move_fp1_to_about`) | `move_fp1_to_about` | Switch | Off | — | — |
+| 6 | Restore Purchases | `restore_purchase` | Purchase restore | — | — | — |
+
+**Category: Other**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 4 | Buy Uberpatron Badges | `buy_uber_badges` | Purchase | — | — | — |
+| 5 | (untitled `uber_level`) | `uber_level` | Status | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. (untitled isPriceReduced)
+
+- **Key:** `isPriceReduced`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 2. (untitled fp1)
+
+- **Key:** `fp1`
+- **Control:** Purchase (`FeaturePackPref`)
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 3. (untitled move_fp1_to_about)
+
+- **Key:** `move_fp1_to_about`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Off
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 4. Buy Uberpatron Badges
+
+- **Key:** `buy_uber_badges`
+- **Control:** Purchase (`BuyUberPref`)
+- **Category:** Other
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 5. (untitled uber_level)
+
+- **Key:** `uber_level`
+- **Control:** Status (`UberLevelPref`)
+- **Category:** Other
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+### 6. Restore Purchases
+
+- **Key:** `restore_purchase`
+- **Control:** Purchase restore (`RestoreFeaturePackPurchasePref`)
+- **Source:** `xml/feature_packages.xml`
+- **Discussed in:** [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md)
+
+## Screen-level evidence notes
+
+- `fp1` is the single Feature Package purchase control declared in build 1031; its contents and price are runtime/storefront data.
+- Nine settings across the inventoried screens carry `app:featurePack="1"` (see Chapter 36 for the list).
+
+---
+
+← [Crossfade and Gapless Settings](Crossfade%20and%20Gapless%20Settings.md) · [Settings Reference Index](Index.md) · [About Poweramp](About%20Poweramp.md) →
+
+
+=== Appendices/Settings Reference/Headset and Bluetooth Settings.md ===
+
+---
+title: "Headset and Bluetooth Settings"
+screen_id: "headset"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 18
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Headset and Bluetooth Settings
+
+Wired headset, Bluetooth and USB DAC connection behaviour, remote-button handling, Bluetooth command filtering, feedback, and the Last Processed Commands diagnostic.
+
+| Property | Value |
+|---|---|
+| Screen ID | `headset` |
+| In-app location | Settings › Headset/Bluetooth |
+| Reached from | [Main Settings Menu](Main%20Settings%20Menu.md) → “Headset/Bluetooth” (`headset`) |
+| Links to | [Miscellaneous Settings](Miscellaneous%20Settings.md) (`long_volume_press`); `commands_history` — not inventoried (`commands_history`) |
+| Declared entries | 18 — action or navigation 1, adjustable 3, category 1, other 2, toggle 11 |
+| Resource files | `xml-v22/headset.xml`, `xml/headset.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 13 — USB DAC Setup and Compatibility](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17 — Headphones and Hardware Buttons](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 21 — Shuffle](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 32 — Android Auto and Connected Apps](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+
+## Settings at a glance
+
+**Category: Connection**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | Resume On Wired Headset | `resume_on_headset` | Switch | Not declared | — | — |
+| 2 | Resume On Bluetooth | `resume_on_bt` | Switch | Not declared | — | — |
+| 3 | Pause On Headset Disconnect | `pause_on_headset` | Switch | Not declared | — | — |
+| 4 | Pause On USB DAC connection | `pause_on_usb_connection` | Switch | Not declared | — | — |
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 5 | Buttons | `headset_buttons` | Category | — | — | — |
+| 17 | Last Processed Commands | `commands_history` | Link | — | — | — |
+| 18 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+**Category: Buttons**
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 6 | Respond To Buttons | `enable_headset_controls` | Switch | Not declared | — | — |
+| 7 | Wired Headset | `headset_controls` | List | Not declared | Single press; Double/triple press for next/prev. track; Long press for next track (when playing) (positional†) | — |
+| 8 | Bluetooth | `avrcp_controls` | List | Not declared | Single press; Double/triple press for next/prev. track; Long press for next track (when playing) (positional†) | — |
+| 9 | (untitled `long_volume_press`) | `long_volume_press` | Link | — | — | — |
+| 10 | Strict Resume/Pause/Stop | `follow_pl_exact` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| 11 | Ignore Bluetooth Commands | `ignore_bt_sec` | Slider | Not declared | 0 sec to 20 sec, step not declared (labels “0” … “20”) | — |
+| 12 | Ignore Repeat/Shuffle | `bt_ignore_repeat_shuffle` | Switch | Not declared | — | — |
+| 13 | Beep | `headset_beep` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| 14 | Beep More | `beep_more` | Switch | Not declared | — | Beep (`headset_beep`) |
+| 15 | Vibrate | `headset_vibrate` | Switch | Not declared | — | Respond To Buttons (`enable_headset_controls`) |
+| 16 | Disable Default Long Press | `no_android_long_press` | Switch | Not declared | — | — |
+
+*† Stored value inferred from option position; the XML declares no explicit value list.*
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. Resume On Wired Headset
+
+- **Key:** `resume_on_headset`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Connection
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 2. Resume On Bluetooth
+
+- **Key:** `resume_on_bt`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Connection
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 3. Pause On Headset Disconnect
+
+- **Key:** `pause_on_headset`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Connection
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 4. Pause On USB DAC connection
+
+- **Key:** `pause_on_usb_connection`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Connection
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 5. Buttons
+
+- **Key:** `headset_buttons`
+- **Control:** Category (`PreferenceCategory`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Evidence note:** Groups: Respond To Buttons, Wired Headset, Bluetooth, long_volume_press, Strict Resume/Pause/Stop, Ignore Bluetooth Commands, Ignore Repeat/Shuffle, Beep, Beep More, Vibrate, Disable Default Long Press.
+
+### 6. Respond To Buttons
+
+- **Key:** `enable_headset_controls`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 7. Wired Headset
+
+- **Key:** `headset_controls`
+- **Control:** List (`TagListPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Options:**
+  - Single press
+  - Double/triple press for next/prev. track
+  - Long press for next track (when playing)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 8. Bluetooth
+
+- **Key:** `avrcp_controls`
+- **Control:** List (`TagListPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Options:**
+  - Single press
+  - Double/triple press for next/prev. track
+  - Long press for next track (when playing)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+
+### 9. (untitled long_volume_press)
+
+- **Key:** `long_volume_press`
+- **Control:** Link (`RedirectPreference`)
+- **Category:** Buttons
+- **Opens:** [Miscellaneous Settings](Miscellaneous%20Settings.md) (`misc#long_volume_controls`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+
+### 10. Strict Resume/Pause/Stop
+
+- **Key:** `follow_pl_exact`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Depends on:** Respond To Buttons (`enable_headset_controls`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 11. Ignore Bluetooth Commands
+
+- **Key:** `ignore_bt_sec`
+- **Control:** Slider (`SeekbarPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Range:** 0 sec to 20 sec, step not declared (labels “0” … “20”)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 12. Ignore Repeat/Shuffle
+
+- **Key:** `bt_ignore_repeat_shuffle`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 13. Beep
+
+- **Key:** `headset_beep`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Depends on:** Respond To Buttons (`enable_headset_controls`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 14. Beep More
+
+- **Key:** `beep_more`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Depends on:** Beep (`headset_beep`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 15. Vibrate
+
+- **Key:** `headset_vibrate`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Depends on:** Respond To Buttons (`enable_headset_controls`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 16. Disable Default Long Press
+
+- **Key:** `no_android_long_press`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Category:** Buttons
+- **Declared default:** Not declared
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+
+### 17. Last Processed Commands
+
+- **Key:** `commands_history`
+- **Control:** Link (`RedirectPreference`)
+- **Opens:** `commands_history`
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md)
+- **Evidence note:** Navigation target `commands_history` is not one of the 42 inventoried screens; its content is outside the extracted evidence.
+
+### 18. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/headset.xml`, `xml/headset.xml`
+
+## Screen-level evidence notes
+
+- No entry on this screen declares a default; the initial state of every connection and button option must be observed at runtime.
+- `headset_controls` and `avrcp_controls` declare three option labels but no stored values or selection mode; whether they act as a single choice or as independent toggles is not established.
+- `commands_history` opens a screen that is not among the inventoried screens.
+
+---
+
+← [About Poweramp](About%20Poweramp.md) · [Settings Reference Index](Index.md) · [Music Library Settings](Music%20Library%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Index.md ===
+
+---
+title: "Settings Reference Index"
+document: "Settings reference appendix index"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+---
+
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › Appendices
+
+# Settings Reference Index
+
+This appendix set documents every preference declaration that the APK 1031 research extracted: **500 screen/key declarations across 42 settings screens**, using **452 distinct preference keys** (17 keys appear on more than one screen and are documented on each). Each page lists the exact key, control type, declared default, option values or numeric range, dependencies, resource files, and evidence notes.
+
+The chapters explain what the settings do and when they matter; these pages are the dependable lookup. When a chapter and an appendix appear to disagree on a declared value, the appendix is authoritative because it is generated directly from the extracted catalog.
+
+## How to read the reference
+
+- **Declared default** is the `android:defaultValue` attribute in the XML. “Not declared” means the XML is silent; it does **not** mean Off, zero, or disabled. A declared default also does not prove what a given installation currently uses.
+- **Values / range** gives option labels with their stored values, or the numeric range converted with the declared scale and display format (for example `-600` with scale 100 and format `%.1fdB` is shown as −6.0 dB). Raw values are kept in back-ticks.
+- **Option labels** come from the APK string resources resolved during the research phase. Labels marked † have no declared stored values; the positional mapping (first option = `0`) is an **unverified inference**. Build 1031 also declares lists numbered from `1` (`queue_start`) or out of order (`queue_insert_pos`, `cc_button`, `anim_speed`), so a † value or default can point at the wrong option.
+- **Markers:** *Experiment* (`app:sup`), *Feature Pack* (`app:featurePack`), *non-persistent* (`android:persistent="false"`).
+- Where `xml/` and `xml-v22/` variants exist they differ only in a cosmetic `android:singleLineTitle` attribute on 43 entries; both files are listed as sources. 74 declarations exist only in `xml/`.
+- **APK text** fields quote text from the Poweramp Player application verbatim. That text belongs to its owner and is reproduced for identification and reference; see the Cover's third-party text notice.
+- “APK VERIFIED” here means consistent with the extracted build 1031 resources used during research. Those resources are not distributed with this handbook, and a declaration does not prove runtime behaviour.
+
+## Screens
+
+| Screen ID | Reference page | In-app location | Entries | Chapters |
+|---|---|---|---:|---|
+| `aa` | [Album Art Settings](Album%20Art%20Settings.md) | Settings › Album Art | 18 | [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `aa_bg` | [Background Appearance Settings](Background%20Appearance%20Settings.md) | Settings › Background | 11 | [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md) |
+| `already_purchased` | [Purchase Restoration](Purchase%20Restoration.md) | Settings › Already Purchased? | 6 | [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `audio` | [Audio Settings](Audio%20Settings.md) | Settings › Audio | 9 | [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md) |
+| `audio_bit_perfect` | [Bit-Perfect and Precision Settings](Bit-Perfect%20and%20Precision%20Settings.md) | Settings › Audio › Bit Perfect | 9 | [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md), [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md) |
+| `audio_dvc` | [Direct Volume Control](Direct%20Volume%20Control.md) | Settings › Audio › Direct Volume Control (DVC) | 11 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `audio_equ` | [Equalizer Settings](Equalizer%20Settings.md) | *not declared* | 12 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `audio_focus` | [Audio Focus](Audio%20Focus.md) | Settings › Audio › Audio Focus | 12 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md) |
+| `audio_output_device_opts` | [Individual Audio Output Settings](Individual%20Audio%20Output%20Settings.md) | Settings › Audio › Audio Outputs › (output category button) | 57 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md), [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md), [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md), [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `audio_outputs2` | [Audio Output Selection](Audio%20Output%20Selection.md) | Settings › Audio › Audio Outputs | 8 | [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md) |
+| `audio_outputs_tweaks` | [Audio Output Advanced Tweaks](Audio%20Output%20Advanced%20Tweaks.md) | Settings › Audio › Audio Outputs › Advanced Tweaks | 5 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `audio_resampler` | [Resampler Settings](Resampler%20Settings.md) | Settings › Audio › Resampler | 4 | [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md) |
+| `audio_tweaks` | [Audio Advanced Tweaks](Audio%20Advanced%20Tweaks.md) | Settings › Audio › Advanced Tweaks | 10 | [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 24](../../Part%204%20-%20Library%20and%20Playback/24%20Tracker%20Module%20Playback.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `buy_methods` | [Purchase Methods](Purchase%20Methods.md) | *not declared* | 5 | [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `fade` | [Crossfade and Gapless Settings](Crossfade%20and%20Gapless%20Settings.md) | Settings › Audio › Crossfade, Fade, and Gapless | 11 | [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `feature_packages` | [Feature Packages](Feature%20Packages.md) | Settings › Feature Packages | 6 | [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `general` | [About Poweramp](About%20Poweramp.md) | Settings › About | 13 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `headset` | [Headset and Bluetooth Settings](Headset%20and%20Bluetooth%20Settings.md) | Settings › Headset/Bluetooth | 18 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `library` | [Music Library Settings](Music%20Library%20Settings.md) | Settings › Library | 21 | [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `library_lists` | [Library Lists](Library%20Lists.md) | Settings › Library › Lists | 29 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `library_playlists` | [Playlist Settings](Playlist%20Settings.md) | Settings › Library › Playlists | 8 | [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `library_queue` | [Playback Queue](Playback%20Queue.md) | Settings › Library › Queue | 9 | [Chapter 20](../../Part%204%20-%20Library%20and%20Playback/20%20Playlists%20and%20the%20Queue.md), [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md), [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `library_scanner` | [Music Scanner](Music%20Scanner.md) | Settings › Library › Scanner | 14 | [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `library_search` | [Search Settings](Search%20Settings.md) | Settings › Library › Search | 5 | [Chapter 22](../../Part%204%20-%20Library%20and%20Playback/22%20Search.md) |
+| `library_shuffle` | [Shuffle Settings](Shuffle%20Settings.md) | Settings › Library › Shuffle | 6 | [Chapter 21](../../Part%204%20-%20Library%20and%20Playback/21%20Shuffle.md) |
+| `lockscreen` | [Lock Screen Settings](Lock%20Screen%20Settings.md) | Settings › Lock Screen | 12 | [Chapter 31](../../Part%206%20-%20Android%20Integration/31%20Lock%20Screen.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md) |
+| `misc` | [Miscellaneous Settings](Miscellaneous%20Settings.md) | Settings › Misc | 26 | [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 23](../../Part%204%20-%20Library%20and%20Playback/23%20Network%20Streams.md), [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 27](../../Part%205%20-%20Interface%20and%20Visuals/27%20Album%20Art%20and%20Backgrounds.md), [Chapter 32](../../Part%206%20-%20Android%20Integration/32%20Android%20Auto%20and%20Connected%20Apps.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `peq_equ_bands` | [Equalizer Band Settings](Equalizer%20Band%20Settings.md) | *not declared* | 7 | [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `peq_equ_tone` | [Bass and Treble Tone Settings](Bass%20and%20Treble%20Tone%20Settings.md) | *not declared* | 5 | [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md) |
+| `rg` | [ReplayGain Settings](ReplayGain%20Settings.md) | Settings › Audio › Replay Gain (RG) | 5 | [Chapter 05](../../Part%202%20-%20Sound%20and%20Audio%20Processing/05%20ReplayGain%20and%20Loudness%20Normalization.md) |
+| `singlepane` | [Main Settings Menu](Main%20Settings%20Menu.md) | Settings | 24 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `space` | [Storage and Maintenance](Storage%20and%20Maintenance.md) | *not declared* | 3 | [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `support` | [Support](Support.md) | Settings › Get Support | 4 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md), [Chapter 37](../../Part%207%20-%20Maintenance%20and%20Support/37%20About,%20Updates%20and%20Support.md) |
+| `translations` | [Translations](Translations.md) | Settings › About › Translations | 1 | [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) |
+| `ui` | [Look and Feel](Look%20and%20Feel.md) | Settings › Look and Feel | 16 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `ui_icon` | [Application Icon](Application%20Icon.md) | Settings › Look and Feel › Icon | 1 | — |
+| `ui_lyrics` | [Lyrics Settings](Lyrics%20Settings.md) | Settings › Look and Feel › Lyrics | 12 | [Chapter 18](../../Part%204%20-%20Library%20and%20Playback/18%20Music%20Folders,%20Scanning%20and%20Tags.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md) |
+| `ui_mediaactions` | [Media Buttons and Actions](Media%20Buttons%20and%20Actions.md) | Settings › Lock Screen › Buttons | 7 | [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md) |
+| `ui_notify` | [Notification Settings](Notification%20Settings.md) | Settings › Look and Feel › Notifications | 14 | [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 30](../../Part%206%20-%20Android%20Integration/30%20Notifications%20and%20Media%20Buttons.md), [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+| `ui_player` | [Player Screen](Player%20Screen.md) | Settings › Look and Feel › Player Screen | 20 | [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 17](../../Part%203%20-%20Outputs%20and%20Devices/17%20Headphones%20and%20Hardware%20Buttons.md), [Chapter 19](../../Part%204%20-%20Library%20and%20Playback/19%20Browsing%20the%20Library.md), [Chapter 26](../../Part%205%20-%20Interface%20and%20Visuals/26%20The%20Player%20Screen.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+| `ui_theme` | [Theme Settings](Theme%20Settings.md) | Settings › Look and Feel › Skin | 2 | [Chapter 25](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md) |
+| `vis` | [Visualization Settings](Visualization%20Settings.md) | Settings › Visualization | 24 | [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 29](../../Part%205%20-%20Interface%20and%20Visuals/29%20Visualization.md), [Chapter 33](../../Part%206%20-%20Android%20Integration/33%20Scrobbling%20and%20App%20Integration.md), [Chapter 35](../../Part%207%20-%20Maintenance%20and%20Support/35%20Backup,%20Restore%20and%20Maintenance.md), [Chapter 36](../../Part%207%20-%20Maintenance%20and%20Support/36%20Purchases%20and%20Feature%20Packages.md) |
+
+**Total:** 500 declarations.
+
+## Other appendices
+
+- [Glossary](../Glossary.md) — terms used throughout the handbook.
+- [Preference Key Index](../Preference%20Key%20Index.md) — all 452 keys in alphabetical order with their screens.
+
+> [!NOTE]
+> **Look and Feel**
+> The [Look and Feel](Look%20and%20Feel.md) reference page (screen `ui`) and [Chapter 25 — Look and Feel](../../Part%205%20-%20Interface%20and%20Visuals/25%20Look%20and%20Feel.md) are separate documents by design: the first is the declaration reference, the second is the explanatory chapter.
+
+---
+
+← [Chapter 38 — Troubleshooting Guide](../../Part%207%20-%20Maintenance%20and%20Support/38%20Troubleshooting%20Guide.md) · [Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) · [Album Art Settings](Album%20Art%20Settings.md) →
+
+
+=== Appendices/Settings Reference/Individual Audio Output Settings.md ===
+
+---
+title: "Individual Audio Output Settings"
+screen_id: "audio_output_device_opts"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 57
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Individual Audio Output Settings
+
+The per-output (per-device) options screen opened from an output category on Audio Outputs. It holds the output driver, sample rate and format, the per-output 64-bit, DSD and Perfect Bit Perfect modes, volume type, buffering, USB DAC quirks, Chromecast options, and per-output DVC, EQ, ducking and audio-focus overrides.
+
+| Property | Value |
+|---|---|
+| Screen ID | `audio_output_device_opts` |
+| In-app location | Settings › Audio › Audio Outputs › (output category button) |
+| Reached from | [Audio Focus](Audio%20Focus.md) → “cc_af_warning” (`cc_af_warning`) |
+| Declared entries | 57 — action or navigation 2, adjustable 11, informational or dynamic 23, other 1, toggle 20 |
+| Resource files | `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml` |
+| Explained in | [Chapter 01 — How Poweramp's Settings Are Organized](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02 — The Poweramp Audio Path](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03 — Volume Control and DVC](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04 — Equalizer and Tone Controls](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md), [Chapter 06 — Track Transitions and Gapless Playback](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 07 — Sample Rates and Resampling](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 08 — Bit Depth, Sample Format and Dither](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md), [Chapter 09 — 64-bit Floating-Point Processing](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md), [Chapter 10 — DSD Playback and Remastering](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 11 — Bit-Perfect Output](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md), [Chapter 12 — Choosing an Audio Output](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13 — USB DAC Setup and Compatibility](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md), [Chapter 14 — Bluetooth Audio](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 15 — Chromecast Output](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16 — Calls, Notifications and Interruptions](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md), [Chapter 28 — Lyrics](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md), [Chapter 34 — Background Operation and Compatibility](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md) |
+
+## Settings at a glance
+
+| # | Setting | Key | Type | Declared default | Values / range | Depends on |
+|---:|---|---|---|---|---|---|
+| 1 | (untitled `eq_preset`) | `eq_preset` | Button | — | — | — |
+| 2 | Output Driver <sup>non-persistent</sup> | `output_api` | List | Not declared | Options populated at runtime | — |
+| 3 | (untitled `bg_warn`) | `bg_warn` | Information | — | — | — |
+| 4 | (untitled `output_hint`) | `output_hint` | Information | — | — | — |
+| 5 | (untitled `top_output_info`) | `top_output_info` | Information | — | — | — |
+| 6 | (untitled `top_output_info2`) | `top_output_info2` | Information | — | — | — |
+| 7 | (untitled `output_info`) | `output_info` | Information | — | — | — |
+| 8 | Sample Rate <sup>non-persistent</sup> | `sample_rate` | List | Not declared | Options populated at runtime | — |
+| 9 | (untitled `sample_rate_static`) | `sample_rate_static` | Information | — | — | — |
+| 10 | (untitled `follow_sr_hint1`) | `follow_sr_hint1` | Information | — | — | — |
+| 11 | (untitled `codec_sr_hint`) | `codec_sr_hint` | Information | — | — | — |
+| 12 | Allowed Sample Rates <sup>non-persistent</sup> | `allowed_srs` | Multi-select list | Not declared | Options populated at runtime (multi-select) | — |
+| 13 | (untitled `follow_sr_hint2`) | `follow_sr_hint2` | Information | — | — | — |
+| 14 | Set BT Codec Parameters <sup>non-persistent</sup> | `set_codec_sr` | Switch | Not declared | — | — |
+| 15 | (untitled `set_codec_sr_hint`) | `set_codec_sr_hint` | Information | — | — | — |
+| 16 | Base-Rate Synchronous Scaling <sup>non-persistent</sup> | `prefer_base_rate` | Switch | Not declared | — | — |
+| 17 | Sample Format <sup>non-persistent</sup> | `sample_fmt` | List | Not declared | Options populated at runtime | — |
+| 18 | (untitled `sample_bits_static`) <sup>non-persistent</sup> | `sample_bits_static` | Information | — | — | — |
+| 19 | (untitled `sr_and_format_warnings`) | `sr_and_format_warnings` | Information | — | — | — |
+| 20 | (untitled `direct_no_effect`) | `direct_no_effect` | Information | — | — | — |
+| 21 | (untitled `pref_sr_format_effects_override_hint`) | `pref_sr_format_effects_override_hint` | Information | — | — | — |
+| 22 | 64-bit Audio Pipeline <sup>non-persistent</sup> | `pipeline64` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+| 23 | (untitled `pipeline64_static`) | `pipeline64_static` | Information | — | — | — |
+| 24 | DSD Remastering <sup>non-persistent</sup> | `dsd_remaster` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+| 25 | (untitled `dsd_remaster_static`) | `dsd_remaster_static` | Information | — | — | — |
+| 26 | Target DSD Sample Rate <sup>non-persistent</sup> | `dsd_remaster_sample_rate` | List | Not declared | Options populated at runtime | — |
+| 27 | (untitled `dsd_remaster_sample_rate_static`) | `dsd_remaster_sample_rate_static` | Information | — | — | — |
+| 28 | Allow 48 kHz-based DSD <sup>non-persistent</sup> | `dsd_remaster_allow_48k` | Switch | Not declared | — | — |
+| 29 | (untitled `dsd_remaster_hint`) | `dsd_remaster_hint` | Information | — | — | — |
+| 30 | Perfect Bit Perfect <sup>non-persistent</sup> | `perfect_bit_perfect` | List | Not declared | Auto = `0`; Enable = `1`; Disable = `-1` | — |
+| 31 | (untitled `perfect_bit_perfect_static`) | `perfect_bit_perfect_static` | Information | — | — | — |
+| 32 | Volume Type <sup>non-persistent</sup> | `volume_type` | List | Not declared | Auto/Hardware = `0`; Software = `1` | — |
+| 33 | (untitled `volume_type_static`) | `volume_type_static` | Information | — | — | — |
+| 34 | (untitled `volume_type_hints`) | `volume_type_hints` | Information | — | — | — |
+| 35 | Synchronize Hardware Volume <sup>non-persistent</sup> | `sync_hw_volume` | Switch | Not declared | — | — |
+| 36 | (untitled `sync_hw_volume_hint`) | `sync_hw_volume_hint` | Information | — | — | — |
+| 37 | Float32 Sample Format <sup>non-persistent</sup> | `float` | Switch | Not declared | — | — |
+| 38 | Buffer Size <sup>non-persistent</sup> | `buffer_size` | Action | — | — | — |
+| 39 | Reconfiguration Delay <sup>non-persistent</sup> | `reconfig_delay_ms` | Slider | Not declared | 0 ms to 500 ms, step not declared (minimum position labelled “Default delay”; labels “Default” … “500”) | — |
+| 40 | Visualization/Lyrics Delay <sup>non-persistent</sup> | `vis_latency_ms` | Slider | 0 ms (`0`) | 0 ms to 2500 ms, step not declared | — |
+| 41 | Release USB DAC while paused <sup>non-persistent</sup> | `pause_usb_release` | Switch | Not declared | — | — |
+| 42 | Play silence in background <sup>non-persistent</sup> | `play_silence_in_background` | Switch | Not declared | — | — |
+| 43 | Allow DSD DOP <sup>non-persistent</sup> | `allow_dsd_dop` | Switch | Not declared | — | — |
+| 44 | Prefer DSD Raw <sup>non-persistent</sup> | `prefer_dsd_raw` | Switch | Not declared | — | — |
+| 45 | USB DAC Warmup on Startup <sup>non-persistent</sup> | `warmup` | Switch | Not declared | — | — |
+| 46 | USB DAC PCM/DSD Warmups <sup>non-persistent</sup> | `pcm_dsd_extra_warmup` | Switch | Not declared | — | — |
+| 47 | USB DAC Sample Rate Quirk <sup>non-persistent</sup> | `target_alt_sr_quirk` | Switch | Not declared | — | — |
+| 48 | Force USB 1.1 <sup>non-persistent</sup> | `force_usb_full_speed` | Switch | Not declared | — | — |
+| 49 | Force Send Album Art <sup>non-persistent</sup> | `cc_force_aa` | Switch | Not declared | — | — |
+| 50 | Show Meta Information <sup>non-persistent</sup> | `cc_show_meta` | Switch | Not declared | — | — |
+| 51 | No DVC <sup>non-persistent</sup> | `no_dvc` | Switch | Not declared | — | — |
+| 52 | (untitled `no_dvc_static`) | `no_dvc_static` | Information | — | — | — |
+| 53 | No Headroom Gain Reduction <sup>non-persistent</sup> | `no_headroom` | Switch | Not declared | — | — |
+| 54 | No Equ/Tone <sup>non-persistent</sup> | `no_equ` | Switch | Not declared | — | — |
+| 55 | No Duck <sup>non-persistent</sup> | `no_duck` | Switch | Not declared | — | — |
+| 56 | Ignore Audio Focus <sup>non-persistent</sup> | `no_af` | Switch | Not declared | — | — |
+| 57 | Restore Defaults | `restore_defaults` | Action | — | — | — |
+
+## Entry details
+
+**Copyright note:** The original application's hints and descriptions are omitted here. Read them in Poweramp Player build 1031. Preference keys, types, declared defaults, ranges and dependencies remain documented below.
+
+### 1. (untitled eq_preset)
+
+- **Key:** `eq_preset`
+- **Control:** Button (`ButtonPref`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+
+### 2. Output Driver
+
+- **Key:** `output_api`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Options are not declared in the XML and are populated at runtime (for example from the connected device).
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 3. (untitled bg_warn)
+
+- **Key:** `bg_warn`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 4. (untitled output_hint)
+
+- **Key:** `output_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 5. (untitled top_output_info)
+
+- **Key:** `top_output_info`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 6. (untitled top_output_info2)
+
+- **Key:** `top_output_info2`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 7. (untitled output_info)
+
+- **Key:** `output_info`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 8. Sample Rate
+
+- **Key:** `sample_rate`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Options are not declared in the XML and are populated at runtime (for example from the connected device).
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 9. (untitled sample_rate_static)
+
+- **Key:** `sample_rate_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 10. (untitled follow_sr_hint1)
+
+- **Key:** `follow_sr_hint1`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+
+### 11. (untitled codec_sr_hint)
+
+- **Key:** `codec_sr_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+
+### 12. Allowed Sample Rates
+
+- **Key:** `allowed_srs`
+- **Control:** Multi-select list (`TagListPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Options are not declared in the XML and are populated at runtime (for example from the connected device).
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 13. (untitled follow_sr_hint2)
+
+- **Key:** `follow_sr_hint2`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+
+### 14. Set BT Codec Parameters
+
+- **Key:** `set_codec_sr`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 15. (untitled set_codec_sr_hint)
+
+- **Key:** `set_codec_sr_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md)
+
+### 16. Base-Rate Synchronous Scaling
+
+- **Key:** `prefer_base_rate`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 17. Sample Format
+
+- **Key:** `sample_fmt`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Options are not declared in the XML and are populated at runtime (for example from the connected device).
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 18. (untitled sample_bits_static)
+
+- **Key:** `sample_bits_static`
+- **Control:** Information (`RawTextPreference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 19. (untitled sr_and_format_warnings)
+
+- **Key:** `sr_and_format_warnings`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 20. (untitled direct_no_effect)
+
+- **Key:** `direct_no_effect`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+
+### 21. (untitled pref_sr_format_effects_override_hint)
+
+- **Key:** `pref_sr_format_effects_override_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md)
+
+### 22. 64-bit Audio Pipeline
+
+- **Key:** `pipeline64`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Auto — `0`
+  - Enable — `1`
+  - Disable — `-1`
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 23. (untitled pipeline64_static)
+
+- **Key:** `pipeline64_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 09](../../Part%202%20-%20Sound%20and%20Audio%20Processing/09%2064-bit%20Floating-Point%20Processing.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 24. DSD Remastering
+
+- **Key:** `dsd_remaster`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Auto — `0`
+  - Enable — `1`
+  - Disable — `-1`
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 25. (untitled dsd_remaster_static)
+
+- **Key:** `dsd_remaster_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 26. Target DSD Sample Rate
+
+- **Key:** `dsd_remaster_sample_rate`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Options are not declared in the XML and are populated at runtime (for example from the connected device).
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 27. (untitled dsd_remaster_sample_rate_static)
+
+- **Key:** `dsd_remaster_sample_rate_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 28. Allow 48 kHz-based DSD
+
+- **Key:** `dsd_remaster_allow_48k`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 29. (untitled dsd_remaster_hint)
+
+- **Key:** `dsd_remaster_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+
+### 30. Perfect Bit Perfect
+
+- **Key:** `perfect_bit_perfect`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Auto — `0`
+  - Enable — `1`
+  - Disable — `-1`
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 31. (untitled perfect_bit_perfect_static)
+
+- **Key:** `perfect_bit_perfect_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 11](../../Part%202%20-%20Sound%20and%20Audio%20Processing/11%20Bit-Perfect%20Output.md)
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 32. Volume Type
+
+- **Key:** `volume_type`
+- **Control:** List (`TagListPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Auto/Hardware — `0` — Hardware volume is used when supported; otherwise, software volume is used, if possible
+  - Software — `1` — Enable software volume, even when hardware volume is supported
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 33. (untitled volume_type_static)
+
+- **Key:** `volume_type_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 34. (untitled volume_type_hints)
+
+- **Key:** `volume_type_hints`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+
+### 35. Synchronize Hardware Volume
+
+- **Key:** `sync_hw_volume`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 36. (untitled sync_hw_volume_hint)
+
+- **Key:** `sync_hw_volume_hint`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md)
+
+### 37. Float32 Sample Format
+
+- **Key:** `float`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 08](../../Part%202%20-%20Sound%20and%20Audio%20Processing/08%20Bit%20Depth,%20Sample%20Format%20and%20Dither.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 38. Buffer Size
+
+- **Key:** `buffer_size`
+- **Control:** Action (`Preference`)
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 39. Reconfiguration Delay
+
+- **Key:** `reconfig_delay_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** Not declared
+- **Options:**
+  - Default delay
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 07](../../Part%202%20-%20Sound%20and%20Audio%20Processing/07%20Sample%20Rates%20and%20Resampling.md), [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** The XML declares option labels but no stored values; the positional mapping (first option = `0`) is an inference.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 40. Visualization/Lyrics Delay
+
+- **Key:** `vis_latency_ms`
+- **Control:** Slider (`SeekbarPreference`)
+- **Declared default:** 0 ms (`0`)
+- **Range:** 0 ms to 2500 ms, step not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 12](../../Part%203%20-%20Outputs%20and%20Devices/12%20Choosing%20an%20Audio%20Output.md), [Chapter 14](../../Part%203%20-%20Outputs%20and%20Devices/14%20Bluetooth%20Audio.md), [Chapter 28](../../Part%205%20-%20Interface%20and%20Visuals/28%20Lyrics.md)
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 41. Release USB DAC while paused
+
+- **Key:** `pause_usb_release`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 42. Play silence in background
+
+- **Key:** `play_silence_in_background`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 34](../../Part%206%20-%20Android%20Integration/34%20Background%20Operation%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 43. Allow DSD DOP
+
+- **Key:** `allow_dsd_dop`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 44. Prefer DSD Raw
+
+- **Key:** `prefer_dsd_raw`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 45. USB DAC Warmup on Startup
+
+- **Key:** `warmup`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 46. USB DAC PCM/DSD Warmups
+
+- **Key:** `pcm_dsd_extra_warmup`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 06](../../Part%202%20-%20Sound%20and%20Audio%20Processing/06%20Track%20Transitions%20and%20Gapless%20Playback.md), [Chapter 10](../../Part%202%20-%20Sound%20and%20Audio%20Processing/10%20DSD%20Playback%20and%20Remastering.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 47. USB DAC Sample Rate Quirk
+
+- **Key:** `target_alt_sr_quirk`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 48. Force USB 1.1
+
+- **Key:** `force_usb_full_speed`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 49. Force Send Album Art
+
+- **Key:** `cc_force_aa`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 50. Show Meta Information
+
+- **Key:** `cc_show_meta`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 51. No DVC
+
+- **Key:** `no_dvc`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 02](../../Part%201%20-%20Getting%20Oriented/02%20The%20Poweramp%20Audio%20Path.md), [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 13](../../Part%203%20-%20Outputs%20and%20Devices/13%20USB%20DAC%20Setup%20and%20Compatibility.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 52. (untitled no_dvc_static)
+
+- **Key:** `no_dvc_static`
+- **Control:** Information (`RawTextPreference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Evidence note:** Information row whose text is generated at runtime; the XML declares no static content.
+
+### 53. No Headroom Gain Reduction
+
+- **Key:** `no_headroom`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 03](../../Part%202%20-%20Sound%20and%20Audio%20Processing/03%20Volume%20Control%20and%20DVC.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 54. No Equ/Tone
+
+- **Key:** `no_equ`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 04](../../Part%202%20-%20Sound%20and%20Audio%20Processing/04%20Equalizer%20and%20Tone%20Controls.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 55. No Duck
+
+- **Key:** `no_duck`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 56. Ignore Audio Focus
+
+- **Key:** `no_af`
+- **Control:** Switch (`MultilineSwitchPreference`)
+- **Declared default:** Not declared
+- **Markers:** non-persistent
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+- **Discussed in:** [Chapter 01](../../Part%201%20-%20Getting%20Oriented/01%20How%20Poweramp's%20Settings%20Are%20Organized.md), [Chapter 15](../../Part%203%20-%20Outputs%20and%20Devices/15%20Chromecast%20Output.md), [Chapter 16](../../Part%203%20-%20Outputs%20and%20Devices/16%20Calls,%20Notifications%20and%20Interruptions.md)
+- **Evidence note:** No default is declared in the XML; the effective initial value is set by application code or device state and must be checked at runtime.
+- **Evidence note:** Declared `android:persistent="false"`: the value is not stored as a standard Android preference by this declaration; how the app stores it is not established.
+
+### 57. Restore Defaults
+
+- **Key:** `restore_defaults`
+- **Control:** Action (`Preference`)
+- **Source:** `xml-v22/audio_output_device_opts.xml`, `xml/audio_output_device_opts.xml`
+
+## Screen-level evidence notes
+
+- The same 57-entry screen serves every output category; which rows are visible for a given output, driver and device is decided at runtime and is not declared in the XML.
+- No entry on this screen declares a default except `vis_latency_ms` (0 ms). All per-output values therefore come from application code or the device.
+- Option lists for `output_api`, `sample_rate`, `allowed_srs`, `sample_fmt` and `dsd_remaster_sample_rate` are empty in the XML and are populated at runtime.
+- The Chromecast link from Audio Focus (`audio_output_device_opts?uniqName=com.maxmpz.audioplayer/output.cc&device=chromecast#no_af`) shows that the screen is parameterized by output and device.
+- Many rows here are declared `android:persistent="false"`. That only describes the preference declaration; the app evidently stores per-output values by other means.
+
+---
+
+← [Audio Focus](Audio%20Focus.md) · [Settings Reference Index](Index.md) · [Audio Output Selection](Audio%20Output%20Selection.md) →
+
+
+=== Appendices/Settings Reference/Library Lists.md ===
+
+---
+title: "Library Lists"
+screen_id: "library_lists"
+document: "Settings reference appendix"
+application: "Poweramp Player"
+apk_build: 1031
+edition: "v0.1.0-alpha.1"
+content_build_date: "2026-10-21"
+release_prep_date: "2026-11-04"
+publication_status: "Unofficial community alpha — technical verification ongoing"
+affiliation: "Unofficial; not affiliated with or endorsed by the Poweramp developer"
+declared_entries: 29
+---
+
+[Contents](../../00%20Front%20Matter/01%20Master%20Table%20of%20Contents.md) › [Appendices](Index.md) › Settings Reference
+
+# Library Lists
+
+Library list appearance and behaviour: navigation bar, headers, A–Z scroll, track numbering, click actions, album and artist grouping, folder hierarchy behaviour, sorting, CUE images, and stream titles.
+
+| Property | Value |
+|---|---|
+| Screen ID | `library_lists` |
+| In-app location | Settings › Library › Lists |
